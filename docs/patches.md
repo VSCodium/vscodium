@@ -4,6 +4,22 @@ Documentation for VSCodium patches applied on top of VS Code.
 
 ---
 
+## automation-needs-attention
+
+`00-ui-automation-needs-attention.patch` groups automation runs awaiting input
+under Needs Attention before date-based history. Local session state takes
+precedence over stale local run flags; cloud runs use the existing newer-local-
+conversation progress overlay. Archived sessions and terminal runs without
+an active follow-up do not remain in the attention group.
+
+Status, archive, and conversation changes refresh grouping. Existing cloud rows
+are moved rather than recreated to retain keyboard focus. Accessible history
+announces waiting runs first, and accessibility help describes the new grouping.
+Focused regressions are included in the retained upstream automation test file.
+
+This patch does not enable automations, restore bundled providers, change
+approval policy, or modify extension-owned agent interfaces.
+
 ## fix-policies
 
 **Replace `@vscode/policy-watcher` with `@vscodium/policy-watcher`**
