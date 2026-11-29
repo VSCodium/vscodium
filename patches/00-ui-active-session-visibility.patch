@@ -1,0 +1,223 @@
+diff --git a/src/vs/sessions/contrib/sessions/browser/views/sessionsList.ts b/src/vs/sessions/contrib/sessions/browser/views/sessionsList.ts
+--- a/src/vs/sessions/contrib/sessions/browser/views/sessionsList.ts
++++ b/src/vs/sessions/contrib/sessions/browser/views/sessionsList.ts
+@@ -4484,6 +4484,8 @@
+ 		this.sessionChatsObserver.value = autorun(reader => {
+ 			for (const session of this.sessions) {
+ 				getSessionListChats(session, reader, !this._excludeArchived);
++				session.status.read(reader);
++				session.isArchived.read(reader);
+ 				session.isExternal?.read(reader);
+ 				session.application.read(reader);
+ 			}
+@@ -6476,8 +6478,10 @@
+-	const visibleSessions = sessions.slice(0, limit);
++	const visibleSessions = sessions.filter((session, index) =>
++		index < limit || (!session.isArchived.get() && isSessionActive(session, undefined))
++	);
+ 	if (options.revealSessionId !== undefined) {
+ 		const revealIndex = sessions.findIndex(session => session.sessionId === options.revealSessionId);
+-		if (revealIndex >= limit) {
++		if (revealIndex >= limit && !visibleSessions.includes(sessions[revealIndex])) {
+ 			visibleSessions.push(sessions[revealIndex]);
+ 		}
+ 	}
+ 	const remainingCount = sessions.length - visibleSessions.length;
+diff --git a/src/vs/sessions/contrib/sessions/test/browser/sessionsListActiveVisibility.test.ts b/src/vs/sessions/contrib/sessions/test/browser/sessionsListActiveVisibility.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/vs/sessions/contrib/sessions/test/browser/sessionsListActiveVisibility.test.ts
+@@ -0,0 +1,79 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { observableValue } from '../../../../../base/common/observable.js';
++import { mock } from '../../../../../base/test/common/mock.js';
++import { ISession, SessionStatus } from '../../../../services/sessions/common/session.js';
++import { limitSessionsForList } from '../../browser/views/sessionsList.js';
++
++function createSession(id: string, status = SessionStatus.Completed, archived = false) {
++	return new class extends mock<ISession>() {
++		readonly sessionId = id;
++		readonly status = observableValue<SessionStatus>(id, status);
++		readonly isArchived = observableValue(id, archived);
++	};
++}
++
++suite('Sessions - Active session visibility', () => {
++	const options = { enabled: true, expanded: false, sectionId: 'workspace:test', sectionLabel: 'Test' };
++
++	test('keeps every running and awaiting-input session beyond the cap', () => {
++		const sessions = [
++			createSession('recent1'),
++			createSession('recent2'),
++			createSession('hidden'),
++			createSession('running', SessionStatus.InProgress),
++			createSession('waiting', SessionStatus.NeedsInput),
++			createSession('running2', SessionStatus.InProgress),
++		];
++		const result = limitSessionsForList(sessions, 2, options);
++		assert.deepStrictEqual(result.sessions.map(session => session.sessionId), ['recent1', 'recent2', 'running', 'waiting', 'running2']);
++		assert.strictEqual(result.showMore?.remainingCount, 1);
++		assert.deepStrictEqual(sessions.map(session => session.sessionId), ['recent1', 'recent2', 'hidden', 'running', 'waiting', 'running2']);
++	});
++
++	test('returns completed and archived sessions to collapsed history', () => {
++		const active = createSession('older');
++		const sessions = [createSession('recent1'), createSession('recent2'), active];
++		assert.strictEqual(limitSessionsForList(sessions, 2, options).sessions.length, 2);
++		active.status.set(SessionStatus.InProgress, undefined);
++		assert.strictEqual(limitSessionsForList(sessions, 2, options).showMore, undefined);
++		active.status.set(SessionStatus.NeedsInput, undefined);
++		assert.strictEqual(limitSessionsForList(sessions, 2, options).sessions.length, 3);
++		active.isArchived.set(true, undefined);
++		assert.strictEqual(limitSessionsForList(sessions, 2, options).sessions.length, 2);
++		active.isArchived.set(false, undefined);
++		active.status.set(SessionStatus.Completed, undefined);
++		assert.strictEqual(limitSessionsForList(sessions, 2, options).sessions.length, 2);
++	});
++
++	test('does not duplicate an active onboarding target or overcount hidden sessions', () => {
++		const sessions = [
++			createSession('recent1'),
++			createSession('recent2'),
++			createSession('waiting', SessionStatus.NeedsInput),
++			createSession('hidden'),
++		];
++		const result = limitSessionsForList(sessions, 2, { ...options, revealSessionId: 'waiting' });
++		assert.deepStrictEqual(result.sessions.map(session => session.sessionId), ['recent1', 'recent2', 'waiting']);
++		assert.strictEqual(result.showMore?.remainingCount, 1);
++		const revealed = limitSessionsForList(sessions, 2, { ...options, revealSessionId: 'hidden' });
++		assert.deepStrictEqual(revealed.sessions.map(session => session.sessionId), ['recent1', 'recent2', 'waiting', 'hidden']);
++		assert.strictEqual(revealed.showMore, undefined);
++	});
++
++	test('preserves disabled limits, expanded history and short lists', () => {
++		const sessions = [createSession('first'), createSession('second'), createSession('waiting', SessionStatus.NeedsInput)];
++		assert.strictEqual(limitSessionsForList(sessions, 2, { ...options, enabled: false }).sessions, sessions);
++		const expanded = limitSessionsForList(sessions, 2, { ...options, expanded: true });
++		assert.strictEqual(expanded.sessions, sessions);
++		assert.strictEqual(expanded.showMore?.mode, 'less');
++		assert.strictEqual(expanded.showMore?.remainingCount, 0);
++		const short = sessions.slice(0, 2);
++		assert.strictEqual(limitSessionsForList(short, 2, options).sessions, short);
++		assert.strictEqual(limitSessionsForList(short, 2, options).showMore, undefined);
++	});
++});
+diff --git a/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.ts b/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.ts
+--- a/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.ts
++++ b/src/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.ts
+@@ -1335,8 +1335,13 @@
+-			const isCappingEnabled = this.repositoryGroupLimit && this.filter?.getExcludes().repositoryGroupCapped;
+-			if (isCappingEnabled && element.section === AgentSessionSection.Repository && element.sessions.length > this.repositoryGroupLimit) {
++			const repositoryGroupLimit = this.repositoryGroupLimit;
++			const isCappingEnabled = repositoryGroupLimit && this.filter?.getExcludes().repositoryGroupCapped;
++			if (isCappingEnabled && element.section === AgentSessionSection.Repository && element.sessions.length > repositoryGroupLimit) {
+ 				if (!this.expandedRepositoryGroups.has(element.label) && !element.sessions.some(session => session.resource.toString() === this.revealedSession?.toString())) {
+ 					// Collapsed: show limited sessions + "show more"
+-					const visible = element.sessions.slice(0, this.repositoryGroupLimit);
+-					const remainingCount = element.sessions.length - this.repositoryGroupLimit;
+-					return [...visible, { showMore: true as const, sectionLabel: element.label, remainingCount }];
++					const visible = element.sessions.filter((session, index) =>
++						index < repositoryGroupLimit || (!session.isArchived() && isSessionInProgressStatus(session.status))
++					);
++					const remainingCount = element.sessions.length - visible.length;
++					return remainingCount > 0
++						? [...visible, { showMore: true as const, sectionLabel: element.label, remainingCount }]
++						: visible;
+ 				} else {
+@@ -1391,8 +1396,9 @@
+-		// Take up to N non-pinned sessions from the sorted order (preserves NeedsInput prioritization)
+-		const topUnpinned = unpinnedSessions.slice(0, AgentSessionsDataSource.CAPPED_SESSIONS_LIMIT);
+-		const remainingUnpinned = unpinnedSessions.slice(AgentSessionsDataSource.CAPPED_SESSIONS_LIMIT);
++		const activeUnpinned = unpinnedSessions.filter(session => isSessionInProgressStatus(session.status));
++		const inactiveUnpinned = unpinnedSessions.filter(session => !isSessionInProgressStatus(session.status));
++		const topUnpinned = activeUnpinned.length > 0 ? activeUnpinned : inactiveUnpinned.slice(0, AgentSessionsDataSource.CAPPED_SESSIONS_LIMIT);
++		const remainingUnpinned = activeUnpinned.length > 0 ? inactiveUnpinned : inactiveUnpinned.slice(AgentSessionsDataSource.CAPPED_SESSIONS_LIMIT);
+ 
+-		// Add pinned first, then top N non-pinned
++		// Keep pinned and active sessions above collapsed history.
+ 		result.push(...pinnedSessions, ...topUnpinned);
+ 
+ 		// Add "More" section for the rest (remaining unpinned + archived)
+diff --git a/src/vs/sessions/contrib/sessions/test/browser/agentSessionsActiveVisibility.test.ts b/src/vs/sessions/contrib/sessions/test/browser/agentSessionsActiveVisibility.test.ts
+new file mode 100644
+--- /dev/null
++++ b/src/vs/sessions/contrib/sessions/test/browser/agentSessionsActiveVisibility.test.ts
+@@ -0,0 +1,73 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { Event } from '../../../../../base/common/event.js';
++import { URI } from '../../../../../base/common/uri.js';
++import { mock } from '../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { AgentSessionsDataSource, IAgentSessionsFilter } from '../../../../../workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.js';
++import { AgentSessionSection, IAgentSession, IAgentSessionSection, IAgentSessionsModel, isAgentSession, isAgentSessionSection, isAgentSessionShowMore } from '../../../../../workbench/contrib/chat/browser/agentSessions/agentSessionsModel.js';
++import { AgentSessionsGrouping } from '../../../../../workbench/contrib/chat/browser/agentSessions/agentSessionsFilter.js';
++import { ChatSessionStatus } from '../../../../../workbench/contrib/chat/common/chatSessionsService.js';
++
++function session(id: string, status = ChatSessionStatus.Completed, archived = false, pinned = false) {
++	return new class extends mock<IAgentSession>() {
++		readonly resource = URI.from({ scheme: 'test', path: `/${id}` });
++		readonly status = status;
++		isArchived() { return archived; }
++		isPinned() { return pinned; }
++	};
++}
++
++suite('Workbench active session visibility', () => {
++	const disposables = ensureNoDisposablesAreLeakedInTestSuite();
++	function source(groupBy = AgentSessionsGrouping.Capped, limit = 2) {
++		const filter = new class extends mock<IAgentSessionsFilter>() {
++			readonly onDidChange = Event.None;
++			groupResults() { return groupBy; }
++			getExcludes() { return { providers: [], states: [], archived: false, read: false, repositoryGroupCapped: true }; }
++			exclude() { return false; }
++			isDefault() { return groupBy === AgentSessionsGrouping.Capped; }
++		};
++		return disposables.add(new AgentSessionsDataSource(filter, { compare: () => 0 }, limit));
++	}
++	function model(sessions: IAgentSession[]) {
++		return new class extends mock<IAgentSessionsModel>() {
++			readonly sessions = sessions;
++			readonly resolved = true;
++		};
++	}
++
++	test('shows every active session and keeps inactive and archived history under More', () => {
++		const children = Array.from(source().getChildren(model([
++			session('recent'), session('pinned', ChatSessionStatus.Completed, false, true),
++			session('waiting', ChatSessionStatus.NeedsInput), session('running1', ChatSessionStatus.InProgress),
++			session('running2', ChatSessionStatus.InProgress), session('running3', ChatSessionStatus.InProgress),
++			session('archived', ChatSessionStatus.NeedsInput, true),
++		])));
++		assert.deepStrictEqual(children.filter(isAgentSession).map(item => item.resource.path), ['/pinned', '/waiting', '/running1', '/running2', '/running3']);
++		assert.deepStrictEqual(children.find(isAgentSessionSection)?.sessions.map(item => item.resource.path), ['/recent', '/archived']);
++	});
++
++	test('retains the recent-history fallback with no active sessions', () => {
++		const children = Array.from(source().getChildren(model(['one', 'two', 'three', 'four'].map(id => session(id)))));
++		assert.deepStrictEqual(children.filter(isAgentSession).map(item => item.resource.path), ['/one', '/two', '/three']);
++		assert.deepStrictEqual(children.find(isAgentSessionSection)?.sessions.map(item => item.resource.path), ['/four']);
++	});
++
++	test('extends a repository cap for active sessions and reports only actually hidden history', () => {
++		const dataSource = source(AgentSessionsGrouping.Repository);
++		const section: IAgentSessionSection = {
++			section: AgentSessionSection.Repository, label: 'repo',
++			sessions: [session('one', ChatSessionStatus.InProgress), session('two', ChatSessionStatus.NeedsInput), session('three', ChatSessionStatus.InProgress), session('hidden')],
++		};
++		const children = Array.from(dataSource.getChildren(section));
++		assert.deepStrictEqual(children.filter(isAgentSession).map(item => item.resource.path), ['/one', '/two', '/three']);
++		assert.strictEqual(children.find(isAgentSessionShowMore)?.remainingCount, 1);
++		dataSource.expandRepositoryGroup('repo');
++		assert.strictEqual(Array.from(dataSource.getChildren(section)).filter(isAgentSession).length, 4);
++	});
++});

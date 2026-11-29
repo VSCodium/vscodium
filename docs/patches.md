@@ -4,6 +4,34 @@ Documentation for VSCodium patches applied on top of VS Code.
 
 ---
 
+## active-session-visibility
+
+`00-ui-active-session-visibility.patch` keeps nonarchived running or awaiting-input
+sessions visible beyond the workspace group's history limit. Inactive history
+keeps its existing limit and ordering. Show More uses the actual hidden count;
+expanded history, search, and onboarding reveal behavior are preserved.
+
+The list observes status and archive changes so visibility is refreshed when a
+session starts, waits, completes, or is archived. Regression tests are included
+in a separate upstream test file, outside the removed bundled-provider tests.
+
+This patch does not enable AI features, restore bundled agent providers, or
+change tool approval. It applies only to the retained native Sessions list, not
+to extension-owned webviews.
+
+The workbench agent-session widget also retains all active sessions above More,
+keeps pinned sessions visible, and restores recent-history fallback when idle.
+Repository groups extend their cap for active sessions and count only entries
+that remain hidden.
+
+## bounded-summary-refresh
+
+`00-agent-bounded-summary-refresh.patch` coalesces session-summary changes without
+postponing an already scheduled 100 ms flush. A continuously updating session
+therefore cannot keep another session's resolved input or approval status stale.
+The targeted regression lives outside the removed bundled-provider test tree.
+No provider is restored or enabled by this patch.
+
 ## fix-policies
 
 **Replace `@vscode/policy-watcher` with `@vscodium/policy-watcher`**
