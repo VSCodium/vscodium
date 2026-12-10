@@ -1,0 +1,64 @@
+diff --git a/src/vs/workbench/browser/workbench.contribution.ts b/src/vs/workbench/browser/workbench.contribution.ts
+index 84073f33..1f6658d0 100644
+--- a/src/vs/workbench/browser/workbench.contribution.ts
++++ b/src/vs/workbench/browser/workbench.contribution.ts
+@@ -743,6 +743,12 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
+ 				description: localize('workbench.fontFamily', "Controls the font family in the workbench."),
+ 				'tags': ['experimental']
+ 			},
++			'workbench.monospace.experimental.fontFamily': {
++				type: 'string',
++				default: '',
++				markdownDescription: localize('monospaceFontFamily', "Controls the monospace font family used by workbench widgets such as hovers and code in rendered markdown. The editor font is controlled by `#editor.fontFamily#`."),
++				'tags': ['accessibility', 'experimental']
++			},
+ 			'workbench.experimental.fontSize': {
+ 				type: 'number',
+ 				default: 13,
+diff --git a/src/vs/workbench/browser/workbench.ts b/src/vs/workbench/browser/workbench.ts
+index b2ed41d1..ce7c4395 100644
+--- a/src/vs/workbench/browser/workbench.ts
++++ b/src/vs/workbench/browser/workbench.ts
+@@ -222,6 +222,9 @@ export class Workbench extends Layout {
+ 			if (e.affectsConfiguration('workbench.experimental.fontSize')) {
+ 				this.updateFontSize(configurationService);
+ 			}
++			if (e.affectsConfiguration('workbench.monospace.experimental.fontFamily')) {
++				this.updateMonospaceFontFamily(configurationService);
++			}
+ 		}));
+
+ 		// Font Info
+@@ -298,6 +301,24 @@ export class Workbench extends Layout {
+ 		}
+ 	}
+
++	private monospaceFontFamily: string | undefined;
++	private updateMonospaceFontFamily(configurationService: IConfigurationService) {
++		const family = configurationService.getValue<string>('workbench.monospace.experimental.fontFamily');
++
++		if (this.monospaceFontFamily === family) {
++			return;
++		}
++
++		this.monospaceFontFamily = family;
++
++		// Overrides the platform default of `--monaco-monospace-font` (hovers, code in markdown, etc...)
++		if (family) {
++			this.mainContainer.style.setProperty('--monaco-monospace-font', family);
++		} else {
++			this.mainContainer.style.removeProperty('--monaco-monospace-font');
++		}
++	}
++
+ 	private fontSize: number | undefined;
+ 	private updateFontSize(configurationService: IConfigurationService) {
+ 		const configuredSize = getFontSize(configurationService, 'workbench.experimental.fontSize', 13);
+@@ -358,6 +379,7 @@ export class Workbench extends Layout {
+ 		this.updateFontAliasing(configurationService);
+
+ 		this.updateFontFamily(configurationService);
++		this.updateMonospaceFontFamily(configurationService);
+ 		this.updateFontSize(configurationService);
+
+ 		// Warm up font cache information before building up too many dom elements
