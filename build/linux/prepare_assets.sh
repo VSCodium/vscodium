@@ -37,6 +37,33 @@ fi
 if [[ "${SHOULD_BUILD_TAR}" != "no" ]]; then
   echo "Building and moving TAR"
   cd "VSCode-linux-${VSCODE_ARCH}"
+
+  SRC_DIR="../src/${VSCODE_QUALITY}/resources/linux"
+  NAME_LONG=$(jq -r '.nameLong' resources/app/product.json)
+  NAME_SHORT=$(jq -r '.nameShort' resources/app/product.json)
+  NAME=$(jq -r '.applicationName' resources/app/product.json)
+  ICON=$(jq -r '.linuxIconName' resources/app/product.json)
+  URLPROTOCOL=$(jq -r '.urlProtocol' resources/app/product.json)
+
+  mkdir -p share/applications share/icons/hicolor/512x512/apps share/icons/hicolor/scalable/apps
+  cp "${SRC_DIR}/code.png" "share/icons/hicolor/512x512/apps/${ICON}.png"
+  cp "${SRC_DIR}/code.svg" "share/icons/hicolor/scalable/apps/${ICON}.svg"
+  cp "${SRC_DIR}/code.desktop" "share/applications/${NAME}.desktop"
+  cp "${SRC_DIR}/code-url-handler.desktop" "share/applications/${NAME}-url-handler.desktop"
+
+  sed -i \
+    -e "s/@@NAME_LONG@@/${NAME_LONG}/g" \
+    -e "s/@@NAME_SHORT@@/${NAME_SHORT}/g" \
+    -e "s/@@NAME@@/${NAME}/g" \
+    -e "s#@@EXEC@@#${NAME}#g" \
+    -e "s/@@ICON@@/${ICON}/g" \
+    -e "s#@@URLPROTOCOL@@#${URLPROTOCOL}#g" \
+    share/applications/*.desktop
+
+  if grep -q '@@' share/applications/*.desktop; then
+    echo "Unsubstituted placeholder in the desktop entries" >&2
+    exit 1
+  fi
   tar czf "../assets/${APP_NAME}-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .
   cd ..
 fi
