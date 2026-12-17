@@ -47,6 +47,7 @@ sed -i \
   -e "s/@@NAME_LONG@@/${NAME_LONG}/g" \
   -e "s/@@NAME_SHORT@@/${NAME_SHORT}/g" \
   -e "s/@@NAME@@/${NAME}/g" \
+  -e "s/@@DESKTOP_NAME@@/${NAME}/g" \
   -e "s#@@EXEC@@#${NAME}#g" \
   -e "s/@@ICON@@/${ICON}/g" \
   -e "s/@@URLPROTOCOL@@/${URLPROTOCOL}/g" \
