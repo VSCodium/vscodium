@@ -221,6 +221,9 @@ for i in {1..5}; do # try 5 times
 
   sleep $(( 15 * (i + 1)))
 done
+
+# Electron 43.8+ ignores canvas fonts with leading whitespace, which breaks the terminal's WebGL renderer (#3118)
+node ../build/fix_xterm_webgl_font.mjs
 # }}}
 
 # package.json
