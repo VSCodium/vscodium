@@ -21,7 +21,7 @@ env:
   GH_REPO_PATH: ${{ github.repository }}
   MAX_OLD_SPACE_SIZE: 12288
   ORG_NAME: ${{ github.repository_owner }}
-  OS_NAME: osx
+  OS_NAME: linux
   SOURCEMAPS_REPOSITORY: ${{ github.repository_owner }}/sourcemaps-ai
   VERSIONS_REPOSITORY: ${{ github.repository_owner }}/versions-ai
   VSCODE_ARCH: arm64
@@ -30,7 +30,7 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ env.OS_NAME == 'osx' && 'macos-15' || 'ubuntu-24.04' }}
     permissions: {}
     outputs:
       MS_COMMIT: ${{ env.MS_COMMIT }}
@@ -57,7 +57,7 @@ jobs:
   build:
     needs:
       - check
-    runs-on: ubuntu-24.04
+    runs-on: ${{ env.OS_NAME == 'osx' && 'macos-15' || 'ubuntu-24.04' }}
     environment: publish-release
     permissions:
       contents: write   # Release
