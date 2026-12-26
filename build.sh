@@ -10,6 +10,23 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
 
   export MAX_OLD_SPACE_SIZE="${MAX_OLD_SPACE_SIZE:-8192}"
 
+  if [[ "${OS_NAME}" == "linux" ]] && [[ "${IS_SPEARHEAD}" == "yes" ]]; then
+    cd vscode || { echo "'vscode' dir not found"; exit 1; }
+
+    for i in {1..5}; do # try 5 times
+      npm ci --prefix build && break
+      if [[ $i == 5 ]]; then
+        echo "Npm install failed too many times" >&2
+        exit 1
+      fi
+      echo "Npm install failed $i, trying again..."
+    done
+
+    source ./build/azure-pipelines/linux/setup-env.sh
+
+    cd ..
+  fi
+
   . prepare_vscode.sh
 
   cd vscode || { echo "'vscode' dir not found"; exit 1; }
@@ -61,6 +78,8 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
 
     # in CI, packaging will be done by a different job
     if [[ "${CI_BUILD}" == "no" ]] || [[ "${IS_SPEARHEAD}" == "yes" ]]; then
+      node build/azure-pipelines/distro/mixin-npm.ts
+
       . ../package.sh
 
       find "../VSCode-linux-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
