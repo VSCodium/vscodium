@@ -60,7 +60,7 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
     rm -f .build/extensions/ms-vscode.js-debug/src/win32-app-container-tokens.*.node
 
     # in CI, packaging will be done by a different job
-    if [[ "${CI_BUILD}" == "no" ]]; then
+    if [[ "${CI_BUILD}" == "no" ]] || [[ "${IS_SPEARHEAD}" == "yes" ]]; then
       . ../package.sh
 
       find "../VSCode-linux-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
