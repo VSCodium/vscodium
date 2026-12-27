@@ -12,6 +12,7 @@ tar -xzf ./vscode.tar.gz
 cd vscode || { echo "'vscode' dir not found"; exit 1; }
 
 export VSCODE_PLATFORM='win32'
+export VSCODE_PUBLISH_COUNTER=1
 
 for i in {1..5}; do # try 5 times
   npm ci && break

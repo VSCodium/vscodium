@@ -24,6 +24,7 @@ echo "NODE_VERSION=${NODE_VERSION}"
 
 export VSCODE_NODEJS_URLROOT='/download/release'
 export VSCODE_NODEJS_URLSUFFIX=''
+export VSCODE_PUBLISH_COUNTER=1
 
 if [[ "${VSCODE_ARCH}" == "x64" ]]; then
   VSCODE_REMOTE_DEPENDENCIES_CONTAINER_NAME="vscodium/vscodium-linux-build-agent:focal-devtoolset-x64"
