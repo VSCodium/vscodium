@@ -41,12 +41,24 @@ fi
 if [[ "${VSCODE_ARCH}" == "x64" ]]; then
   if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
     echo "Building REH"
-    npm run gulp "vscode-reh-win32-${VSCODE_ARCH}-min"
+    npm run gulp vscode-reh-min-prepack
+
+    if [[ "${FOSS_BUILD}" == "no" ]]; then
+      . ../package_foss_no.sh
+    fi
+
+    npm run gulp "vscode-reh-win32-${VSCODE_ARCH}-min-packing"
   fi
 
   if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
     echo "Building REH-web"
-    npm run gulp "vscode-reh-web-win32-${VSCODE_ARCH}-min"
+    npm run gulp vscode-reh-min-prepack
+
+    if [[ "${FOSS_BUILD}" == "no" ]]; then
+      . ../package_foss_no.sh
+    fi
+
+    npm run gulp "vscode-reh-win32-${VSCODE_ARCH}-min-packing"
   fi
 fi
 
