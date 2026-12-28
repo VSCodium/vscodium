@@ -15,8 +15,8 @@ sum_file() {
 
 mkdir -p assets
 
-git archive --format tar.gz --output="./assets/${APP_NAME}-${RELEASE_VERSION}-src.tar.gz" HEAD
-git archive --format zip --output="./assets/${APP_NAME}-${RELEASE_VERSION}-src.zip" HEAD
+git archive --format tar.gz --output="./assets/${PACKAGE_NAME_HYPHEN_UPPER}-${RELEASE_VERSION}-src.tar.gz" HEAD
+git archive --format zip --output="./assets/${PACKAGE_NAME_HYPHEN_UPPER}-${RELEASE_VERSION}-src.zip" HEAD
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   COMMIT_ID=$( git rev-parse HEAD )
