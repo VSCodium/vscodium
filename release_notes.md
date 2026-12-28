@@ -75,8 +75,8 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td>AppImage</td>
       <td>
-      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage">@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage</a><br />
-      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage.zsync">@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage.zsync</a>
+      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage">@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage</a><br />
+      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage.zsync">@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-x86_64.AppImage.zsync</a>
       </td>
    </tr>
    <tr>
@@ -168,8 +168,8 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td>AppImage</td>
       <td>
-      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage">@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage</a><br />
-      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage.zsync">@@APP_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage.zsync</a>
+      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage">@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage</a><br />
+      <a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage.zsync">@@PACKAGE_NAME_QUALITY@@-@@VERSION@@-anylinux-aarch64.AppImage.zsync</a>
       </td>
    </tr>
    <tr>

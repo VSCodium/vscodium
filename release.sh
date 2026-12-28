@@ -27,7 +27,6 @@ if [[ $( gh release view "${RELEASE_VERSION}" --repo "${ASSETS_REPOSITORY}" 2>&1
     NOTES="update vscode to [${MS_COMMIT}](https://github.com/microsoft/vscode/tree/${MS_COMMIT})"
 
     replace "s|@@APP_NAME@@|${APP_NAME}|g" release_notes.md
-    replace "s|@@APP_NAME_QUALITY@@|${APP_NAME}-Insiders|g" release_notes.md
     replace "s|@@ASSETS_REPOSITORY@@|${ASSETS_REPOSITORY}|g" release_notes.md
     replace "s|@@BINARY_NAME@@|${BINARY_NAME}|g" release_notes.md
     replace "s|@@MS_TAG@@|${MS_COMMIT}|g" release_notes.md
@@ -35,6 +34,7 @@ if [[ $( gh release view "${RELEASE_VERSION}" --repo "${ASSETS_REPOSITORY}" 2>&1
     replace "s|@@PACKAGE_NAME_EMPTY_UPPER@@|${PACKAGE_NAME_EMPTY_UPPER}|g" release_notes.md
     replace "s|@@PACKAGE_NAME_HYPHEN_LOWER@@|${PACKAGE_NAME_HYPHEN_LOWER}|g" release_notes.md
     replace "s|@@PACKAGE_NAME_HYPHEN_UPPER@@|${PACKAGE_NAME_HYPHEN_UPPER}|g" release_notes.md
+    replace "s|@@PACKAGE_NAME_QUALITY@@|${PACKAGE_NAME_HYPHEN_UPPER}-Insiders|g" release_notes.md
     replace "s|@@QUALITY@@|-insider|g" release_notes.md
     replace "s|@@RELEASE_NOTES@@||g" release_notes.md
     replace "s|@@VERSION@@|${VERSION}|g" release_notes.md
@@ -46,7 +46,6 @@ if [[ $( gh release view "${RELEASE_VERSION}" --repo "${ASSETS_REPOSITORY}" 2>&1
     RELEASE_NOTES=$( gh release view "${RELEASE_VERSION}" --repo "${ASSETS_REPOSITORY}" --json "body" --jq ".body" )
 
     replace "s|@@APP_NAME@@|${APP_NAME}|g" release_notes.md
-    replace "s|@@APP_NAME_QUALITY@@|${APP_NAME}|g" release_notes.md
     replace "s|@@ASSETS_REPOSITORY@@|${ASSETS_REPOSITORY}|g" release_notes.md
     replace "s|@@BINARY_NAME@@|${BINARY_NAME}|g" release_notes.md
     replace "s|@@MS_TAG@@|${MS_TAG}|g" release_notes.md
@@ -54,6 +53,7 @@ if [[ $( gh release view "${RELEASE_VERSION}" --repo "${ASSETS_REPOSITORY}" 2>&1
     replace "s|@@PACKAGE_NAME_EMPTY_UPPER@@|${PACKAGE_NAME_EMPTY_UPPER}|g" release_notes.md
     replace "s|@@PACKAGE_NAME_HYPHEN_LOWER@@|${PACKAGE_NAME_HYPHEN_LOWER}|g" release_notes.md
     replace "s|@@PACKAGE_NAME_HYPHEN_UPPER@@|${PACKAGE_NAME_HYPHEN_UPPER}|g" release_notes.md
+    replace "s|@@PACKAGE_NAME_QUALITY@@|${PACKAGE_NAME_HYPHEN_UPPER}|g" release_notes.md
     replace "s|@@QUALITY@@||g" release_notes.md
     replace "s|@@RELEASE_NOTES@@|${RELEASE_NOTES//$'\n'/\\n}|g" release_notes.md
     replace "s|@@VERSION@@|${VERSION}|g" release_notes.md
