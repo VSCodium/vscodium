@@ -39,7 +39,7 @@ if [[ -n "${CERTIFICATE_OSX_P12_DATA}" ]]; then
   echo "+ notarize"
 
   cd "VSCode-darwin-${VSCODE_ARCH}"
-  ZIP_FILE="./${APP_NAME}-darwin-${VSCODE_ARCH}-${RELEASE_VERSION}.zip"
+  ZIP_FILE="./${PACKAGE_NAME_HYPHEN_UPPER}-darwin-${VSCODE_ARCH}-${RELEASE_VERSION}.zip"
 
   zip -r -X -y "${ZIP_FILE}" ./*.app
 
@@ -59,7 +59,7 @@ fi
 if [[ "${SHOULD_BUILD_ZIP}" != "no" ]]; then
   echo "Building and moving ZIP"
   cd "VSCode-darwin-${VSCODE_ARCH}"
-  zip -r -X -y "../assets/${APP_NAME}-darwin-${VSCODE_ARCH}-${RELEASE_VERSION}.zip" ./*.app
+  zip -r -X -y "../assets/${PACKAGE_NAME_HYPHEN_UPPER}-darwin-${VSCODE_ARCH}-${RELEASE_VERSION}.zip" ./*.app
   cd ..
 fi
 
@@ -67,13 +67,13 @@ if [[ -n "${CERTIFICATE_OSX_P12_DATA}" && "${SHOULD_BUILD_DMG}" != "no" ]]; then
   echo "Building and moving DMG"
   pushd "VSCode-darwin-${VSCODE_ARCH}"
   npx create-dmg ./*.app .
-  mv ./*.dmg "../assets/${APP_NAME}.${VSCODE_ARCH}.${RELEASE_VERSION}.dmg"
+  mv ./*.dmg "../assets/${PACKAGE_NAME_HYPHEN_UPPER}.${VSCODE_ARCH}.${RELEASE_VERSION}.dmg"
   popd
 fi
 
 if [[ "${SHOULD_BUILD_SRC}" == "yes" ]]; then
-  git archive --format tar.gz --output="./assets/${APP_NAME}-${RELEASE_VERSION}-src.tar.gz" HEAD
-  git archive --format zip --output="./assets/${APP_NAME}-${RELEASE_VERSION}-src.zip" HEAD
+  git archive --format tar.gz --output="./assets/${PACKAGE_NAME_HYPHEN_UPPER}-${RELEASE_VERSION}-src.tar.gz" HEAD
+  git archive --format zip --output="./assets/${PACKAGE_NAME_HYPHEN_UPPER}-${RELEASE_VERSION}-src.zip" HEAD
 fi
 
 if [[ -n "${CERTIFICATE_OSX_P12_DATA}" ]]; then

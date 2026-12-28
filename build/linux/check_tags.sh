@@ -2,7 +2,7 @@
 
 if [[ "${CHECK_ONLY_REH}" == "yes" ]]; then
 
-  if [[ -z $( contains "${APP_NAME_LC}-reh-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" ) ]]; then
+  if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" ) ]]; then
     echo "Building on Linux ${VSCODE_ARCH} because we have no REH archive"
     export SHOULD_BUILD="yes"
   else
@@ -10,7 +10,7 @@ if [[ "${CHECK_ONLY_REH}" == "yes" ]]; then
     export SHOULD_BUILD_REH="no"
   fi
 
-  if [[ -z $( contains "${APP_NAME_LC}-reh-web-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" ) ]]; then
+  if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" ) ]]; then
     echo "Building on Linux ${VSCODE_ARCH} because we have no REH-web archive"
     export SHOULD_BUILD="yes"
   else
@@ -57,21 +57,21 @@ else
       export SHOULD_BUILD_SNAP="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-linux-arm64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-arm64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux arm64 because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-web-linux-arm64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-arm64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux arm64 because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH_WEB="no"
     fi
 
-    if [[ -z $( contains "${APP_NAME_LC}-cli-linux-arm64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-cli-linux-arm64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux arm64 because we have no CLI archive"
       export SHOULD_BUILD="yes"
     else
@@ -107,14 +107,14 @@ else
       export SHOULD_BUILD_TAR="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-linux-armhf-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-armhf-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux arm because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-web-linux-armhf-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-armhf-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux arm because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
@@ -123,7 +123,7 @@ else
 
     export SHOULD_BUILD_APPIMAGE="no"
 
-    if [[ -z $( contains "${APP_NAME_LC}-cli-linux-armhf-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-cli-linux-armhf-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux arm because we have no CLI archive"
       export SHOULD_BUILD="yes"
     else
@@ -161,21 +161,21 @@ else
       export SHOULD_BUILD_TAR="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-linux-ppc64le-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-ppc64le-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux PowerPC64LE because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-web-linux-ppc64le-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-ppc64le-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux PowerPC64LE because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH_WEB="no"
     fi
 
-    if [[ -z $( contains "${APP_NAME_LC}-cli-linux-ppc64le-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-cli-linux-ppc64le-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux PowerPC64LE because we have no CLI archive"
       export SHOULD_BUILD="yes"
     else
@@ -200,14 +200,14 @@ else
       export SHOULD_BUILD_TAR="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-linux-riscv64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-riscv64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux RISC-V 64 because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-web-linux-riscv64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-riscv64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux RISC-V 64 because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
@@ -234,14 +234,14 @@ else
       export SHOULD_BUILD_TAR="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-linux-loong64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-loong64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux Loong64 because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-web-linux-loong64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-loong64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux Loong64 because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
@@ -262,14 +262,14 @@ else
     export SHOULD_BUILD_RPM="no"
     export SHOULD_BUILD_TAR="no"
 
-    if [[ -z $( contains "${APP_NAME_LC}-reh-linux-s390x-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-s390x-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux s390x because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ -z $( contains "${APP_NAME_LC}-reh-web-linux-s390x-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-s390x-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux s390x because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
@@ -320,21 +320,21 @@ else
       export SHOULD_BUILD_SNAP="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-linux-x64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-linux-x64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux x64 because we have no REH archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH="no"
     fi
 
-    if [[ "${CHECK_REH}" != "no" && -z $( contains "${APP_NAME_LC}-reh-web-linux-x64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ "${CHECK_REH}" != "no" && -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-reh-web-linux-x64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux x64 because we have no REH-web archive"
       export SHOULD_BUILD="yes"
     else
       export SHOULD_BUILD_REH_WEB="no"
     fi
 
-    if [[ -z $( contains "${APP_NAME_LC}-cli-linux-x64-${RELEASE_VERSION}.tar.gz" ) ]]; then
+    if [[ -z $( contains "${PACKAGE_NAME_HYPHEN_LOWER}-cli-linux-x64-${RELEASE_VERSION}.tar.gz" ) ]]; then
       echo "Building on Linux x64 because we have no CLI archive"
       export SHOULD_BUILD="yes"
     else

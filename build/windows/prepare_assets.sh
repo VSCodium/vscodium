@@ -7,7 +7,7 @@ npm run gulp "vscode-win32-${VSCODE_ARCH}-inno-updater"
 # . ../build/windows/appx/build.sh
 
 if [[ "${SHOULD_BUILD_ZIP}" != "no" ]]; then
-  7z.exe a -tzip "../assets/${APP_NAME}-win32-${VSCODE_ARCH}-${RELEASE_VERSION}.zip" -x!CodeSignSummary*.md -x!tools "../VSCode-win32-${VSCODE_ARCH}/*" -r
+  7z.exe a -tzip "../assets/${PACKAGE_NAME_HYPHEN_UPPER}-win32-${VSCODE_ARCH}-${RELEASE_VERSION}.zip" -x!CodeSignSummary*.md -x!tools "../VSCode-win32-${VSCODE_ARCH}/*" -r
 fi
 
 if [[ "${SHOULD_BUILD_EXE_SYS}" != "no" ]]; then
@@ -32,22 +32,22 @@ cd ..
 
 if [[ "${SHOULD_BUILD_EXE_SYS}" != "no" ]]; then
   echo "Moving System EXE"
-  mv "vscode\\.build\\win32-${VSCODE_ARCH}\\system-setup\\VSCodeSetup.exe" "assets\\${APP_NAME}Setup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
+  mv "vscode\\.build\\win32-${VSCODE_ARCH}\\system-setup\\VSCodeSetup.exe" "assets\\${PACKAGE_NAME_EMPTY_UPPER}Setup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
 fi
 
 if [[ "${SHOULD_BUILD_EXE_USR}" != "no" ]]; then
   echo "Moving User EXE"
-  mv "vscode\\.build\\win32-${VSCODE_ARCH}\\user-setup\\VSCodeSetup.exe" "assets\\${APP_NAME}UserSetup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
+  mv "vscode\\.build\\win32-${VSCODE_ARCH}\\user-setup\\VSCodeSetup.exe" "assets\\${PACKAGE_NAME_EMPTY_UPPER}UserSetup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
 fi
 
 if [[ "${VSCODE_ARCH}" == "ia32" || "${VSCODE_ARCH}" == "x64" ]]; then
   if [[ "${SHOULD_BUILD_MSI}" != "no" ]]; then
     echo "Moving MSI"
-    mv "build\\windows\\msi\\releasedir\\${APP_NAME}-${VSCODE_ARCH}-${RELEASE_VERSION}.msi" assets/
+    mv "build\\windows\\msi\\releasedir\\${PACKAGE_NAME_HYPHEN_UPPER}-${VSCODE_ARCH}-${RELEASE_VERSION}.msi" assets/
   fi
 
   if [[ "${SHOULD_BUILD_MSI_NOUP}" != "no" ]]; then
     echo "Moving MSI with disabled updates"
-    mv "build\\windows\\msi\\releasedir\\${APP_NAME}-${VSCODE_ARCH}-updates-disabled-${RELEASE_VERSION}.msi" assets/
+    mv "build\\windows\\msi\\releasedir\\${PACKAGE_NAME_HYPHEN_UPPER}-${VSCODE_ARCH}-updates-disabled-${RELEASE_VERSION}.msi" assets/
   fi
 fi

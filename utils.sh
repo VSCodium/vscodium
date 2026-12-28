@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
 APP_NAME="${APP_NAME:-VSCodium AI}"
-APP_NAME_LC="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
+PACKAGE_NAME_EMPTY_UPPER=$( echo "${APP_NAME}" | sed 's/ //g' )
+PACKAGE_NAME_HYPHEN_UPPER=$( echo "${APP_NAME}" | sed 's/ /-/g' )
+PACKAGE_NAME_HYPHEN_LOWER=$( echo "${PACKAGE_NAME_HYPHEN_UPPER}" | sed 's/./\L&/g' )
 ASSETS_REPOSITORY="${ASSETS_REPOSITORY:-VSCodium/vscodium-ai}"
 BINARY_NAME="${BINARY_NAME:-codium-ai}"
 FOSS_BUILD="${FOSS_BUILD:-yes}"
@@ -10,9 +12,9 @@ ORG_NAME="${ORG_NAME:-VSCodium}"
 TUNNEL_APP_NAME="${TUNNEL_APP_NAME:-"${BINARY_NAME}-tunnel"}"
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-  GLOBAL_DIRNAME="${GLOBAL_DIRNAME:-"${APP_NAME_LC}"}-insiders"
+  GLOBAL_DIRNAME="${GLOBAL_DIRNAME:-"${PACKAGE_NAME_HYPHEN_LOWER}"}-insiders"
 else
-  GLOBAL_DIRNAME="${GLOBAL_DIRNAME:-"${APP_NAME_LC}"}"
+  GLOBAL_DIRNAME="${GLOBAL_DIRNAME:-"${PACKAGE_NAME_HYPHEN_LOWER}"}"
 fi
 
 # All common functions can be added to this file
@@ -52,12 +54,14 @@ apply_patch() {
   cp $1{,.bak}
 
   replace "s|!!APP_NAME!!|${APP_NAME}|g" "$1"
-  replace "s|!!APP_NAME_LC!!|${APP_NAME_LC}|g" "$1"
   replace "s|!!ASSETS_REPOSITORY!!|${ASSETS_REPOSITORY}|g" "$1"
   replace "s|!!BINARY_NAME!!|${BINARY_NAME}|g" "$1"
   replace "s|!!GH_REPO_PATH!!|${GH_REPO_PATH}|g" "$1"
   replace "s|!!GLOBAL_DIRNAME!!|${GLOBAL_DIRNAME}|g" "$1"
   replace "s|!!ORG_NAME!!|${ORG_NAME}|g" "$1"
+  replace "s|!!PACKAGE_NAME_EMPTY_UPPER!!|${PACKAGE_NAME_EMPTY_UPPER}|g" "$1"
+  replace "s|!!PACKAGE_NAME_HYPHEN_LOWER!!|${PACKAGE_NAME_HYPHEN_LOWER}|g" "$1"
+  replace "s|!!PACKAGE_NAME_HYPHEN_UPPER!!|${PACKAGE_NAME_HYPHEN_UPPER}|g" "$1"
   replace "s|!!RELEASE_VERSION!!|${RELEASE_VERSION}|g" "$1"
   replace "s|!!TUNNEL_APP_NAME!!|${TUNNEL_APP_NAME}|g" "$1"
 

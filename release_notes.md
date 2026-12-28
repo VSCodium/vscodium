@@ -8,56 +8,56 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td rowspan="8">Windows</td>
       <td>User Installer</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@UserSetup-x64-@@VERSION@@@@QUALITY@@.exe">@@APP_NAME@@UserSetup-x64-@@VERSION@@@@QUALITY@@.exe</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_EMPTY_UPPER@@UserSetup-x64-@@VERSION@@@@QUALITY@@.exe">@@PACKAGE_NAME_EMPTY_UPPER@@UserSetup-x64-@@VERSION@@@@QUALITY@@.exe</a></td>
    </tr>
    <tr>
       <td>System Installer</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@Setup-x64-@@VERSION@@@@QUALITY@@.exe">@@APP_NAME@@Setup-x64-@@VERSION@@@@QUALITY@@.exe</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_EMPTY_UPPER@@Setup-x64-@@VERSION@@@@QUALITY@@.exe">@@PACKAGE_NAME_EMPTY_UPPER@@Setup-x64-@@VERSION@@@@QUALITY@@.exe</a></td>
    </tr>
    <tr>
       <td>.zip</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-win32-x64-@@VERSION@@@@QUALITY@@.zip">@@APP_NAME@@-win32-x64-@@VERSION@@@@QUALITY@@.zip</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-win32-x64-@@VERSION@@@@QUALITY@@.zip">@@PACKAGE_NAME_HYPHEN_UPPER@@-win32-x64-@@VERSION@@@@QUALITY@@.zip</a></td>
    </tr>
    <tr>
       <td>.msi - updates enabled</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-x64-@@VERSION@@@@QUALITY@@.msi">@@APP_NAME@@-x64-@@VERSION@@@@QUALITY@@.msi</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-x64-@@VERSION@@@@QUALITY@@.msi">@@PACKAGE_NAME_HYPHEN_UPPER@@-x64-@@VERSION@@@@QUALITY@@.msi</a></td>
    </tr>
    <tr>
       <td>.msi - updates disabled</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-x64-updates-disabled-@@VERSION@@@@QUALITY@@.msi">@@APP_NAME@@-x64-updates-disabled-@@VERSION@@@@QUALITY@@.msi</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-x64-updates-disabled-@@VERSION@@@@QUALITY@@.msi">@@PACKAGE_NAME_HYPHEN_UPPER@@-x64-updates-disabled-@@VERSION@@@@QUALITY@@.msi</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-win32-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td rowspan="5">macOS</td>
       <td>.dmg</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@.x64.@@VERSION@@@@QUALITY@@.dmg">@@APP_NAME@@.x64.@@VERSION@@@@QUALITY@@.dmg</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@.x64.@@VERSION@@@@QUALITY@@.dmg">@@PACKAGE_NAME_HYPHEN_UPPER@@.x64.@@VERSION@@@@QUALITY@@.dmg</a></td>
    </tr>
    <tr>
       <td>.zip</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-darwin-x64-@@VERSION@@@@QUALITY@@.zip">@@APP_NAME@@-darwin-x64-@@VERSION@@@@QUALITY@@.zip</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-darwin-x64-@@VERSION@@@@QUALITY@@.zip">@@PACKAGE_NAME_HYPHEN_UPPER@@-darwin-x64-@@VERSION@@@@QUALITY@@.zip</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-darwin-x64-@@VERSION@@.@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-darwin-x64-@@VERSION@@.@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-darwin-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
    <td rowspan="8">Linux</td>
@@ -70,7 +70,7 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>.tar.gz</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME@@-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>AppImage</td>
@@ -85,15 +85,15 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td rowspan="3">Alpine</td>
@@ -103,11 +103,11 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-alpine-x64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
 
@@ -117,40 +117,40 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td rowspan="4">Windows</td>
       <td>User Installer</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@UserSetup-arm64-@@VERSION@@@@QUALITY@@.exe">@@APP_NAME@@UserSetup-arm64-@@VERSION@@@@QUALITY@@.exe</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_EMPTY_UPPER@@UserSetup-arm64-@@VERSION@@@@QUALITY@@.exe">@@PACKAGE_NAME_EMPTY_UPPER@@UserSetup-arm64-@@VERSION@@@@QUALITY@@.exe</a></td>
    </tr>
    <tr>
       <td>System Installer</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@Setup-arm64-@@VERSION@@@@QUALITY@@.exe">@@APP_NAME@@Setup-arm64-@@VERSION@@@@QUALITY@@.exe</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_EMPTY_UPPER@@Setup-arm64-@@VERSION@@@@QUALITY@@.exe">@@PACKAGE_NAME_EMPTY_UPPER@@Setup-arm64-@@VERSION@@@@QUALITY@@.exe</a></td>
    </tr>
    <tr>
       <td>.zip</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-win32-arm64-@@VERSION@@@@QUALITY@@.zip">@@APP_NAME@@-win32-arm64-@@VERSION@@@@QUALITY@@.zip</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-win32-arm64-@@VERSION@@@@QUALITY@@.zip">@@PACKAGE_NAME_HYPHEN_UPPER@@-win32-arm64-@@VERSION@@@@QUALITY@@.zip</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-win32-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-win32-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-win32-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-win32-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td rowspan="5">macOS</td>
       <td>.dmg</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@.arm64.@@VERSION@@@@QUALITY@@.dmg">@@APP_NAME@@.arm64.@@VERSION@@@@QUALITY@@.dmg</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@.arm64.@@VERSION@@@@QUALITY@@.dmg">@@PACKAGE_NAME_HYPHEN_UPPER@@.arm64.@@VERSION@@@@QUALITY@@.dmg</a></td>
    </tr>
    <tr>
       <td>.zip</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-darwin-arm64-@@VERSION@@@@QUALITY@@.zip">@@APP_NAME@@-darwin-arm64-@@VERSION@@@@QUALITY@@.zip</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-darwin-arm64-@@VERSION@@@@QUALITY@@.zip">@@PACKAGE_NAME_HYPHEN_UPPER@@-darwin-arm64-@@VERSION@@@@QUALITY@@.zip</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-darwin-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td rowspan="8">Linux</td>
@@ -163,7 +163,7 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>.tar.gz</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME@@-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>AppImage</td>
@@ -178,15 +178,15 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td rowspan="3">Alpine</td>
@@ -196,11 +196,11 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-alpine-arm64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
 
@@ -219,19 +219,19 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>.tar.gz</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME@@-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-armhf-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
 
@@ -249,19 +249,19 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    </tr>
    <tr>
       <td>.tar.gz</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME@@-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>CLI</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-cli-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-cli-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-cli-linux-ppc64le-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
 
@@ -271,15 +271,15 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td rowspan="3">Linux</td>
       <td>.tar.gz</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME@@-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-riscv64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
 
@@ -289,15 +289,15 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td rowspan="3">Linux</td>
       <td>.tar.gz</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME@@-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME@@-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_UPPER@@-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-loong64-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
 
@@ -307,10 +307,10 @@ update vscode to [@@MS_TAG@@](@@MS_URL@@)
    <tr>
       <td rowspan="2">Linux</td>
       <td>Remote Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
    <tr>
       <td>Web Host</td>
-      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@APP_NAME_LC@@-reh-web-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz">@@APP_NAME_LC@@-reh-web-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
+      <td><a href="https://github.com/@@ASSETS_REPOSITORY@@/releases/download/@@VERSION@@@@QUALITY@@/@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz">@@PACKAGE_NAME_HYPHEN_LOWER@@-reh-web-linux-s390x-@@VERSION@@@@QUALITY@@.tar.gz</a></td>
    </tr>
 </table>
