@@ -51,7 +51,7 @@ fi
 
 if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
   echo "Building REH"
-   npm run gulp vscode-reh-min-prepack
+  npm run gulp vscode-reh-min-prepack
 
   if [[ "${FOSS_BUILD}" == "no" ]]; then
     . ../package_foss_no.sh
