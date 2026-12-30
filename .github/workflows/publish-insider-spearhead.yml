@@ -19,18 +19,19 @@ env:
   BINARY_NAME: codium-ai-insiders
   FOSS_BUILD: no
   GH_REPO_PATH: ${{ github.repository }}
+  IS_SPEARHEAD: yes
   MAX_OLD_SPACE_SIZE: 12288
   ORG_NAME: ${{ github.repository_owner }}
-  OS_NAME: osx
+  OS_NAME: linux
   SOURCEMAPS_REPOSITORY: ${{ github.repository_owner }}/sourcemaps-ai
   VERSIONS_REPOSITORY: ${{ github.repository_owner }}/versions-ai
-  VSCODE_ARCH: arm64
+  VSCODE_ARCH: x64
   VSCODE_LATEST: ${{ github.event.inputs.dont_update == 'true' && 'no' || 'yes' }}
   VSCODE_QUALITY: insider
 
 jobs:
   check:
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     permissions: {}
     outputs:
       MS_COMMIT: ${{ env.MS_COMMIT }}
@@ -51,13 +52,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEW_RELEASE: ${{ github.event.inputs.new_release }}
-          IS_SPEARHEAD: 'yes'
         run: . check_tags.sh
 
   build:
     needs:
       - check
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     environment: publish-release
     permissions:
       contents: write   # Release
@@ -74,17 +74,29 @@ jobs:
           ref: insider
           persist-credentials: false
 
+      - name: Setup GCC
+        uses: egor-tensin/setup-gcc@e06c44b6df51fa631dbc917dfb0ebcc5cec0aa5b # v2.0.3
+        with:
+          version: 10
+          platform: x64
+
       - name: Setup Node.js environment
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
+      - name: Setup Python 3
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: sudo apt-get update -y && sudo apt-get install -y libkrb5-dev pkg-config libssl-dev
+
       - name: Clone VSCode repo
         run: . get_repo.sh
 
       - name: Build
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./build.sh
 
       - name: Import GPG key

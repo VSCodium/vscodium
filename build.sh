@@ -60,7 +60,7 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
     rm -f .build/extensions/ms-vscode.js-debug/src/win32-app-container-tokens.*.node
 
     # in CI, packaging will be done by a different job
-    if [[ "${CI_BUILD}" == "no" ]]; then
+    if [[ "${CI_BUILD}" == "no" ]] || [[ "${IS_SPEARHEAD}" == "yes" ]]; then
       . ../package.sh
 
       find "../VSCode-linux-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
@@ -70,10 +70,22 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
   fi
 
   if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
+    npm run gulp vscode-reh-min-prepack
+
+    if [[ "${FOSS_BUILD}" == "no" ]]; then
+      . ../package_foss_no.sh
+    fi
+
     npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"
   fi
 
   if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
+    npm run gulp vscode-reh-web-min-prepack
+
+    if [[ "${FOSS_BUILD}" == "no" ]]; then
+      . ../package_foss_no.sh
+    fi
+
     npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"
   fi
 

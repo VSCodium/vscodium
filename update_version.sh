@@ -18,6 +18,10 @@ fi
 # Support for GitHub Enterprise
 GH_HOST="${GH_HOST:-github.com}"
 
+PACKAGE_NAME_EMPTY_UPPER=$( echo "${APP_NAME}" | sed 's/ //g' )
+PACKAGE_NAME_HYPHEN_UPPER=$( echo "${APP_NAME}" | sed 's/ /-/g' )
+PACKAGE_NAME_HYPHEN_LOWER=$( echo "${PACKAGE_NAME_HYPHEN_UPPER}" | sed 's/./\L&/g' )
+
 if [[ "${FORCE_UPDATE}" == "true" ]]; then
   . version.sh
 fi
@@ -148,36 +152,36 @@ git remote add origin "https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@${GH_HOST}/${V
 cd ..
 
 if [[ "${OS_NAME}" == "osx" ]]; then
-  ASSET_NAME="${APP_NAME}-darwin-${VSCODE_ARCH}-${RELEASE_VERSION}.zip"
+  ASSET_NAME="${PACKAGE_NAME_HYPHEN_UPPER}-darwin-${VSCODE_ARCH}-${RELEASE_VERSION}.zip"
   VERSION_PATH="${VSCODE_QUALITY}/darwin/${VSCODE_ARCH}"
   updateLatestVersion
 elif [[ "${OS_NAME}" == "windows" ]]; then
   # system installer
-  ASSET_NAME="${APP_NAME}Setup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
+  ASSET_NAME="${PACKAGE_NAME_EMPTY_UPPER}Setup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
   VERSION_PATH="${VSCODE_QUALITY}/win32/${VSCODE_ARCH}/system"
   updateLatestVersion
 
   # user installer
-  ASSET_NAME="${APP_NAME}UserSetup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
+  ASSET_NAME="${PACKAGE_NAME_EMPTY_UPPER}UserSetup-${VSCODE_ARCH}-${RELEASE_VERSION}.exe"
   VERSION_PATH="${VSCODE_QUALITY}/win32/${VSCODE_ARCH}/user"
   updateLatestVersion
 
   # windows archive
-  ASSET_NAME="${APP_NAME}-win32-${VSCODE_ARCH}-${RELEASE_VERSION}.zip"
+  ASSET_NAME="${PACKAGE_NAME_HYPHEN_UPPER}-win32-${VSCODE_ARCH}-${RELEASE_VERSION}.zip"
   VERSION_PATH="${VSCODE_QUALITY}/win32/${VSCODE_ARCH}/archive"
   updateLatestVersion
 
   if [[ "${VSCODE_ARCH}" == "ia32" || "${VSCODE_ARCH}" == "x64" ]]; then
     # msi
     if [[ "${SHOULD_BUILD_MSI}" != "no" ]]; then
-      ASSET_NAME="${APP_NAME}-${VSCODE_ARCH}-${RELEASE_VERSION}.msi"
+      ASSET_NAME="${PACKAGE_NAME_HYPHEN_UPPER}-${VSCODE_ARCH}-${RELEASE_VERSION}.msi"
       VERSION_PATH="${VSCODE_QUALITY}/win32/${VSCODE_ARCH}/msi"
       updateLatestVersion
     fi
 
     # updates-disabled msi
     if [[ "${SHOULD_BUILD_MSI_NOUP}" != "no" ]]; then
-      ASSET_NAME="${APP_NAME}-${VSCODE_ARCH}-updates-disabled-${RELEASE_VERSION}.msi"
+      ASSET_NAME="${PACKAGE_NAME_HYPHEN_UPPER}-${VSCODE_ARCH}-updates-disabled-${RELEASE_VERSION}.msi"
       VERSION_PATH="${VSCODE_QUALITY}/win32/${VSCODE_ARCH}/msi-updates-disabled"
       updateLatestVersion
     fi
@@ -186,7 +190,7 @@ else # linux
   # update service links to tar.gz file
   # see https://update.code.visualstudio.com/api/update/linux-x64/stable/VERSION
   # as examples
-  ASSET_NAME="${APP_NAME}-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz"
+  ASSET_NAME="${PACKAGE_NAME_HYPHEN_UPPER}-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz"
   VERSION_PATH="${VSCODE_QUALITY}/linux/${VSCODE_ARCH}"
   updateLatestVersion
 fi

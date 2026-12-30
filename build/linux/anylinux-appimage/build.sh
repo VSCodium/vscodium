@@ -22,6 +22,9 @@ NAME_LONG=$(jq -r '.nameLong' ./AppDir/bin/resources/app/product.json)
 NAME_SHORT=$(jq -r '.nameShort' ./AppDir/bin/resources/app/product.json)
 NAME=$(jq -r '.applicationName' ./AppDir/bin/resources/app/product.json)
 ICON=$(jq -r '.linuxIconName' ./AppDir/bin/resources/app/product.json)
+PACKAGE_NAME_EMPTY_UPPER=$( echo "${APP_NAME}" | sed 's/ //g' )
+PACKAGE_NAME_HYPHEN_UPPER=$( echo "${APP_NAME}" | sed 's/ /-/g' )
+PACKAGE_NAME_HYPHEN_LOWER=$( echo "${PACKAGE_NAME_HYPHEN_UPPER}" | sed 's/./\L&/g' )
 URLPROTOCOL=$(jq -r '.urlProtocol' ./AppDir/bin/resources/app/product.json)
 VERSION="${RELEASE_VERSION%-insider}"
 
@@ -55,10 +58,10 @@ sed -i \
   ./AppDir/bin/cli-router.hook
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-  export OUTNAME=${APP_NAME}-Insiders-${VERSION}-anylinux-"${ARCH}".AppImage
+  export OUTNAME=${PACKAGE_NAME_HYPHEN_UPPER}-Insiders-${VERSION}-anylinux-"${ARCH}".AppImage
   repo="vscodium-insiders"
 else
-  export OUTNAME=${APP_NAME}-${VERSION}-anylinux-"${ARCH}".AppImage
+  export OUTNAME=${PACKAGE_NAME_HYPHEN_UPPER}-${VERSION}-anylinux-"${ARCH}".AppImage
   repo=${GITHUB_REPOSITORY#*/}
 fi
 
