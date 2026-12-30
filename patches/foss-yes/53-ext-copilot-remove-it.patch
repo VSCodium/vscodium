@@ -1,5 +1,5 @@
 diff --git a/build/gulpfile.reh.ts b/build/gulpfile.reh.ts
-index 35bcefde..20352a89 100644
+index 399dfcc2..9db13007 100644
 --- a/build/gulpfile.reh.ts
 +++ b/build/gulpfile.reh.ts
 @@ -25,3 +25,3 @@ import rceditCallback from 'rcedit';
@@ -12,7 +12,7 @@ index 35bcefde..20352a89 100644
 -import { ensureCopilotPlatformPackage, getCopilotExcludeFilter, getCopilotRuntimePrebuildFiles, getCopilotTgrepExcludeFilter, getRipgrepExcludeFilter, prepareBuiltInCopilotRipgrepShim } from './lib/copilot.ts';
 +import { getRipgrepExcludeFilter } from './lib/copilot.ts';
  import { readAgentSdkResults } from './agent-sdk/common.ts';
-@@ -361,7 +361,3 @@ function packageTask(type: string, platform: string, arch: string, sourceFolderN
+@@ -362,7 +362,3 @@ function packageTask(type: string, platform: string, arch: string, sourceFolderN
  			.pipe(util.cleanNodeModules(path.join(import.meta.dirname, `.moduleignore.${process.platform}`)));
 -		ensureCopilotPlatformPackage(platform, arch, 'remote/node_modules');
 -		const copilotRuntimePrebuilds = gulp.src(getCopilotRuntimePrebuildFiles(platform, arch, 'remote/node_modules'), { base: 'remote', dot: true, allowEmpty: true });
@@ -21,12 +21,12 @@ index 35bcefde..20352a89 100644
 -			.pipe(filter(getCopilotTgrepExcludeFilter(platform, arch)))
 +		const deps = es.merge(cleanedDeps)
  			.pipe(filter(getRipgrepExcludeFilter(platform, arch)))
-@@ -491,4 +487,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -492,4 +488,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  			promisify(glob)('**/tgrep.exe', { cwd }),
 -			// TODO@anthonykim1 Remove once @github/copilot ships OneAuthInterop.dll with complete version information.
 -			promisify(glob)('**/OneAuthInterop.dll', { cwd }),
  		])).flatMap(o => o);
-@@ -522,12 +516,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -523,12 +517,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  
 -function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destinationFolderName: string) {
 -	return async () => {
@@ -39,16 +39,16 @@ index 35bcefde..20352a89 100644
 -}
 -
  ['reh', 'reh-web'].forEach(type => {
-@@ -551,3 +535,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+@@ -552,3 +536,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
  				packageTask(type, platform, arch, sourceFolderName, destinationFolderName),
 -				prepareCopilotRipgrepShimTaskREH(platform, arch, destinationFolderName)
  			];
-@@ -566,3 +549,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+@@ -567,3 +550,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
  				compileNonNativeExtensionsBuildTask,
 -				compileCopilotExtensionBuildTask,
  				compileExtensionMediaBuildTask,
 diff --git a/build/gulpfile.vscode.ts b/build/gulpfile.vscode.ts
-index f778021f..f3a49ba9 100644
+index 84dc0cce..cefa21ac 100644
 --- a/build/gulpfile.vscode.ts
 +++ b/build/gulpfile.vscode.ts
 @@ -26,8 +26,6 @@ import { createAsar } from './lib/asar.ts';
@@ -81,7 +81,27 @@ index f778021f..f3a49ba9 100644
 -	return version;
 -}
  
-@@ -200,20 +182,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+@@ -128,3 +110,3 @@ function getFoundryLocalExcludeFilter(): string[] {
+ 
+-function packageTask(platform: string, arch: string, sourceFolderName: string, destinationFolderName: string, _opts?: { stats?: boolean }) {
++function packageTask(platform: string, arch: string, sourceFolderName: string, destinationFolderName: string, _opts?: { stats?: boolean; }) {
+ 	const destination = path.join(path.dirname(root), destinationFolderName);
+@@ -154,3 +136,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 		const platformSpecificBuiltInExtensionsExclusions = product.builtInExtensions.filter(ext => {
+-			if (!(ext as { platforms?: string[] }).platforms) {
++			if (!(ext as { platforms?: string[]; }).platforms) {
+ 				return false;
+@@ -158,3 +140,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 
+-			const set = new Set((ext as { platforms?: string[] }).platforms);
++			const set = new Set((ext as { platforms?: string[]; }).platforms);
+ 			return !set.has(platform);
+@@ -171,3 +153,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 		let version = packageJson.version;
+-		const quality = (product as { quality?: string }).quality;
++		const quality = (product as { quality?: string; }).quality;
+ 
+@@ -201,20 +183,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
  				json.version = version;
 -				json.copilotVersions = {
 -					runtime: copilotRuntimeVersion,
@@ -102,7 +122,7 @@ index f778021f..f3a49ba9 100644
 -					json.dictationRuntime = dictationRuntime;
 -				}
  				return json;
-@@ -246,9 +210,5 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+@@ -247,9 +211,5 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
  			.pipe(util.cleanNodeModules(path.join(import.meta.dirname, `.moduleignore.${process.platform}`)));
 -		ensureCopilotPlatformPackage(platform, arch);
 -		const copilotRuntimePrebuilds = gulp.src(getCopilotRuntimePrebuildFiles(platform, arch), { base: '.', dot: true, allowEmpty: true });
@@ -113,12 +133,12 @@ index f778021f..f3a49ba9 100644
 -			.pipe(filter(getCopilotTgrepExcludeFilter(platform, arch)))
 +		const deps = es.merge(cleanedDeps, osProxyResolverPlatformPackage)
  			.pipe(filter(getRipgrepExcludeFilter(platform, arch)))
-@@ -262,4 +222,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
- 				'**/@vscode/ripgrep-universal/bin/**',
+@@ -263,4 +223,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 				'**/@vscodium/ripgrep-universal/bin/**',
 -				// The SDK runtime wrapper and native module must remain adjacent on disk.
 -				'**/@github/copilot-sdk-{darwin,linux,linuxmusl,win32}-*/**',
  				// The Dev Container CLI is spawned as an external Node process,
-@@ -422,16 +380,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+@@ -424,16 +382,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
  
 -			// Setup publishes it next to the copilot.exe shim; see build/win32/copilot.iss.
 -			result = es.merge(result, gulp.src('resources/win32/bin/copilot.sh', { base: 'resources/win32' })
@@ -135,12 +155,17 @@ index f778021f..f3a49ba9 100644
 -				.pipe(rename(f => { f.dirname = 'bin/copilot-shim'; f.basename = 'copilot'; f.extname = ''; })));
 -
  			result = es.merge(result, gulp.src('.build/policies/win32/**', { base: '.build/policies/win32' })
-@@ -516,4 +460,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -453,3 +397,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 					.pipe(replace('@@FileExplorerContextMenuID@@', quality === 'stable' ? 'OpenWithCode' : 'OpenWithCodeInsiders'))
+-					.pipe(replace('@@FileExplorerContextMenuCLSID@@', (product as { win32ContextMenu?: Record<string, { clsid: string }> }).win32ContextMenu![arch].clsid))
++					.pipe(replace('@@FileExplorerContextMenuCLSID@@', (product as { win32ContextMenu?: Record<string, { clsid: string; }>; }).win32ContextMenu![arch].clsid))
+ 					.pipe(replace('@@FileExplorerContextMenuDLL@@', `${quality === 'stable' ? 'code' : 'code_insider'}_explorer_command_${arch}.dll`))
+@@ -518,4 +462,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  			glob('**/*explorer_command*.dll', { cwd }),
 -			// TODO@anthonykim1 Remove once @github/copilot ships OneAuthInterop.dll with complete version information.
 -			glob('**/OneAuthInterop.dll', { cwd }),
  		])).flatMap(o => o);
-@@ -547,19 +489,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -549,19 +491,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  
 -function prepareCopilotRipgrepShimTask(platform: string, arch: string, destinationFolderName: string) {
 -	const outputDir = path.join(path.dirname(root), destinationFolderName);
@@ -160,7 +185,7 @@ index f778021f..f3a49ba9 100644
 -}
 -
  function generateNodeCompileCacheTask(platform: string, destinationFolderName: string) {
-@@ -599,3 +524,2 @@ BUILD_TARGETS.forEach(buildTarget => {
+@@ -601,3 +526,2 @@ BUILD_TARGETS.forEach(buildTarget => {
  			packageTask(platform, arch, sourceFolderName, destinationFolderName),
 -			prepareCopilotRipgrepShimTask(platform, arch, destinationFolderName)
  		];
@@ -196,7 +221,7 @@ index 6405a015..722d0e1e 100644
 -
  	// foundry-local-sdk's libraryPath redirects its shared libraries but not its
 diff --git a/package-lock.json b/package-lock.json
-index 3988197d..a34db59d 100644
+index 3c3d8c65..d6c95926 100644
 --- a/package-lock.json
 +++ b/package-lock.json
 @@ -12,5 +12,3 @@
@@ -551,10 +576,8 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
      "node_modules/@gulp-sourcemaps/identity-map": {
-@@ -1752,394 +1420,106 @@
-       "version": "0.1.3",
--      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
--      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
+@@ -1754,424 +1422,104 @@
+       "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
 -      "dev": true,
 -      "engines": {
 -        "node": ">=8"
@@ -660,9 +683,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-android-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-arm64/-/koffi-android-arm64-3.2.1.tgz",
--      "integrity": "sha512-1pJQ4jnZlUJduK9u9DC5CGy3aOgDUPvIXpNb6syV3+Dh5Q/ugezAIGCqvY+w+1mgXsve0pd0NVvJRjdZNHQ6MA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-arm64/-/koffi-android-arm64-3.5.1.tgz",
+-      "integrity": "sha512-9SmF2Loz4vhZKLjS4bN7pj5q+d1sDjRzJd99QPHVu+lDVh7TEKbFl3ByFz81GagwDgHZ+cJzd77L6Uu+d883CQ==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -676,9 +699,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-android-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-x64/-/koffi-android-x64-3.2.1.tgz",
--      "integrity": "sha512-HH40xGh3gVQifjOBnhwT2tECC0lL1lYe+nxHvWNSzxDIyQNcVPXg38ta7vuONRFpD+uIrw7fqGYLzbZIagkVcg==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-x64/-/koffi-android-x64-3.5.1.tgz",
+-      "integrity": "sha512-pg3IC66VGprYxqhhno203EzLmkpVPCm5h5Y2L1WnRIL4U/NOIYxgQ2156R3o0tJjhm7vXzFruGwVZ+/ffC3pzg==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -692,9 +715,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-darwin-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-arm64/-/koffi-darwin-arm64-3.2.1.tgz",
--      "integrity": "sha512-Vj4h+xcjc5+Cn0DhPHjgRX4omKAv96Kehtcd+1YgYuY2W7FvQn9vS+3SmzVwhC5Qmg9bIwUZObYQ8T/4hBqQqA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-arm64/-/koffi-darwin-arm64-3.5.1.tgz",
+-      "integrity": "sha512-zG+PeEzi0EKVWmN8dQZE8SYNmtrj95si2Lg5jqV+lh7QQDd4xTIAazkyS2iRTGMGpXfFNlvzC6V8nqND5ucZSA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -708,9 +731,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-darwin-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-x64/-/koffi-darwin-x64-3.2.1.tgz",
--      "integrity": "sha512-gFCWxNBTZIvxo1p+PURWfsy2Ctj5FGnVVs1f03lTLhBvmxEto70pdIiFztdFLDFkAJ1pmtQmruRKapeK+E8YPA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-x64/-/koffi-darwin-x64-3.5.1.tgz",
+-      "integrity": "sha512-vM0VWeSvfMRwDlEd2X+/cAiroe5EYweHMJLfFLNRDehYJnZ/2XPBmTZtJDD+JJZbgB7uOTlmg4YVBMsdI91ZwQ==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -724,9 +747,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-freebsd-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-arm64/-/koffi-freebsd-arm64-3.2.1.tgz",
--      "integrity": "sha512-qj+f1s2e6vULaUG1cdlTcCXmunCq2t+rjxku1+esaMIqVnHpOwj0QzPuInG0AFdXjwBNQhyVR/HpDj8daEwwsQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-arm64/-/koffi-freebsd-arm64-3.5.1.tgz",
+-      "integrity": "sha512-sf7BV1avmqdPFU0ZtG4a+CrCJyjtJ8CYTjOLgeJIEh5wn34X/uolyPJ0HM7AQpR8eh7ufrhOMGx2NCAXvi2etA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -740,9 +763,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-freebsd-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-ia32/-/koffi-freebsd-ia32-3.2.1.tgz",
--      "integrity": "sha512-6olHb1Qfgai0jjs6ddlDDD0ZfsCxy7SPi8rMRpuYQWH0qhgtyQu82hw5b1p7z+TJ0zZP3ZeQQ6l+U/MlM1ICHQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-ia32/-/koffi-freebsd-ia32-3.5.1.tgz",
+-      "integrity": "sha512-42txNGzZbk80NRUJ4OALX5DX/w7Xn88nyROb84qonwsd4A3stEmj9pZLPi9u5XlfgfjWpt26i1Gpt4Wj65u6NA==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -756,9 +779,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-freebsd-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-x64/-/koffi-freebsd-x64-3.2.1.tgz",
--      "integrity": "sha512-Dikhw1ySYNVMkmeFvFVjnU5Wdk6mffNoOjJxm9bTG96vg7OlemylxqdEven47R1YJ3yzNVJn/MlQ207ORWfi2w==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-x64/-/koffi-freebsd-x64-3.5.1.tgz",
+-      "integrity": "sha512-KGo2WGkP7Pv+m0Kuc56I8cfRFsgmUmKDJq+km6mkj9sj3+i3Raup42PJlJ8dDXZbBLdGtoTbzXdcxJdv4I4kAA==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -772,9 +795,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-arm": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm/-/koffi-linux-arm-3.2.1.tgz",
--      "integrity": "sha512-OfwUwZylidq95wQKp6ClInULrfB2giu7dqM6Rhe0zAe6lES5I2SXNw15T9+GnRHk3/9hKT2XZ37OZLaKSyWNLA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm/-/koffi-linux-arm-3.5.1.tgz",
+-      "integrity": "sha512-SWR3bbOt22u3+kPrxIo7i6bbt4viYKorr6IiXHXQ2CDsM74PB1ANby91e3RqKdriH4QW5dV4uxOaU45zOTxfQw==",
 -      "cpu": [
 -        "arm"
 -      ],
@@ -788,9 +811,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm64/-/koffi-linux-arm64-3.2.1.tgz",
--      "integrity": "sha512-K+cGUL5iBcDqxmsocrjmlASqDf24gc7artbVW3PewG2c9AqwC63lezgwvB85Nx4lZAQjB6zIFHh9A7t1yGbwhw==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm64/-/koffi-linux-arm64-3.5.1.tgz",
+-      "integrity": "sha512-8vw6pFLGK4qkdY5q4NiWPOFKs0sNTREkxdyi41EpCSusGEEPmCIdJ5bbGxviY4ccoE2+P5VHqFZbl+y6hqkQWA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -804,9 +827,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-ia32/-/koffi-linux-ia32-3.2.1.tgz",
--      "integrity": "sha512-rxj6UYjU1qd98gxNQOSCdLpc5cPRi5Giq9rNd3jnGuSNIyMkwa6Dxw4cUjmhIBCYESMJtmNt5NWnJp5u9wTfYQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-ia32/-/koffi-linux-ia32-3.5.1.tgz",
+-      "integrity": "sha512-zH8fzOj7R1Aa2ZlPMGIYK4T7PhdzEY6nE6cNNqRGhvD9FA4sCMlYjuuveAF9tnREEBuHrUKpITyoYatoItIL6g==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -820,9 +843,9 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-loong64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-loong64/-/koffi-linux-loong64-3.2.1.tgz",
--      "integrity": "sha512-aHhnHzkPRmT/IHDlGvESJ/Bs32m8N6UE6Ab6kMeJzgk74IN8af2m/81/wZJtybR1M2UxCV4NmlVNUYQQvSAO3Q==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-loong64/-/koffi-linux-loong64-3.5.1.tgz",
+-      "integrity": "sha512-6wm1ksHAIk3uIRrY/rodqu9p4sS573SWYDf4uRWqg/1twXpBpT1XHfCoJ9aYqPWvk26er1UyQUB3QGtPKrFE/A==",
 -      "cpu": [
 -        "loong64"
 -      ],
@@ -835,10 +858,26 @@ index 3988197d..a34db59d 100644
 -        "url": "https://liberapay.com/Koromix"
 -      }
 -    },
+-    "node_modules/@koromix/koffi-linux-ppc64": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-ppc64/-/koffi-linux-ppc64-3.5.1.tgz",
+-      "integrity": "sha512-/Z3IQjhEtD4EgIuqIS9AxP4/OCIywMXsZX2x6jTrrv1JlU+s9X3LVEuQsI5kUh9d92QBQ6kNy09o+fx5z3qKHg==",
+-      "cpu": [
+-        "ppc64"
+-      ],
+-      "license": "MIT",
+-      "optional": true,
+-      "os": [
+-        "linux"
+-      ],
+-      "funding": {
+-        "url": "https://liberapay.com/Koromix"
+-      }
+-    },
 -    "node_modules/@koromix/koffi-linux-riscv64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-riscv64/-/koffi-linux-riscv64-3.2.1.tgz",
--      "integrity": "sha512-qtQBsjbm3LiirLJvajWmKkNb7ARk7fvJVXdftJ7NtAnF3Xw8EbDvrtvmvtNI1yLPlYcBmlzCCD71hwhWYk0SIA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-riscv64/-/koffi-linux-riscv64-3.5.1.tgz",
+-      "integrity": "sha512-etfo9ETdwizSMbcQIPdurV/sI649HkX65EPGBL/eWWIYq928839QbBrQHbnBIjIkN7euI2fNZEWKFkcGwUJn9w==",
 -      "cpu": [
 -        "riscv64"
 -      ],
@@ -849,17 +888,15 @@ index 3988197d..a34db59d 100644
 -      ],
 -      "funding": {
 -        "url": "https://liberapay.com/Koromix"
-+      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
-+      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
 +      "dev": true,
 +      "engines": {
 +        "node": ">=8"
        }
      },
 -    "node_modules/@koromix/koffi-linux-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-x64/-/koffi-linux-x64-3.2.1.tgz",
--      "integrity": "sha512-c7hw7Qs/r5gnFRTQLcbifBwRU7wiocj+2pVuDQ5Ahb3r36SZmupmgYbTWcLvTW+hul1jd7SKRV0d14ZJq/tvSw==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-x64/-/koffi-linux-x64-3.5.1.tgz",
+-      "integrity": "sha512-JgonkVeXsic592tPyo7SWPouzxYRUi3dwHZwa7YY+Vkji1IYhz5CtmRzu8OP2wEINinPi1LtNDsvpa0y+a8MwA==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -880,12 +917,12 @@ index 3988197d..a34db59d 100644
 +        "@jridgewell/trace-mapping": "^0.3.24"
        }
      },
--    "node_modules/@koromix/koffi-openbsd-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-ia32/-/koffi-openbsd-ia32-3.2.1.tgz",
--      "integrity": "sha512-mmY8fY8LQ/CB52+h3yrMYmVyoxzW3x08S0yI6VNfHWdfU6yJtZkKCbhjmQCYMrWbYKC4gMvwZwCywIGPAkLyeA==",
+-    "node_modules/@koromix/koffi-openbsd-arm64": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-arm64/-/koffi-openbsd-arm64-3.5.1.tgz",
+-      "integrity": "sha512-aEt5RfpvAQujqoNbN3EqHPGYAnmB3SNyKqNlHhhuQ5lJ42mqikmonsTKrtsezoCRSbJkZ8DtdY46pkSepnSB1g==",
 -      "cpu": [
--        "ia32"
+-        "arm64"
 -      ],
 +    "node_modules/@jridgewell/remapping": {
 +      "version": "2.3.5",
@@ -904,12 +941,12 @@ index 3988197d..a34db59d 100644
 +        "@jridgewell/trace-mapping": "^0.3.24"
        }
      },
--    "node_modules/@koromix/koffi-openbsd-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-x64/-/koffi-openbsd-x64-3.2.1.tgz",
--      "integrity": "sha512-k4ig6aAPbFSRATOIIOfdf/KtlOGH4SVls6L9fy0QnTxRJYvY2oSltTsQtBDANgEQldlq8Kl5WnpRa1VSibP4Lw==",
+-    "node_modules/@koromix/koffi-openbsd-ia32": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-ia32/-/koffi-openbsd-ia32-3.5.1.tgz",
+-      "integrity": "sha512-wghRnmYxbpBOUBb4Rxbs0FIfgaDKrgBf3lSdv40jTzvIrXerdL4/awI/M0W6yhDd0tSIJXmB4mDJcFegqz6VnQ==",
 -      "cpu": [
--        "x64"
+-        "ia32"
 -      ],
 -      "license": "MIT",
 -      "optional": true,
@@ -927,20 +964,35 @@ index 3988197d..a34db59d 100644
 +        "node": ">=6.0.0"
        }
      },
--    "node_modules/@koromix/koffi-win32-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-arm64/-/koffi-win32-arm64-3.2.1.tgz",
--      "integrity": "sha512-cTWBJGK//pDMeKQJE/79Aq9MiOAF4H8QyLZHSQ9IWm8czOfwjG4J1AhsQ9DjI9KFOykH77hhnpmQTGVMIubGig==",
+-    "node_modules/@koromix/koffi-openbsd-x64": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-x64/-/koffi-openbsd-x64-3.5.1.tgz",
+-      "integrity": "sha512-CDE74dKKx012JfJtaCiBSrVGSR/SdSu8Ie4FeyM/f5jLlMyCtLjQrJQH42UKFVexotfoFBjm0652GqacvKJRfg==",
 -      "cpu": [
--        "arm64"
+-        "x64"
 -      ],
+-      "license": "MIT",
+-      "optional": true,
+-      "os": [
+-        "openbsd"
+-      ],
+-      "funding": {
+-        "url": "https://liberapay.com/Koromix"
+-      }
 +    "node_modules/@jridgewell/sourcemap-codec": {
 +      "version": "1.5.4",
 +      "resolved": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.4.tgz",
 +      "integrity": "sha512-VT2+G1VQs/9oz078bLrYbecdZKs912zQlkelYpuf+SXF+QvZDYJlbx/LSx+meSAwdDFnF8FVXW92AVjjkVmgFw==",
 +      "dev": true,
 +      "license": "MIT"
-+    },
+     },
+-    "node_modules/@koromix/koffi-win32-arm64": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-arm64/-/koffi-win32-arm64-3.5.1.tgz",
+-      "integrity": "sha512-C4KUSK9lwmug57dP22nKDt88+FE7pzVC4fMeZCMAbVW36Erta5I5avJpb5Lkt1i6I5Lh0hmJ0KMMc3OefZ0hTA==",
+-      "cpu": [
+-        "arm64"
+-      ],
 +    "node_modules/@jridgewell/trace-mapping": {
 +      "version": "0.3.31",
 +      "resolved": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz",
@@ -959,9 +1011,9 @@ index 3988197d..a34db59d 100644
        }
      },
 -    "node_modules/@koromix/koffi-win32-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-ia32/-/koffi-win32-ia32-3.2.1.tgz",
--      "integrity": "sha512-Z50EM6TAZ7CFyMmyX6thv8eNpJchqe9eenhibSIy2Eq/FQYF76gU2VK/LEoaF46L8hfC7TpTp9b10MvReHEyFA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-ia32/-/koffi-win32-ia32-3.5.1.tgz",
+-      "integrity": "sha512-/MrHkUUE5bhQeW1tSfBeOnF7BGYZ8v77nfLNDXEEhbjm92ZKBdBdKmA0t94IY/ULPh2c9SJzNCSSIm1C4jK5BA==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -999,9 +1051,9 @@ index 3988197d..a34db59d 100644
        }
      },
 -    "node_modules/@koromix/koffi-win32-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-x64/-/koffi-win32-x64-3.2.1.tgz",
--      "integrity": "sha512-ZmZNiBO6bkOSh3QNzgfvb1cMY0yMobn6ZQrSMqbAce21qyYL8niIbyipz9N/PIRDciGhsV0wUxnZsxIO+yWsHQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-x64/-/koffi-win32-x64-3.5.1.tgz",
+-      "integrity": "sha512-bQum9wgEKRQKlMSRdbt2AMFO14SJLgOqKiJUdoQLwQXu1Qx9nbj8lAVezayDk68ZbSSI+CyXLQYp0PD2OI06yg==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1034,7 +1086,7 @@ index 3988197d..a34db59d 100644
 +          "optional": false
 +        }
        }
-@@ -2592,131 +1972,2 @@
+@@ -2624,131 +1972,2 @@
      },
 -    "node_modules/@openai/codex": {
 -      "version": "0.162.0",
@@ -1166,7 +1218,7 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
      "node_modules/@opentelemetry/api": {
-@@ -4335,8 +3586,2 @@
+@@ -4367,8 +3586,2 @@
      },
 -    "node_modules/@vscode/copilot-api": {
 -      "version": "0.5.2",
@@ -1175,7 +1227,7 @@ index 3988197d..a34db59d 100644
 -      "license": "SEE LICENSE"
 -    },
      "node_modules/@vscode/deviceid": {
-@@ -13747,15 +12992,2 @@
+@@ -13852,15 +13065,2 @@
      },
 -    "node_modules/json-schema-to-ts": {
 -      "version": "3.1.1",
@@ -1191,40 +1243,42 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
      "node_modules/json-schema-to-typescript": {
-@@ -14131,32 +13363,2 @@
+@@ -14236,34 +13436,2 @@
      },
 -    "node_modules/koffi": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/koffi/-/koffi-3.2.1.tgz",
--      "integrity": "sha512-0qE3lZ8jllRqPN4Ob6Ajl7c2bJSJDhQWuKLGP5hIEpHLllJWv1ydHFMhHmHc5p/W9GticKVDbYzZd7TBoQ4CZg==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/koffi/-/koffi-3.5.1.tgz",
+-      "integrity": "sha512-pCmXjnf0KQWd0b6mUwQiN0Rgf5DBqKiCDHa/zxNDFuQIOTg42GZPSXNohER/kvwZNFKxLXmFZz4Frv74VsYOkg==",
 -      "hasInstallScript": true,
 -      "license": "MIT",
 -      "funding": {
 -        "url": "https://liberapay.com/Koromix"
 -      },
 -      "optionalDependencies": {
--        "@koromix/koffi-android-arm64": "3.2.1",
--        "@koromix/koffi-android-x64": "3.2.1",
--        "@koromix/koffi-darwin-arm64": "3.2.1",
--        "@koromix/koffi-darwin-x64": "3.2.1",
--        "@koromix/koffi-freebsd-arm64": "3.2.1",
--        "@koromix/koffi-freebsd-ia32": "3.2.1",
--        "@koromix/koffi-freebsd-x64": "3.2.1",
--        "@koromix/koffi-linux-arm": "3.2.1",
--        "@koromix/koffi-linux-arm64": "3.2.1",
--        "@koromix/koffi-linux-ia32": "3.2.1",
--        "@koromix/koffi-linux-loong64": "3.2.1",
--        "@koromix/koffi-linux-riscv64": "3.2.1",
--        "@koromix/koffi-linux-x64": "3.2.1",
--        "@koromix/koffi-openbsd-ia32": "3.2.1",
--        "@koromix/koffi-openbsd-x64": "3.2.1",
--        "@koromix/koffi-win32-arm64": "3.2.1",
--        "@koromix/koffi-win32-ia32": "3.2.1",
--        "@koromix/koffi-win32-x64": "3.2.1"
+-        "@koromix/koffi-android-arm64": "3.5.1",
+-        "@koromix/koffi-android-x64": "3.5.1",
+-        "@koromix/koffi-darwin-arm64": "3.5.1",
+-        "@koromix/koffi-darwin-x64": "3.5.1",
+-        "@koromix/koffi-freebsd-arm64": "3.5.1",
+-        "@koromix/koffi-freebsd-ia32": "3.5.1",
+-        "@koromix/koffi-freebsd-x64": "3.5.1",
+-        "@koromix/koffi-linux-arm": "3.5.1",
+-        "@koromix/koffi-linux-arm64": "3.5.1",
+-        "@koromix/koffi-linux-ia32": "3.5.1",
+-        "@koromix/koffi-linux-loong64": "3.5.1",
+-        "@koromix/koffi-linux-ppc64": "3.5.1",
+-        "@koromix/koffi-linux-riscv64": "3.5.1",
+-        "@koromix/koffi-linux-x64": "3.5.1",
+-        "@koromix/koffi-openbsd-arm64": "3.5.1",
+-        "@koromix/koffi-openbsd-ia32": "3.5.1",
+-        "@koromix/koffi-openbsd-x64": "3.5.1",
+-        "@koromix/koffi-win32-arm64": "3.5.1",
+-        "@koromix/koffi-win32-ia32": "3.5.1",
+-        "@koromix/koffi-win32-x64": "3.5.1"
 -      }
 -    },
      "node_modules/last-run": {
-@@ -19573,8 +18775,2 @@
+@@ -19675,8 +18843,2 @@
      },
 -    "node_modules/ts-algebra": {
 -      "version": "2.0.0",
@@ -1233,7 +1287,7 @@ index 3988197d..a34db59d 100644
 -      "license": "MIT"
 -    },
      "node_modules/ts-api-utils": {
-@@ -20674,11 +19870,2 @@
+@@ -20776,11 +19938,2 @@
      },
 -    "node_modules/vscode-jsonrpc": {
 -      "version": "8.2.1",
@@ -1246,7 +1300,7 @@ index 3988197d..a34db59d 100644
 -    },
      "node_modules/vscode-oniguruma": {
 diff --git a/package.json b/package.json
-index 8683caf9..ddca997c 100644
+index 4425c584..b1a277b4 100644
 --- a/package.json
 +++ b/package.json
 @@ -25,5 +25,4 @@
@@ -1299,7 +1353,7 @@ index 8683caf9..ddca997c 100644
 +  }
  }
 diff --git a/remote/package-lock.json b/remote/package-lock.json
-index e0ee079f..752f57a5 100644
+index ca67e2fb..3d799714 100644
 --- a/remote/package-lock.json
 +++ b/remote/package-lock.json
 @@ -11,3 +11,2 @@
@@ -1310,7 +1364,7 @@ index e0ee079f..752f57a5 100644
          "@parcel/watcher": "^2.5.6",
 -        "@vscode/copilot-api": "^0.5.2",
          "@vscode/deviceid": "^0.1.1",
-@@ -75,151 +73,2 @@
+@@ -76,151 +74,2 @@
      },
 -    "node_modules/@github/copilot-sdk": {
 -      "version": "1.0.23-preview.5",
@@ -1462,12 +1516,12 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
      "node_modules/@hpke/common": {
-@@ -257,290 +106,2 @@
+@@ -258,322 +107,2 @@
      },
 -    "node_modules/@koromix/koffi-android-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-arm64/-/koffi-android-arm64-3.2.1.tgz",
--      "integrity": "sha512-1pJQ4jnZlUJduK9u9DC5CGy3aOgDUPvIXpNb6syV3+Dh5Q/ugezAIGCqvY+w+1mgXsve0pd0NVvJRjdZNHQ6MA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-arm64/-/koffi-android-arm64-3.5.1.tgz",
+-      "integrity": "sha512-9SmF2Loz4vhZKLjS4bN7pj5q+d1sDjRzJd99QPHVu+lDVh7TEKbFl3ByFz81GagwDgHZ+cJzd77L6Uu+d883CQ==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -1481,9 +1535,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-android-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-x64/-/koffi-android-x64-3.2.1.tgz",
--      "integrity": "sha512-HH40xGh3gVQifjOBnhwT2tECC0lL1lYe+nxHvWNSzxDIyQNcVPXg38ta7vuONRFpD+uIrw7fqGYLzbZIagkVcg==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-android-x64/-/koffi-android-x64-3.5.1.tgz",
+-      "integrity": "sha512-pg3IC66VGprYxqhhno203EzLmkpVPCm5h5Y2L1WnRIL4U/NOIYxgQ2156R3o0tJjhm7vXzFruGwVZ+/ffC3pzg==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1497,9 +1551,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-darwin-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-arm64/-/koffi-darwin-arm64-3.2.1.tgz",
--      "integrity": "sha512-Vj4h+xcjc5+Cn0DhPHjgRX4omKAv96Kehtcd+1YgYuY2W7FvQn9vS+3SmzVwhC5Qmg9bIwUZObYQ8T/4hBqQqA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-arm64/-/koffi-darwin-arm64-3.5.1.tgz",
+-      "integrity": "sha512-zG+PeEzi0EKVWmN8dQZE8SYNmtrj95si2Lg5jqV+lh7QQDd4xTIAazkyS2iRTGMGpXfFNlvzC6V8nqND5ucZSA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -1513,9 +1567,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-darwin-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-x64/-/koffi-darwin-x64-3.2.1.tgz",
--      "integrity": "sha512-gFCWxNBTZIvxo1p+PURWfsy2Ctj5FGnVVs1f03lTLhBvmxEto70pdIiFztdFLDFkAJ1pmtQmruRKapeK+E8YPA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-darwin-x64/-/koffi-darwin-x64-3.5.1.tgz",
+-      "integrity": "sha512-vM0VWeSvfMRwDlEd2X+/cAiroe5EYweHMJLfFLNRDehYJnZ/2XPBmTZtJDD+JJZbgB7uOTlmg4YVBMsdI91ZwQ==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1529,9 +1583,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-freebsd-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-arm64/-/koffi-freebsd-arm64-3.2.1.tgz",
--      "integrity": "sha512-qj+f1s2e6vULaUG1cdlTcCXmunCq2t+rjxku1+esaMIqVnHpOwj0QzPuInG0AFdXjwBNQhyVR/HpDj8daEwwsQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-arm64/-/koffi-freebsd-arm64-3.5.1.tgz",
+-      "integrity": "sha512-sf7BV1avmqdPFU0ZtG4a+CrCJyjtJ8CYTjOLgeJIEh5wn34X/uolyPJ0HM7AQpR8eh7ufrhOMGx2NCAXvi2etA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -1545,9 +1599,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-freebsd-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-ia32/-/koffi-freebsd-ia32-3.2.1.tgz",
--      "integrity": "sha512-6olHb1Qfgai0jjs6ddlDDD0ZfsCxy7SPi8rMRpuYQWH0qhgtyQu82hw5b1p7z+TJ0zZP3ZeQQ6l+U/MlM1ICHQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-ia32/-/koffi-freebsd-ia32-3.5.1.tgz",
+-      "integrity": "sha512-42txNGzZbk80NRUJ4OALX5DX/w7Xn88nyROb84qonwsd4A3stEmj9pZLPi9u5XlfgfjWpt26i1Gpt4Wj65u6NA==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -1561,9 +1615,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-freebsd-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-x64/-/koffi-freebsd-x64-3.2.1.tgz",
--      "integrity": "sha512-Dikhw1ySYNVMkmeFvFVjnU5Wdk6mffNoOjJxm9bTG96vg7OlemylxqdEven47R1YJ3yzNVJn/MlQ207ORWfi2w==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-freebsd-x64/-/koffi-freebsd-x64-3.5.1.tgz",
+-      "integrity": "sha512-KGo2WGkP7Pv+m0Kuc56I8cfRFsgmUmKDJq+km6mkj9sj3+i3Raup42PJlJ8dDXZbBLdGtoTbzXdcxJdv4I4kAA==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1577,9 +1631,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-arm": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm/-/koffi-linux-arm-3.2.1.tgz",
--      "integrity": "sha512-OfwUwZylidq95wQKp6ClInULrfB2giu7dqM6Rhe0zAe6lES5I2SXNw15T9+GnRHk3/9hKT2XZ37OZLaKSyWNLA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm/-/koffi-linux-arm-3.5.1.tgz",
+-      "integrity": "sha512-SWR3bbOt22u3+kPrxIo7i6bbt4viYKorr6IiXHXQ2CDsM74PB1ANby91e3RqKdriH4QW5dV4uxOaU45zOTxfQw==",
 -      "cpu": [
 -        "arm"
 -      ],
@@ -1593,9 +1647,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm64/-/koffi-linux-arm64-3.2.1.tgz",
--      "integrity": "sha512-K+cGUL5iBcDqxmsocrjmlASqDf24gc7artbVW3PewG2c9AqwC63lezgwvB85Nx4lZAQjB6zIFHh9A7t1yGbwhw==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-arm64/-/koffi-linux-arm64-3.5.1.tgz",
+-      "integrity": "sha512-8vw6pFLGK4qkdY5q4NiWPOFKs0sNTREkxdyi41EpCSusGEEPmCIdJ5bbGxviY4ccoE2+P5VHqFZbl+y6hqkQWA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -1609,9 +1663,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-ia32/-/koffi-linux-ia32-3.2.1.tgz",
--      "integrity": "sha512-rxj6UYjU1qd98gxNQOSCdLpc5cPRi5Giq9rNd3jnGuSNIyMkwa6Dxw4cUjmhIBCYESMJtmNt5NWnJp5u9wTfYQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-ia32/-/koffi-linux-ia32-3.5.1.tgz",
+-      "integrity": "sha512-zH8fzOj7R1Aa2ZlPMGIYK4T7PhdzEY6nE6cNNqRGhvD9FA4sCMlYjuuveAF9tnREEBuHrUKpITyoYatoItIL6g==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -1625,9 +1679,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-loong64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-loong64/-/koffi-linux-loong64-3.2.1.tgz",
--      "integrity": "sha512-aHhnHzkPRmT/IHDlGvESJ/Bs32m8N6UE6Ab6kMeJzgk74IN8af2m/81/wZJtybR1M2UxCV4NmlVNUYQQvSAO3Q==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-loong64/-/koffi-linux-loong64-3.5.1.tgz",
+-      "integrity": "sha512-6wm1ksHAIk3uIRrY/rodqu9p4sS573SWYDf4uRWqg/1twXpBpT1XHfCoJ9aYqPWvk26er1UyQUB3QGtPKrFE/A==",
 -      "cpu": [
 -        "loong64"
 -      ],
@@ -1640,10 +1694,26 @@ index e0ee079f..752f57a5 100644
 -        "url": "https://liberapay.com/Koromix"
 -      }
 -    },
+-    "node_modules/@koromix/koffi-linux-ppc64": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-ppc64/-/koffi-linux-ppc64-3.5.1.tgz",
+-      "integrity": "sha512-/Z3IQjhEtD4EgIuqIS9AxP4/OCIywMXsZX2x6jTrrv1JlU+s9X3LVEuQsI5kUh9d92QBQ6kNy09o+fx5z3qKHg==",
+-      "cpu": [
+-        "ppc64"
+-      ],
+-      "license": "MIT",
+-      "optional": true,
+-      "os": [
+-        "linux"
+-      ],
+-      "funding": {
+-        "url": "https://liberapay.com/Koromix"
+-      }
+-    },
 -    "node_modules/@koromix/koffi-linux-riscv64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-riscv64/-/koffi-linux-riscv64-3.2.1.tgz",
--      "integrity": "sha512-qtQBsjbm3LiirLJvajWmKkNb7ARk7fvJVXdftJ7NtAnF3Xw8EbDvrtvmvtNI1yLPlYcBmlzCCD71hwhWYk0SIA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-riscv64/-/koffi-linux-riscv64-3.5.1.tgz",
+-      "integrity": "sha512-etfo9ETdwizSMbcQIPdurV/sI649HkX65EPGBL/eWWIYq928839QbBrQHbnBIjIkN7euI2fNZEWKFkcGwUJn9w==",
 -      "cpu": [
 -        "riscv64"
 -      ],
@@ -1657,9 +1727,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-linux-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-x64/-/koffi-linux-x64-3.2.1.tgz",
--      "integrity": "sha512-c7hw7Qs/r5gnFRTQLcbifBwRU7wiocj+2pVuDQ5Ahb3r36SZmupmgYbTWcLvTW+hul1jd7SKRV0d14ZJq/tvSw==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-linux-x64/-/koffi-linux-x64-3.5.1.tgz",
+-      "integrity": "sha512-JgonkVeXsic592tPyo7SWPouzxYRUi3dwHZwa7YY+Vkji1IYhz5CtmRzu8OP2wEINinPi1LtNDsvpa0y+a8MwA==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1672,10 +1742,26 @@ index e0ee079f..752f57a5 100644
 -        "url": "https://liberapay.com/Koromix"
 -      }
 -    },
+-    "node_modules/@koromix/koffi-openbsd-arm64": {
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-arm64/-/koffi-openbsd-arm64-3.5.1.tgz",
+-      "integrity": "sha512-aEt5RfpvAQujqoNbN3EqHPGYAnmB3SNyKqNlHhhuQ5lJ42mqikmonsTKrtsezoCRSbJkZ8DtdY46pkSepnSB1g==",
+-      "cpu": [
+-        "arm64"
+-      ],
+-      "license": "MIT",
+-      "optional": true,
+-      "os": [
+-        "openbsd"
+-      ],
+-      "funding": {
+-        "url": "https://liberapay.com/Koromix"
+-      }
+-    },
 -    "node_modules/@koromix/koffi-openbsd-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-ia32/-/koffi-openbsd-ia32-3.2.1.tgz",
--      "integrity": "sha512-mmY8fY8LQ/CB52+h3yrMYmVyoxzW3x08S0yI6VNfHWdfU6yJtZkKCbhjmQCYMrWbYKC4gMvwZwCywIGPAkLyeA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-ia32/-/koffi-openbsd-ia32-3.5.1.tgz",
+-      "integrity": "sha512-wghRnmYxbpBOUBb4Rxbs0FIfgaDKrgBf3lSdv40jTzvIrXerdL4/awI/M0W6yhDd0tSIJXmB4mDJcFegqz6VnQ==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -1689,9 +1775,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-openbsd-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-x64/-/koffi-openbsd-x64-3.2.1.tgz",
--      "integrity": "sha512-k4ig6aAPbFSRATOIIOfdf/KtlOGH4SVls6L9fy0QnTxRJYvY2oSltTsQtBDANgEQldlq8Kl5WnpRa1VSibP4Lw==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-openbsd-x64/-/koffi-openbsd-x64-3.5.1.tgz",
+-      "integrity": "sha512-CDE74dKKx012JfJtaCiBSrVGSR/SdSu8Ie4FeyM/f5jLlMyCtLjQrJQH42UKFVexotfoFBjm0652GqacvKJRfg==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1705,9 +1791,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-win32-arm64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-arm64/-/koffi-win32-arm64-3.2.1.tgz",
--      "integrity": "sha512-cTWBJGK//pDMeKQJE/79Aq9MiOAF4H8QyLZHSQ9IWm8czOfwjG4J1AhsQ9DjI9KFOykH77hhnpmQTGVMIubGig==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-arm64/-/koffi-win32-arm64-3.5.1.tgz",
+-      "integrity": "sha512-C4KUSK9lwmug57dP22nKDt88+FE7pzVC4fMeZCMAbVW36Erta5I5avJpb5Lkt1i6I5Lh0hmJ0KMMc3OefZ0hTA==",
 -      "cpu": [
 -        "arm64"
 -      ],
@@ -1721,9 +1807,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-win32-ia32": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-ia32/-/koffi-win32-ia32-3.2.1.tgz",
--      "integrity": "sha512-Z50EM6TAZ7CFyMmyX6thv8eNpJchqe9eenhibSIy2Eq/FQYF76gU2VK/LEoaF46L8hfC7TpTp9b10MvReHEyFA==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-ia32/-/koffi-win32-ia32-3.5.1.tgz",
+-      "integrity": "sha512-/MrHkUUE5bhQeW1tSfBeOnF7BGYZ8v77nfLNDXEEhbjm92ZKBdBdKmA0t94IY/ULPh2c9SJzNCSSIm1C4jK5BA==",
 -      "cpu": [
 -        "ia32"
 -      ],
@@ -1737,9 +1823,9 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
 -    "node_modules/@koromix/koffi-win32-x64": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-x64/-/koffi-win32-x64-3.2.1.tgz",
--      "integrity": "sha512-ZmZNiBO6bkOSh3QNzgfvb1cMY0yMobn6ZQrSMqbAce21qyYL8niIbyipz9N/PIRDciGhsV0wUxnZsxIO+yWsHQ==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/@koromix/koffi-win32-x64/-/koffi-win32-x64-3.5.1.tgz",
+-      "integrity": "sha512-bQum9wgEKRQKlMSRdbt2AMFO14SJLgOqKiJUdoQLwQXu1Qx9nbj8lAVezayDk68ZbSSI+CyXLQYp0PD2OI06yg==",
 -      "cpu": [
 -        "x64"
 -      ],
@@ -1753,7 +1839,7 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
      "node_modules/@microsoft/1ds-core-js": {
-@@ -903,8 +464,2 @@
+@@ -936,8 +465,2 @@
      },
 -    "node_modules/@vscode/copilot-api": {
 -      "version": "0.5.2",
@@ -1762,40 +1848,42 @@ index e0ee079f..752f57a5 100644
 -      "license": "SEE LICENSE"
 -    },
      "node_modules/@vscode/deviceid": {
-@@ -1597,32 +1152,2 @@
+@@ -1630,34 +1153,2 @@
      },
 -    "node_modules/koffi": {
--      "version": "3.2.1",
--      "resolved": "https://registry.npmjs.org/koffi/-/koffi-3.2.1.tgz",
--      "integrity": "sha512-0qE3lZ8jllRqPN4Ob6Ajl7c2bJSJDhQWuKLGP5hIEpHLllJWv1ydHFMhHmHc5p/W9GticKVDbYzZd7TBoQ4CZg==",
+-      "version": "3.5.1",
+-      "resolved": "https://registry.npmjs.org/koffi/-/koffi-3.5.1.tgz",
+-      "integrity": "sha512-pCmXjnf0KQWd0b6mUwQiN0Rgf5DBqKiCDHa/zxNDFuQIOTg42GZPSXNohER/kvwZNFKxLXmFZz4Frv74VsYOkg==",
 -      "hasInstallScript": true,
 -      "license": "MIT",
 -      "funding": {
 -        "url": "https://liberapay.com/Koromix"
 -      },
 -      "optionalDependencies": {
--        "@koromix/koffi-android-arm64": "3.2.1",
--        "@koromix/koffi-android-x64": "3.2.1",
--        "@koromix/koffi-darwin-arm64": "3.2.1",
--        "@koromix/koffi-darwin-x64": "3.2.1",
--        "@koromix/koffi-freebsd-arm64": "3.2.1",
--        "@koromix/koffi-freebsd-ia32": "3.2.1",
--        "@koromix/koffi-freebsd-x64": "3.2.1",
--        "@koromix/koffi-linux-arm": "3.2.1",
--        "@koromix/koffi-linux-arm64": "3.2.1",
--        "@koromix/koffi-linux-ia32": "3.2.1",
--        "@koromix/koffi-linux-loong64": "3.2.1",
--        "@koromix/koffi-linux-riscv64": "3.2.1",
--        "@koromix/koffi-linux-x64": "3.2.1",
--        "@koromix/koffi-openbsd-ia32": "3.2.1",
--        "@koromix/koffi-openbsd-x64": "3.2.1",
--        "@koromix/koffi-win32-arm64": "3.2.1",
--        "@koromix/koffi-win32-ia32": "3.2.1",
--        "@koromix/koffi-win32-x64": "3.2.1"
+-        "@koromix/koffi-android-arm64": "3.5.1",
+-        "@koromix/koffi-android-x64": "3.5.1",
+-        "@koromix/koffi-darwin-arm64": "3.5.1",
+-        "@koromix/koffi-darwin-x64": "3.5.1",
+-        "@koromix/koffi-freebsd-arm64": "3.5.1",
+-        "@koromix/koffi-freebsd-ia32": "3.5.1",
+-        "@koromix/koffi-freebsd-x64": "3.5.1",
+-        "@koromix/koffi-linux-arm": "3.5.1",
+-        "@koromix/koffi-linux-arm64": "3.5.1",
+-        "@koromix/koffi-linux-ia32": "3.5.1",
+-        "@koromix/koffi-linux-loong64": "3.5.1",
+-        "@koromix/koffi-linux-ppc64": "3.5.1",
+-        "@koromix/koffi-linux-riscv64": "3.5.1",
+-        "@koromix/koffi-linux-x64": "3.5.1",
+-        "@koromix/koffi-openbsd-arm64": "3.5.1",
+-        "@koromix/koffi-openbsd-ia32": "3.5.1",
+-        "@koromix/koffi-openbsd-x64": "3.5.1",
+-        "@koromix/koffi-win32-arm64": "3.5.1",
+-        "@koromix/koffi-win32-ia32": "3.5.1",
+-        "@koromix/koffi-win32-x64": "3.5.1"
 -      }
 -    },
      "node_modules/libsodium": {
-@@ -2136,11 +1661,2 @@
+@@ -2177,11 +1668,2 @@
      },
 -    "node_modules/vscode-jsonrpc": {
 -      "version": "8.2.1",
@@ -1808,7 +1896,7 @@ index e0ee079f..752f57a5 100644
 -    },
      "node_modules/vscode-oniguruma": {
 diff --git a/remote/package.json b/remote/package.json
-index 860ed40b..9bd5a4bc 100644
+index 45db481f..911f4542 100644
 --- a/remote/package.json
 +++ b/remote/package.json
 @@ -6,3 +6,2 @@
@@ -1819,7 +1907,7 @@ index 860ed40b..9bd5a4bc 100644
      "@parcel/watcher": "^2.5.6",
 -    "@vscode/copilot-api": "^0.5.2",
      "@vscode/deviceid": "^0.1.1",
-@@ -80,4 +78,3 @@
+@@ -81,4 +79,3 @@
      "@vscode/windows-process-tree@0.8.0": true
 -  },
 -  "copilotRuntimeVersion": "1.0.100-1"
@@ -4361,7 +4449,7 @@ index 71d2a8a9..3ace541a 100644
 -			copilotSdkVersion,
  			`${osProps.type} ${osProps.arch} ${osProps.release}${isLinuxSnap ? ' snap' : ''}`
 diff --git a/src/vs/platform/product/common/product.ts b/src/vs/platform/product/common/product.ts
-index fbc7e51c..27c199ba 100644
+index 14edf118..7cef590e 100644
 --- a/src/vs/platform/product/common/product.ts
 +++ b/src/vs/platform/product/common/product.ts
 @@ -11,3 +11,2 @@ interface IPackageConfiguration {
@@ -4375,7 +4463,7 @@ index fbc7e51c..27c199ba 100644
 -}
 -
  /**
-@@ -60,9 +55,2 @@ else if (globalThis._VSCODE_PRODUCT_JSON && globalThis._VSCODE_PACKAGE_JSON) {
+@@ -96,9 +91,2 @@ else if (globalThis._VSCODE_PRODUCT_JSON && globalThis._VSCODE_PACKAGE_JSON) {
  	}
 -
 -	if (!product.copilotVersions) {
