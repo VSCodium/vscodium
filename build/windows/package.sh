@@ -11,6 +11,8 @@ tar -xzf ./vscode.tar.gz
 
 cd vscode || { echo "'vscode' dir not found"; exit 1; }
 
+export VSCODE_PLATFORM='win32'
+
 for i in {1..5}; do # try 5 times
   npm ci && break
   if [[ $i == 5 ]]; then
@@ -31,13 +33,7 @@ if [[ "${VSCODE_ARCH}" == "x64" ]]; then
   . ../build/windows/install_inno_update.sh
 fi
 
-# generate Group Policy definitions
-npm run copy-policy-dto --prefix build
-node build/lib/policies/policyGenerator.ts build/lib/policies/policyData.jsonc win32
-
-# node build/win32/explorer-dll-fetcher.ts .build/win32/appx
-
-npm run gulp "vscode-win32-${VSCODE_ARCH}-min-packing"
+. ../package.sh
 
 . ../build_cli.sh
 

@@ -197,7 +197,13 @@ export VSCODE_NODE_GLIBC="-glibc-${GLIBC_VERSION}"
 
 if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
   echo "Building REH"
-  npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
+  npm run gulp vscode-reh-min-prepack
+
+  if [[ "${FOSS_BUILD}" == "no" ]]; then
+    . ../package_foss_no.sh
+  fi
+
+  npm run gulp "vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"
 
   EXPECTED_GLIBC_VERSION="${EXPECTED_GLIBC_VERSION}" EXPECTED_GLIBCXX_VERSION="${GLIBCXX_VERSION}" SEARCH_PATH="../vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}" ./build/azure-pipelines/linux/verify-glibc-requirements.sh
 
@@ -207,10 +213,6 @@ if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
 
   pushd "../vscode-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}"
 
-  if [[ -f "../build/linux/${VSCODE_ARCH}/ripgrep.sh" ]]; then
-    bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "node_modules"
-  fi
-
   echo "Archiving REH"
   tar czf "../assets/${APP_NAME_LC}-reh-${VSCODE_PLATFORM}-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .
 
@@ -219,7 +221,13 @@ fi
 
 if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
   echo "Building REH-web"
-  npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min"
+  npm run gulp vscode-reh-web-min-prepack
+
+  if [[ "${FOSS_BUILD}" == "no" ]]; then
+    . ../package_foss_no.sh
+  fi
+
+  npm run gulp "vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-min-packing"
 
   EXPECTED_GLIBC_VERSION="${EXPECTED_GLIBC_VERSION}" EXPECTED_GLIBCXX_VERSION="${GLIBCXX_VERSION}" SEARCH_PATH="../vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}" ./build/azure-pipelines/linux/verify-glibc-requirements.sh
 
@@ -228,10 +236,6 @@ if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
   # fi
 
   pushd "../vscode-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}"
-
-  if [[ -f "../build/linux/${VSCODE_ARCH}/ripgrep.sh" ]]; then
-    bash "../build/linux/${VSCODE_ARCH}/ripgrep.sh" "node_modules"
-  fi
 
   echo "Archiving REH-web"
   tar czf "../assets/${APP_NAME_LC}-reh-web-${VSCODE_PLATFORM}-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .

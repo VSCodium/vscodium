@@ -4,6 +4,7 @@ APP_NAME="${APP_NAME:-VSCodium}"
 APP_NAME_LC="$( echo "${APP_NAME}" | awk '{print tolower($0)}' )"
 ASSETS_REPOSITORY="${ASSETS_REPOSITORY:-VSCodium/vscodium}"
 BINARY_NAME="${BINARY_NAME:-codium}"
+FOSS_BUILD="${FOSS_BUILD:-yes}"
 GH_REPO_PATH="${GH_REPO_PATH:-VSCodium/vscodium}"
 ORG_NAME="${ORG_NAME:-VSCodium}"
 TUNNEL_APP_NAME="${TUNNEL_APP_NAME:-"${BINARY_NAME}-tunnel"}"
@@ -66,6 +67,22 @@ apply_patch() {
   fi
 
   mv -f $1{.bak,}
+}
+
+apply_patch_dir() {
+  echo "apply_patch_dir: $1"
+
+  for file in "$1"/*.json; do
+    if [[ -f "${file}" ]]; then
+      apply_actions "${file}"
+    fi
+  done
+
+  for file in "$1"/*.patch; do
+    if [[ -f "${file}" ]]; then
+      apply_patch "${file}"
+    fi
+  done
 }
 
 exists() { type -t "$1" &> /dev/null; }

@@ -81,6 +81,65 @@ for chunk in chunks:
 PY
 }
 
+check_dir() {
+  for FILE in "../patches/$1/"*.patch; do
+    ADDITIONAL_FILES=()
+    BASENAME=$(basename "${FILE}")
+    DIRNAME=$(dirname "${FILE}")
+
+    if [[ "${BASENAME}" =~ ^([0-9])([1-9])(-.*)\.patch$ ]]; then
+      GROUP_ID="${BASH_REMATCH[1]}"
+      INDEX="${BASH_REMATCH[2]}"
+      ENDNAME="${BASH_REMATCH[3]}"
+
+      for ((I = 0; I < INDEX; I++)); do
+        NOT_FOUND=1
+
+        for CANDIDATE in "${DIRNAME}/${GROUP_ID}${I}-"*.patch; do
+          if [[ -f "$CANDIDATE" ]]; then
+            ADDITIONAL_FILES+=( "${CANDIDATE}" )
+            NOT_FOUND=0
+          fi
+        done
+
+        if (( $NOT_FOUND )); then
+          for CANDIDATE in "${DIRNAME}/../${GROUP_ID}${I}-"*.json; do
+            if [[ -f "$CANDIDATE" ]]; then
+              apply_actions "${CANDIDATE}"
+            fi
+          done
+        fi
+
+        if (( $NOT_FOUND )); then
+          for CANDIDATE in "${DIRNAME}/../${GROUP_ID}${I}-"*.patch; do
+            if [[ -f "$CANDIDATE" ]]; then
+              ADDITIONAL_FILES+=( "${CANDIDATE}" )
+            fi
+          done
+        fi
+      done
+
+      if [[ ${#ADDITIONAL_FILES[@]} -gt 0 ]]; then
+        check_file ${ADDITIONAL_FILES[@]} "${FILE}"
+      else
+        check_file "${FILE}"
+      fi
+    else
+      check_file "${FILE}"
+    fi
+  done
+
+  for TARGET in client reh; do
+    for FILE in "../patches/$1/${TARGET}/"*.patch; do
+      check_file "${FILE}"
+    done
+
+    for FILE in "../patches/$1/${TARGET}/"*/*.patch; do
+      check_file "${FILE}"
+    done
+  done
+}
+
 check_file() {
   while [ $# -gt 1 ]; do
     git apply --reject "${1}"
@@ -184,67 +243,12 @@ for FILE in ../patches/*.patch; do
   fi
 done
 
+check_dir "foss-${FOSS_BUILD}"
+
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-  for FILE in ../patches/insider/*.patch; do
-    check_file "${FILE}"
-  done
+  check_dir "insider"
 fi
 
 for ARCH in alpine linux osx windows; do
-  for FILE in "../patches/${ARCH}/"*.patch; do
-    ADDITIONAL_FILES=()
-    BASENAME=$(basename "${FILE}")
-    DIRNAME=$(dirname "${FILE}")
-
-    if [[ "${BASENAME}" =~ ^([0-9])([1-9])(-.*)\.patch$ ]]; then
-      GROUP_ID="${BASH_REMATCH[1]}"
-      INDEX="${BASH_REMATCH[2]}"
-      ENDNAME="${BASH_REMATCH[3]}"
-
-      for ((I = 0; I < INDEX; I++)); do
-        NOT_FOUND=1
-
-        for CANDIDATE in "${DIRNAME}/${GROUP_ID}${I}-"*.patch; do
-          if [[ -f "$CANDIDATE" ]]; then
-            ADDITIONAL_FILES+=( "${CANDIDATE}" )
-            NOT_FOUND=0
-          fi
-        done
-
-        if (( $NOT_FOUND )); then
-          for CANDIDATE in "${DIRNAME}/../${GROUP_ID}${I}-"*.json; do
-            if [[ -f "$CANDIDATE" ]]; then
-              apply_actions "${CANDIDATE}"
-            fi
-          done
-        fi
-
-        if (( $NOT_FOUND )); then
-          for CANDIDATE in "${DIRNAME}/../${GROUP_ID}${I}-"*.patch; do
-            if [[ -f "$CANDIDATE" ]]; then
-              ADDITIONAL_FILES+=( "${CANDIDATE}" )
-            fi
-          done
-        fi
-      done
-
-      if [[ ${#ADDITIONAL_FILES[@]} -gt 0 ]]; then
-        check_file ${ADDITIONAL_FILES[@]} "${FILE}"
-      else
-        check_file "${FILE}"
-      fi
-    else
-      check_file "${FILE}"
-    fi
-  done
-
-  for TARGET in client reh; do
-    for FILE in "../patches/${ARCH}/${TARGET}/"*.patch; do
-      check_file "${FILE}"
-    done
-
-    for FILE in "../patches/${ARCH}/${TARGET}/"*/*.patch; do
-      check_file "${FILE}"
-    done
-  done
+  check_dir "${ARCH}"
 done

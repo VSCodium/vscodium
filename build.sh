@@ -17,24 +17,25 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
   export NODE_OPTIONS="--max-old-space-size=${MAX_OLD_SPACE_SIZE}"
   export VSCODE_PUBLISH_COUNTER=1
 
+  node build/npm/electronTypes.ts
+
+  npm run typecheck-client
   npm run gulp vscode-min-prepack
 
   if [[ "${OS_NAME}" == "osx" ]]; then
+    VSCODE_PLATFORM="darwin"
+
     # remove win32 node modules
     rm -f .build/extensions/ms-vscode.js-debug/src/win32-app-container-tokens.*.node
 
-    # generate Group Policy definitions
-    npm run copy-policy-dto --prefix build
-    node build/lib/policies/policyGenerator.ts build/lib/policies/policyData.jsonc darwin
-
-    npm run gulp "vscode-darwin-${VSCODE_ARCH}-min-packing"
+    . ../package.sh
 
     find "../VSCode-darwin-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
 
     . ../build_cli.sh
-
-    VSCODE_PLATFORM="darwin"
   elif [[ "${OS_NAME}" == "windows" ]]; then
+    VSCODE_PLATFORM="win32"
+
     # in CI, packaging will be done by a different job
     if [[ "${CI_BUILD}" == "no" ]]; then
       . ../build/windows/rtf/make.sh
@@ -43,11 +44,7 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
         . ../build/windows/install_inno_update.sh
       fi
 
-      # generate Group Policy definitions
-      npm run copy-policy-dto --prefix build
-      node build/lib/policies/policyGenerator.ts build/lib/policies/policyData.jsonc win32
-
-      npm run gulp "vscode-win32-${VSCODE_ARCH}-min-packing"
+      . ../package.sh
 
       if [[ "${VSCODE_ARCH}" != "x64" ]]; then
         SHOULD_BUILD_REH="no"
@@ -56,26 +53,20 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
 
       . ../build_cli.sh
     fi
-
-    VSCODE_PLATFORM="win32"
   else # linux
+    VSCODE_PLATFORM="linux"
+
     # remove win32 node modules
     rm -f .build/extensions/ms-vscode.js-debug/src/win32-app-container-tokens.*.node
 
     # in CI, packaging will be done by a different job
     if [[ "${CI_BUILD}" == "no" ]]; then
-      # generate Group Policy definitions
-      npm run copy-policy-dto --prefix build
-      node build/lib/policies/policyGenerator.ts build/lib/policies/policyData.jsonc linux
-
-      npm run gulp "vscode-linux-${VSCODE_ARCH}-min-packing"
+      . ../package.sh
 
       find "../VSCode-linux-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
 
       . ../build_cli.sh
     fi
-
-    VSCODE_PLATFORM="linux"
   fi
 
   if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then

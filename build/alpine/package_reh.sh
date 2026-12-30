@@ -51,7 +51,13 @@ fi
 
 if [[ "${SHOULD_BUILD_REH}" != "no" ]]; then
   echo "Building REH"
-  npm run gulp "vscode-reh-${PA_NAME}-min"
+   npm run gulp vscode-reh-min-prepack
+
+  if [[ "${FOSS_BUILD}" == "no" ]]; then
+    . ../package_foss_no.sh
+  fi
+
+  npm run gulp "vscode-reh-${PA_NAME}-min-packing"
 
   pushd "../vscode-reh-${PA_NAME}"
 
@@ -63,7 +69,13 @@ fi
 
 if [[ "${SHOULD_BUILD_REH_WEB}" != "no" ]]; then
   echo "Building REH-web"
-  npm run gulp "vscode-reh-web-${PA_NAME}-min"
+  npm run gulp vscode-reh-web-min-prepack
+
+  if [[ "${FOSS_BUILD}" == "no" ]]; then
+    . ../package_foss_no.sh
+  fi
+
+  npm run gulp "vscode-reh-web-${PA_NAME}-min-packing"
 
   pushd "../vscode-reh-web-${PA_NAME}"
 
