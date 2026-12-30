@@ -1,0 +1,836 @@
+diff --git a/build/gulpfile.reh.ts b/build/gulpfile.reh.ts
+index b1075fa4..35bcefde 100644
+--- a/build/gulpfile.reh.ts
++++ b/build/gulpfile.reh.ts
+@@ -561,3 +561,3 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+ 
+-			const serverTask = task.define(`vscode-${type}${dashed(platform)}${dashed(arch)}${dashed(minified)}`, task.series(
++			const prepackTask = task.define(`vscode-${type}${dashed(minified)}-prepack`, task.series(
+ 				copyCodiconsTask,
+@@ -568,2 +568,6 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+ 				compileExtensionMediaBuildTask,
++			));
++			task.task(prepackTask);
++
++			const packingTask = task.define(`vscode-${type}${dashed(platform)}${dashed(arch)}${dashed(minified)}-packing`, task.series(
+ 				writeISODate('out-build'),
+@@ -572,2 +576,8 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+ 			));
++			task.task(packingTask);
++
++			const serverTask = task.define(`vscode-${type}${dashed(platform)}${dashed(arch)}${dashed(minified)}`, task.series(
++				prepackTask,
++				packingTask,
++			));
+ 			task.task(serverTask);
+diff --git a/build/gulpfile.vscode.ts b/build/gulpfile.vscode.ts
+index accd13df..d9d9fe61 100644
+--- a/build/gulpfile.vscode.ts
++++ b/build/gulpfile.vscode.ts
+@@ -580,4 +580,4 @@ const BUILD_TARGETS = [
+ 	{ platform: 'win32', arch: 'arm64' },
+-	{ platform: 'darwin', arch: 'x64', opts: { stats: true } },
+-	{ platform: 'darwin', arch: 'arm64', opts: { stats: true } },
++	{ platform: 'darwin', arch: 'x64' },
++	{ platform: 'darwin', arch: 'arm64' },
+ 	{ platform: 'linux', arch: 'x64' },
+@@ -590,3 +590,2 @@ BUILD_TARGETS.forEach(buildTarget => {
+ 	const arch = buildTarget.arch;
+-	const opts = buildTarget.opts;
+ 
+@@ -599,3 +598,3 @@ BUILD_TARGETS.forEach(buildTarget => {
+ 			util.rimraf(path.join(buildRoot, destinationFolderName)),
+-			packageTask(platform, arch, sourceFolderName, destinationFolderName, opts),
++			packageTask(platform, arch, sourceFolderName, destinationFolderName),
+ 			prepareCopilotRipgrepShimTask(platform, arch, destinationFolderName)
+@@ -623,3 +622,4 @@ BUILD_TARGETS.forEach(buildTarget => {
+ 		);
+-		const vscodeTask = task.define(`vscode${dashed(platform)}${dashed(arch)}${dashed(minified)}`, task.series(
++
++		const prepackTask = task.define(`vscode${dashed(minified)}-prepack`, task.series(
+ 			copyCodiconsTask,
+@@ -629,2 +629,6 @@ BUILD_TARGETS.forEach(buildTarget => {
+ 			compileExtensionMediaBuildTask,
++		));
++		task.task(prepackTask);
++
++		const packingTask = task.define(`vscode${dashed(platform)}${dashed(arch)}${dashed(minified)}-packing`, task.series(
+ 			writeISODate('out-build'),
+@@ -633,2 +637,8 @@ BUILD_TARGETS.forEach(buildTarget => {
+ 		));
++		task.task(packingTask);
++
++		const vscodeTask = task.define(`vscode${dashed(platform)}${dashed(arch)}${dashed(minified)}`, task.series(
++			prepackTask,
++			packingTask,
++		));
+ 		task.task(vscodeTask);
+diff --git a/build/lib/esbuild.ts b/build/lib/esbuild.ts
+index ab0a7021..27ae2de0 100644
+--- a/build/lib/esbuild.ts
++++ b/build/lib/esbuild.ts
+@@ -56,3 +56,2 @@ export function runEsbuildBundle(outDir: string, minify: boolean, nls: boolean,
+ 			args.push('--minify');
+-			args.push('--mangle-privates');
+ 		}
+diff --git a/extensions/copilot/package-lock.json b/extensions/copilot/package-lock.json
+index 130f425b..902d0b8e 100644
+--- a/extensions/copilot/package-lock.json
++++ b/extensions/copilot/package-lock.json
+@@ -99,3 +99,3 @@
+         "@vscode/test-web": "^0.0.81",
+-        "@vscode/vsce": "3.6.0",
++        "@vscodium/vsce": "3.6.1-258428",
+         "copyfiles": "^2.4.1",
+@@ -617,5 +617,5 @@
+     "node_modules/@babel/code-frame": {
+-      "version": "7.27.1",
+-      "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.27.1.tgz",
+-      "integrity": "sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg==",
++      "version": "7.29.7",
++      "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.7.tgz",
++      "integrity": "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==",
+       "dev": true,
+@@ -623,3 +623,3 @@
+       "dependencies": {
+-        "@babel/helper-validator-identifier": "^7.27.1",
++        "@babel/helper-validator-identifier": "^7.29.7",
+         "js-tokens": "^4.0.0",
+@@ -5203,5 +5203,5 @@
+     "node_modules/@secretlint/config-creator": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/config-creator/-/config-creator-10.1.1.tgz",
+-      "integrity": "sha512-TJ42CHZqqnEe9ORvIXVVMqdu3KAtyZRxLspjFexo6XgrwJ6CoFHQYzIihilqRjo2sJh9HMrpnYSj/5hopofGrA==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/config-creator/-/config-creator-10.2.2.tgz",
++      "integrity": "sha512-BynOBe7Hn3LJjb3CqCHZjeNB09s/vgf0baBaHVw67w7gHF0d25c3ZsZ5+vv8TgwSchRdUCRrbbcq5i2B1fJ2QQ==",
+       "dev": true,
+@@ -5209,3 +5209,3 @@
+       "dependencies": {
+-        "@secretlint/types": "^10.1.1"
++        "@secretlint/types": "^10.2.2"
+       },
+@@ -5216,5 +5216,5 @@
+     "node_modules/@secretlint/config-loader": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/config-loader/-/config-loader-10.1.1.tgz",
+-      "integrity": "sha512-jBClVFmS6Yu/zI5ejBCRF5a5ASYsE4gOjogjB+WsaHbQHtGvnyY7I26Qtdg4ihCc/VPKYQg0LdM75pLTXzwsjg==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/config-loader/-/config-loader-10.2.2.tgz",
++      "integrity": "sha512-ndjjQNgLg4DIcMJp4iaRD6xb9ijWQZVbd9694Ol2IszBIbGPPkwZHzJYKICbTBmh6AH/pLr0CiCaWdGJU7RbpQ==",
+       "dev": true,
+@@ -5222,5 +5222,5 @@
+       "dependencies": {
+-        "@secretlint/profiler": "^10.1.1",
+-        "@secretlint/resolver": "^10.1.1",
+-        "@secretlint/types": "^10.1.1",
++        "@secretlint/profiler": "^10.2.2",
++        "@secretlint/resolver": "^10.2.2",
++        "@secretlint/types": "^10.2.2",
+         "ajv": "^8.17.1",
+@@ -5234,5 +5234,5 @@
+     "node_modules/@secretlint/core": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/core/-/core-10.1.1.tgz",
+-      "integrity": "sha512-COLCxSoH/iVQdLeaZPVtBj0UWKOagO09SqYkCQgfFfZ+soGxKVK405dL317r4PnH9Pm8/s8xQC6OSY5rWTRObQ==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/core/-/core-10.2.2.tgz",
++      "integrity": "sha512-6rdwBwLP9+TO3rRjMVW1tX+lQeo5gBbxl1I5F8nh8bgGtKwdlCMhMKsBWzWg1ostxx/tIG7OjZI0/BxsP8bUgw==",
+       "dev": true,
+@@ -5240,4 +5240,4 @@
+       "dependencies": {
+-        "@secretlint/profiler": "^10.1.1",
+-        "@secretlint/types": "^10.1.1",
++        "@secretlint/profiler": "^10.2.2",
++        "@secretlint/types": "^10.2.2",
+         "debug": "^4.4.1",
+@@ -5315,5 +5315,5 @@
+     "node_modules/@secretlint/node": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/node/-/node-10.1.1.tgz",
+-      "integrity": "sha512-AhN+IGqljVObm8a+B33b23FY79wihu5E61Nd3oYSoZV7SxUvMjpafqhLfpt4frNSY7Ghf/pirWu7JY7GMujFrA==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/node/-/node-10.2.2.tgz",
++      "integrity": "sha512-eZGJQgcg/3WRBwX1bRnss7RmHHK/YlP/l7zOQsrjexYt6l+JJa5YhUmHbuGXS94yW0++3YkEJp0kQGYhiw1DMQ==",
+       "dev": true,
+@@ -5321,8 +5321,8 @@
+       "dependencies": {
+-        "@secretlint/config-loader": "^10.1.1",
+-        "@secretlint/core": "^10.1.1",
+-        "@secretlint/formatter": "^10.1.1",
+-        "@secretlint/profiler": "^10.1.1",
+-        "@secretlint/source-creator": "^10.1.1",
+-        "@secretlint/types": "^10.1.1",
++        "@secretlint/config-loader": "^10.2.2",
++        "@secretlint/core": "^10.2.2",
++        "@secretlint/formatter": "^10.2.2",
++        "@secretlint/profiler": "^10.2.2",
++        "@secretlint/source-creator": "^10.2.2",
++        "@secretlint/types": "^10.2.2",
+         "debug": "^4.4.1",
+@@ -5335,5 +5335,5 @@
+     "node_modules/@secretlint/profiler": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/profiler/-/profiler-10.1.1.tgz",
+-      "integrity": "sha512-kReI+Wr7IQz0LbVwYByzlnPbx4BEF2oEWJBc4Oa45g24alCjHu+jD9h9mzkTJqYUgMnVYD3o7HfzeqxFrV+9XA==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/profiler/-/profiler-10.2.2.tgz",
++      "integrity": "sha512-qm9rWfkh/o8OvzMIfY8a5bCmgIniSpltbVlUVl983zDG1bUuQNd1/5lUEeWx5o/WJ99bXxS7yNI4/KIXfHexig==",
+       "dev": true,
+@@ -5349,5 +5349,5 @@
+     "node_modules/@secretlint/secretlint-formatter-sarif": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/secretlint-formatter-sarif/-/secretlint-formatter-sarif-10.1.1.tgz",
+-      "integrity": "sha512-Dyq8nzy6domjSlZKX1E5PEzuWxeTqjQJWrlXBmVmOjwLBLfRZDlm5Vq+AduBmEk03KEIKIZi4cZQwsniuRPO9Q==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/secretlint-formatter-sarif/-/secretlint-formatter-sarif-10.2.2.tgz",
++      "integrity": "sha512-ojiF9TGRKJJw308DnYBucHxkpNovDNu1XvPh7IfUp0A12gzTtxuWDqdpuVezL7/IP8Ua7mp5/VkDMN9OLp1doQ==",
+       "dev": true,
+@@ -5355,3 +5355,3 @@
+       "dependencies": {
+-        "node-sarif-builder": "^2.0.3"
++        "node-sarif-builder": "^3.2.0"
+       }
+@@ -5359,5 +5359,5 @@
+     "node_modules/@secretlint/secretlint-rule-no-dotenv": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/secretlint-rule-no-dotenv/-/secretlint-rule-no-dotenv-10.1.1.tgz",
+-      "integrity": "sha512-a3/sOUUtEHuw1HCadtxUjViNeomiiohfJj+rwtHxJkCq4pjITS3HSYhQBXnNvkctQNljKIzFm7JUA/4QJ6I4sQ==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/secretlint-rule-no-dotenv/-/secretlint-rule-no-dotenv-10.2.2.tgz",
++      "integrity": "sha512-KJRbIShA9DVc5Va3yArtJ6QDzGjg3PRa1uYp9As4RsyKtKSSZjI64jVca57FZ8gbuk4em0/0Jq+uy6485wxIdg==",
+       "dev": true,
+@@ -5365,3 +5365,3 @@
+       "dependencies": {
+-        "@secretlint/types": "^10.1.1"
++        "@secretlint/types": "^10.2.2"
+       },
+@@ -5372,5 +5372,6 @@
+     "node_modules/@secretlint/secretlint-rule-preset-recommend": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/secretlint-rule-preset-recommend/-/secretlint-rule-preset-recommend-10.1.1.tgz",
+-      "integrity": "sha512-+GeISCXVgpnoeRZE4ZPsuO97+fm6z8Ge23LNq6LvR9ZJAq018maXVftkJhHj4hnvYB5URUAEerBBkPGNk5/Ong==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/secretlint-rule-preset-recommend/-/secretlint-rule-preset-recommend-10.2.2.tgz",
++      "integrity": "sha512-K3jPqjva8bQndDKJqctnGfwuAxU2n9XNCPtbXVI5JvC7FnQiNg/yWlQPbMUlBXtBoBGFYp08A94m6fvtc9v+zA==",
++      "deprecated": "Built into secretlint v14 and later. Remove this package; the rule id still works. https://github.com/secretlint/secretlint/blob/HEAD/docs/rules/preset-recommend.md",
+       "dev": true,
+@@ -5382,5 +5383,5 @@
+     "node_modules/@secretlint/source-creator": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/@secretlint/source-creator/-/source-creator-10.1.1.tgz",
+-      "integrity": "sha512-IWjvHcE0bhC/x88a9M9jbZlFRZGUEbBzujxrs2KzI5IQ2BXTBRBRhRSjE/BEpWqDHILB22c3mfam8X+UjukphA==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/@secretlint/source-creator/-/source-creator-10.2.2.tgz",
++      "integrity": "sha512-h6I87xJfwfUTgQ7irWq7UTdq/Bm1RuQ/fYhA3dtTIAop5BwSFmZyrchph4WcoEvbN460BWKmk4RYSvPElIIvxw==",
+       "dev": true,
+@@ -5388,3 +5389,3 @@
+       "dependencies": {
+-        "@secretlint/types": "^10.1.1",
++        "@secretlint/types": "^10.2.2",
+         "istextorbinary": "^9.5.0"
+@@ -6918,6 +6919,22 @@
+     },
+-    "node_modules/@vscode/vsce": {
+-      "version": "3.6.0",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce/-/vsce-3.6.0.tgz",
+-      "integrity": "sha512-u2ZoMfymRNJb14aHNawnXJtXHLXDVKc1oKZaH4VELKT/9iWKRVgtQOdwxCgtwSxJoqYvuK4hGlBWQJ05wxADhg==",
++    "node_modules/@vscode/webview-ui-toolkit": {
++      "version": "1.4.0",
++      "resolved": "https://registry.npmjs.org/@vscode/webview-ui-toolkit/-/webview-ui-toolkit-1.4.0.tgz",
++      "integrity": "sha512-modXVHQkZLsxgmd5yoP3ptRC/G8NBDD+ob+ngPiWNQdlrH6H1xR/qgOBD85bfU3BhOB5sZzFWBwwhp9/SfoHww==",
++      "deprecated": "This package has been deprecated, https://github.com/microsoft/vscode-webview-ui-toolkit/issues/561",
++      "license": "MIT",
++      "dependencies": {
++        "@microsoft/fast-element": "^1.12.0",
++        "@microsoft/fast-foundation": "^2.49.4",
++        "@microsoft/fast-react-wrapper": "^0.3.22",
++        "tslib": "^2.6.2"
++      },
++      "peerDependencies": {
++        "react": ">=16.9.0"
++      }
++    },
++    "node_modules/@vscodium/vsce": {
++      "version": "3.6.1-258428",
++      "resolved": "https://registry.npmjs.org/@vscodium/vsce/-/vsce-3.6.1-258428.tgz",
++      "integrity": "sha512-B2uys5YU5MGNmzQPHsMsRXxzlQvZanhxE8Sfkd4Sr/LBN9BaV5yhMCppV7jyLUOQajj9K3YZThLqUYm4CCBy3A==",
+       "dev": true,
+@@ -6926,7 +6943,6 @@
+         "@azure/identity": "^4.1.0",
+-        "@secretlint/node": "^10.1.1",
+-        "@secretlint/secretlint-formatter-sarif": "^10.1.1",
+-        "@secretlint/secretlint-rule-no-dotenv": "^10.1.1",
+-        "@secretlint/secretlint-rule-preset-recommend": "^10.1.1",
+-        "@vscode/vsce-sign": "^2.0.0",
++        "@secretlint/node": "^10.1.2",
++        "@secretlint/secretlint-formatter-sarif": "^10.1.2",
++        "@secretlint/secretlint-rule-no-dotenv": "^10.1.2",
++        "@secretlint/secretlint-rule-preset-recommend": "^10.1.2",
+         "azure-devops-node-api": "^12.5.0",
+@@ -6946,3 +6962,3 @@
+         "read": "^1.0.7",
+-        "secretlint": "^10.1.1",
++        "secretlint": "^10.1.2",
+         "semver": "^7.5.2",
+@@ -6965,148 +6981,3 @@
+     },
+-    "node_modules/@vscode/vsce-sign": {
+-      "version": "2.1.0",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign/-/vsce-sign-2.1.0.tgz",
+-      "integrity": "sha512-9AQrqazrBgTgRSuwleLVXUrIUphY02/SFCh2TKYoLV/xifJAdblhdmEmw5gUrYSPQ3sRwNs9iyCMD14sATEE6g==",
+-      "dev": true,
+-      "hasInstallScript": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optionalDependencies": {
+-        "@vscode/vsce-sign-alpine-arm64": "2.0.6",
+-        "@vscode/vsce-sign-alpine-x64": "2.0.6",
+-        "@vscode/vsce-sign-darwin-arm64": "2.0.6",
+-        "@vscode/vsce-sign-darwin-x64": "2.0.6",
+-        "@vscode/vsce-sign-linux-arm": "2.0.6",
+-        "@vscode/vsce-sign-linux-arm64": "2.0.6",
+-        "@vscode/vsce-sign-linux-x64": "2.0.6",
+-        "@vscode/vsce-sign-win32-arm64": "2.0.6",
+-        "@vscode/vsce-sign-win32-x64": "2.0.6"
+-      }
+-    },
+-    "node_modules/@vscode/vsce-sign-alpine-arm64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-alpine-arm64/-/vsce-sign-alpine-arm64-2.0.6.tgz",
+-      "integrity": "sha512-wKkJBsvKF+f0GfsUuGT0tSW0kZL87QggEiqNqK6/8hvqsXvpx8OsTEc3mnE1kejkh5r+qUyQ7PtF8jZYN0mo8Q==",
+-      "cpu": [
+-        "arm64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "alpine"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-alpine-x64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-alpine-x64/-/vsce-sign-alpine-x64-2.0.6.tgz",
+-      "integrity": "sha512-YoAGlmdK39vKi9jA18i4ufBbd95OqGJxRvF3n6ZbCyziwy3O+JgOpIUPxv5tjeO6gQfx29qBivQ8ZZTUF2Ba0w==",
+-      "cpu": [
+-        "x64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "alpine"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-darwin-arm64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-darwin-arm64/-/vsce-sign-darwin-arm64-2.0.6.tgz",
+-      "integrity": "sha512-5HMHaJRIQuozm/XQIiJiA0W9uhdblwwl2ZNDSSAeXGO9YhB9MH5C4KIHOmvyjUnKy4UCuiP43VKpIxW1VWP4tQ==",
+-      "cpu": [
+-        "arm64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "darwin"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-darwin-x64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-darwin-x64/-/vsce-sign-darwin-x64-2.0.6.tgz",
+-      "integrity": "sha512-25GsUbTAiNfHSuRItoQafXOIpxlYj+IXb4/qarrXu7kmbH94jlm5sdWSCKrrREs8+GsXF1b+l3OB7VJy5jsykw==",
+-      "cpu": [
+-        "x64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "darwin"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-linux-arm": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-linux-arm/-/vsce-sign-linux-arm-2.0.6.tgz",
+-      "integrity": "sha512-UndEc2Xlq4HsuMPnwu7420uqceXjs4yb5W8E2/UkaHBB9OWCwMd3/bRe/1eLe3D8kPpxzcaeTyXiK3RdzS/1CA==",
+-      "cpu": [
+-        "arm"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "linux"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-linux-arm64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-linux-arm64/-/vsce-sign-linux-arm64-2.0.6.tgz",
+-      "integrity": "sha512-cfb1qK7lygtMa4NUl2582nP7aliLYuDEVpAbXJMkDq1qE+olIw/es+C8j1LJwvcRq1I2yWGtSn3EkDp9Dq5FdA==",
+-      "cpu": [
+-        "arm64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "linux"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-linux-x64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-linux-x64/-/vsce-sign-linux-x64-2.0.6.tgz",
+-      "integrity": "sha512-/olerl1A4sOqdP+hjvJ1sbQjKN07Y3DVnxO4gnbn/ahtQvFrdhUi0G1VsZXDNjfqmXw57DmPi5ASnj/8PGZhAA==",
+-      "cpu": [
+-        "x64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "linux"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-win32-arm64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-win32-arm64/-/vsce-sign-win32-arm64-2.0.6.tgz",
+-      "integrity": "sha512-ivM/MiGIY0PJNZBoGtlRBM/xDpwbdlCWomUWuLmIxbi1Cxe/1nooYrEQoaHD8ojVRgzdQEUzMsRbyF5cJJgYOg==",
+-      "cpu": [
+-        "arm64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "win32"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce-sign-win32-x64": {
+-      "version": "2.0.6",
+-      "resolved": "https://registry.npmjs.org/@vscode/vsce-sign-win32-x64/-/vsce-sign-win32-x64-2.0.6.tgz",
+-      "integrity": "sha512-mgth9Kvze+u8CruYMmhHw6Zgy3GRX2S+Ed5oSokDEK5vPEwGGKnmuXua9tmFhomeAnhgJnL4DCna3TiNuGrBTQ==",
+-      "cpu": [
+-        "x64"
+-      ],
+-      "dev": true,
+-      "license": "SEE LICENSE IN LICENSE.txt",
+-      "optional": true,
+-      "os": [
+-        "win32"
+-      ]
+-    },
+-    "node_modules/@vscode/vsce/node_modules/minimatch": {
++    "node_modules/@vscodium/vsce/node_modules/minimatch": {
+       "version": "3.1.5",
+@@ -7123,18 +6994,2 @@
+     },
+-    "node_modules/@vscode/webview-ui-toolkit": {
+-      "version": "1.4.0",
+-      "resolved": "https://registry.npmjs.org/@vscode/webview-ui-toolkit/-/webview-ui-toolkit-1.4.0.tgz",
+-      "integrity": "sha512-modXVHQkZLsxgmd5yoP3ptRC/G8NBDD+ob+ngPiWNQdlrH6H1xR/qgOBD85bfU3BhOB5sZzFWBwwhp9/SfoHww==",
+-      "deprecated": "This package has been deprecated, https://github.com/microsoft/vscode-webview-ui-toolkit/issues/561",
+-      "license": "MIT",
+-      "dependencies": {
+-        "@microsoft/fast-element": "^1.12.0",
+-        "@microsoft/fast-foundation": "^2.49.4",
+-        "@microsoft/fast-react-wrapper": "^0.3.22",
+-        "tslib": "^2.6.2"
+-      },
+-      "peerDependencies": {
+-        "react": ">=16.9.0"
+-      }
+-    },
+     "node_modules/@xterm/headless": {
+@@ -8993,5 +8848,5 @@
+     "node_modules/editions": {
+-      "version": "6.21.0",
+-      "resolved": "https://registry.npmjs.org/editions/-/editions-6.21.0.tgz",
+-      "integrity": "sha512-ofkXJtn7z0urokN62DI3SBo/5xAtF0rR7tn+S/bSYV79Ka8pTajIIl+fFQ1q88DQEImymmo97M4azY3WX/nUdg==",
++      "version": "6.22.0",
++      "resolved": "https://registry.npmjs.org/editions/-/editions-6.22.0.tgz",
++      "integrity": "sha512-UgGlf8IW75je7HZjNDpJdCv4cGJWIi6yumFdZ0R7A8/CIhQiWUjyGLCxdHpd8bmyD1gnkfUNK0oeOXqUS2cpfQ==",
+       "dev": true,
+@@ -8999,5 +8854,6 @@
+       "dependencies": {
+-        "version-range": "^4.13.0"
++        "version-range": "^4.15.0"
+       },
+       "engines": {
++        "ecmascript": ">= es5",
+         "node": ">=4"
+@@ -9883,2 +9739,17 @@
+     },
++    "node_modules/fs-extra": {
++      "version": "11.4.1",
++      "resolved": "https://registry.npmjs.org/fs-extra/-/fs-extra-11.4.1.tgz",
++      "integrity": "sha512-KYAb4c9BJQI6QqGKthV68OHe0badztdXJWKo0WtBA9IuCFPTKvE5ZdUBglP833aMjhaSPNO4A5j/EkzZtGlKjA==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "graceful-fs": "^4.2.0",
++        "jsonfile": "^6.0.1",
++        "universalify": "^2.0.0"
++      },
++      "engines": {
++        "node": ">=14.14"
++      }
++    },
+     "node_modules/fs.realpath": {
+@@ -10496,2 +10367,15 @@
+     },
++    "node_modules/index-to-position": {
++      "version": "1.2.0",
++      "resolved": "https://registry.npmjs.org/index-to-position/-/index-to-position-1.2.0.tgz",
++      "integrity": "sha512-Yg7+ztRkqslMAS2iFaU+Oa4KTSidr63OsFGlOrJoW981kIYO3CGCS3wA95P1mUi/IVSJkn0D479KTJpVpvFNuw==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=18"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
+     "node_modules/inflight": {
+@@ -11238,12 +11122,2 @@
+     },
+-    "node_modules/json-parse-even-better-errors": {
+-      "version": "3.0.2",
+-      "resolved": "https://registry.npmjs.org/json-parse-even-better-errors/-/json-parse-even-better-errors-3.0.2.tgz",
+-      "integrity": "sha512-fi0NG4bPjCHunUJffmLd0gxssIgkNmArMvis4iNah6Owg1MCJjWhEcDLmsK6iGkJq3tHwbDkTlce70/tmXN4cQ==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": "^14.17.0 || ^16.13.0 || >=18.0.0"
+-      }
+-    },
+     "node_modules/json-schema-to-ts": {
+@@ -11273,2 +11147,15 @@
+     },
++    "node_modules/json5": {
++      "version": "2.2.3",
++      "resolved": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz",
++      "integrity": "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==",
++      "dev": true,
++      "license": "MIT",
++      "bin": {
++        "json5": "lib/cli.js"
++      },
++      "engines": {
++        "node": ">=6"
++      }
++    },
+     "node_modules/jsonc-parser": {
+@@ -11279,2 +11166,15 @@
+     },
++    "node_modules/jsonfile": {
++      "version": "6.2.1",
++      "resolved": "https://registry.npmjs.org/jsonfile/-/jsonfile-6.2.1.tgz",
++      "integrity": "sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "universalify": "^2.0.0"
++      },
++      "optionalDependencies": {
++        "graceful-fs": "^4.1.6"
++      }
++    },
+     "node_modules/jsonwebtoken": {
+@@ -11843,12 +11743,2 @@
+     },
+-    "node_modules/lines-and-columns": {
+-      "version": "2.0.4",
+-      "resolved": "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-2.0.4.tgz",
+-      "integrity": "sha512-wM1+Z03eypVAVUCE7QdSqpVIvelbOakn1M0bPDoA4SGWPx3sNDVUiMo3L6To6WWGClB7VyXnhQ4Sn7gxiJbE6A==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
+-      }
+-    },
+     "node_modules/linkify-it": {
+@@ -12750,34 +12640,5 @@
+     "node_modules/node-sarif-builder": {
+-      "version": "2.0.3",
+-      "resolved": "https://registry.npmjs.org/node-sarif-builder/-/node-sarif-builder-2.0.3.tgz",
+-      "integrity": "sha512-Pzr3rol8fvhG/oJjIq2NTVB0vmdNNlz22FENhhPojYRZ4/ee08CfK4YuKmuL54V9MLhI1kpzxfOJ/63LzmZzDg==",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "@types/sarif": "^2.1.4",
+-        "fs-extra": "^10.0.0"
+-      },
+-      "engines": {
+-        "node": ">=14"
+-      }
+-    },
+-    "node_modules/node-sarif-builder/node_modules/fs-extra": {
+-      "version": "10.1.0",
+-      "resolved": "https://registry.npmjs.org/fs-extra/-/fs-extra-10.1.0.tgz",
+-      "integrity": "sha512-oRXApq54ETRj4eMiFzGnHWGy+zo5raudjuxN0b8H7s/RU2oW0Wvsx9O0ACRN/kRq9E8Vu/ReskGB5o3ji+FzHQ==",
+-      "dev": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "graceful-fs": "^4.2.0",
+-        "jsonfile": "^6.0.1",
+-        "universalify": "^2.0.0"
+-      },
+-      "engines": {
+-        "node": ">=12"
+-      }
+-    },
+-    "node_modules/node-sarif-builder/node_modules/jsonfile": {
+-      "version": "6.1.0",
+-      "resolved": "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz",
+-      "integrity": "sha512-5dgndWOriYSm5cnYaJNhalLNDKOqFwyDB/rr1E9ZsGciGvKPs8R2xYGCacuf3z6K1YKDz182fd+fY3cn3pMqXQ==",
++      "version": "3.4.0",
++      "resolved": "https://registry.npmjs.org/node-sarif-builder/-/node-sarif-builder-3.4.0.tgz",
++      "integrity": "sha512-tGnJW6OKRii9u/b2WiUViTJS+h7Apxx17qsMUjsUeNDiMMX5ZFf8F8Fcz7PAQ6omvOxHZtvDTmOYKJQwmfpjeg==",
+       "dev": true,
+@@ -12785,16 +12646,7 @@
+       "dependencies": {
+-        "universalify": "^2.0.0"
++        "@types/sarif": "^2.1.7",
++        "fs-extra": "^11.1.1"
+       },
+-      "optionalDependencies": {
+-        "graceful-fs": "^4.1.6"
+-      }
+-    },
+-    "node_modules/node-sarif-builder/node_modules/universalify": {
+-      "version": "2.0.1",
+-      "resolved": "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz",
+-      "integrity": "sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==",
+-      "dev": true,
+-      "license": "MIT",
+       "engines": {
+-        "node": ">= 10.0.0"
++        "node": ">=20"
+       }
+@@ -13435,5 +13287,5 @@
+     "node_modules/parse-json": {
+-      "version": "7.1.1",
+-      "resolved": "https://registry.npmjs.org/parse-json/-/parse-json-7.1.1.tgz",
+-      "integrity": "sha512-SgOTCX/EZXtZxBE5eJ97P4yGM5n37BwRU+YMsH4vNzFqJV/oWFXXCmwFlgWUM4PrakybVOueJJ6pwHqSVhTFDw==",
++      "version": "8.3.0",
++      "resolved": "https://registry.npmjs.org/parse-json/-/parse-json-8.3.0.tgz",
++      "integrity": "sha512-ybiGyvspI+fAoRQbIPRddCcSTV9/LsJbf0e/S85VLowVGzRmokfneg2kwVW/KU5rOXrPSbF1qAKPMgNTqqROQQ==",
+       "dev": true,
+@@ -13441,23 +13293,8 @@
+       "dependencies": {
+-        "@babel/code-frame": "^7.21.4",
+-        "error-ex": "^1.3.2",
+-        "json-parse-even-better-errors": "^3.0.0",
+-        "lines-and-columns": "^2.0.3",
+-        "type-fest": "^3.8.0"
++        "@babel/code-frame": "^7.26.2",
++        "index-to-position": "^1.1.0",
++        "type-fest": "^4.39.1"
+       },
+       "engines": {
+-        "node": ">=16"
+-      },
+-      "funding": {
+-        "url": "https://github.com/sponsors/sindresorhus"
+-      }
+-    },
+-    "node_modules/parse-json/node_modules/type-fest": {
+-      "version": "3.13.1",
+-      "resolved": "https://registry.npmjs.org/type-fest/-/type-fest-3.13.1.tgz",
+-      "integrity": "sha512-tLq3bSNx+xSpwvAJnzrK0Ep5CLNWjvFTOp71URMaAEWBfRb9nnJiBoUe0tF8bI4ZFO3omgBR6NvnbzVUT3Ly4g==",
+-      "dev": true,
+-      "license": "(MIT OR CC0-1.0)",
+-      "engines": {
+-        "node": ">=14.16"
++        "node": ">=18"
+       },
+@@ -14079,5 +13916,5 @@
+     "node_modules/rc-config-loader": {
+-      "version": "4.1.3",
+-      "resolved": "https://registry.npmjs.org/rc-config-loader/-/rc-config-loader-4.1.3.tgz",
+-      "integrity": "sha512-kD7FqML7l800i6pS6pvLyIE2ncbk9Du8Q0gp/4hMPhJU6ZxApkoLcGD8ZeqgiAlfwZ6BlETq6qqe+12DUL207w==",
++      "version": "4.2.0",
++      "resolved": "https://registry.npmjs.org/rc-config-loader/-/rc-config-loader-4.2.0.tgz",
++      "integrity": "sha512-PoQabZw5RBxSW9jJhI1WJ8hpLYCjF4PrkhqkkjXYKRpWTo1cn3ovdXku2spdS79dnD3pT/axXeEUnwbG8qxz9A==",
+       "dev": true,
+@@ -14085,5 +13922,5 @@
+       "dependencies": {
+-        "debug": "^4.3.4",
+-        "js-yaml": "^4.1.0",
+-        "json5": "^2.2.2",
++        "debug": "^4.4.3",
++        "js-yaml": "^5.5.0",
++        "json5": "^2.2.3",
+         "require-from-string": "^2.0.2"
+@@ -14091,13 +13928,40 @@
+     },
+-    "node_modules/rc-config-loader/node_modules/json5": {
+-      "version": "2.2.3",
+-      "resolved": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz",
+-      "integrity": "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==",
++    "node_modules/rc-config-loader/node_modules/argparse": {
++      "version": "3.0.4",
++      "resolved": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
++      "integrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
+       "dev": true,
++      "funding": [
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/puzrin"
++        },
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/nodeca"
++        }
++      ],
++      "license": "PSF-2.0"
++    },
++    "node_modules/rc-config-loader/node_modules/js-yaml": {
++      "version": "5.5.0",
++      "resolved": "https://registry.npmjs.org/js-yaml/-/js-yaml-5.5.0.tgz",
++      "integrity": "sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==",
++      "dev": true,
++      "funding": [
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/puzrin"
++        },
++        {
++          "type": "github",
++          "url": "https://github.com/sponsors/nodeca"
++        }
++      ],
+       "license": "MIT",
+-      "bin": {
+-        "json5": "lib/cli.js"
++      "dependencies": {
++        "argparse": "^3.0.3"
+       },
+-      "engines": {
+-        "node": ">=6"
++      "bin": {
++        "js-yaml": "bin/js-yaml.mjs"
+       }
+@@ -14648,5 +14512,5 @@
+     "node_modules/secretlint": {
+-      "version": "10.1.1",
+-      "resolved": "https://registry.npmjs.org/secretlint/-/secretlint-10.1.1.tgz",
+-      "integrity": "sha512-q50i+I9w6HH8P6o34LVq6M3hm5GZn2Eq5lYGHkEByOAbVqBHn8gsMGgyxjP1xSrSv1QjDtjxs/zKPm6JtkNzGw==",
++      "version": "10.2.2",
++      "resolved": "https://registry.npmjs.org/secretlint/-/secretlint-10.2.2.tgz",
++      "integrity": "sha512-xVpkeHV/aoWe4vP4TansF622nBEImzCY73y/0042DuJ29iKIaqgoJ8fGxre3rVSHHbxar4FdJobmTnLp9AU0eg==",
+       "dev": true,
+@@ -14654,9 +14518,9 @@
+       "dependencies": {
+-        "@secretlint/config-creator": "^10.1.1",
+-        "@secretlint/formatter": "^10.1.1",
+-        "@secretlint/node": "^10.1.1",
+-        "@secretlint/profiler": "^10.1.1",
++        "@secretlint/config-creator": "^10.2.2",
++        "@secretlint/formatter": "^10.2.2",
++        "@secretlint/node": "^10.2.2",
++        "@secretlint/profiler": "^10.2.2",
+         "debug": "^4.4.1",
+         "globby": "^14.1.0",
+-        "read-pkg": "^8.1.0"
++        "read-pkg": "^9.0.1"
+       },
+@@ -14705,5 +14569,5 @@
+     "node_modules/secretlint/node_modules/read-pkg": {
+-      "version": "8.1.0",
+-      "resolved": "https://registry.npmjs.org/read-pkg/-/read-pkg-8.1.0.tgz",
+-      "integrity": "sha512-PORM8AgzXeskHO/WEv312k9U03B8K9JSiWF/8N9sUuFjBa+9SF2u6K7VClzXwDXab51jCd8Nd36CNM+zR97ScQ==",
++      "version": "9.0.1",
++      "resolved": "https://registry.npmjs.org/read-pkg/-/read-pkg-9.0.1.tgz",
++      "integrity": "sha512-9viLL4/n1BJUCT1NXVTdS1jtm80yDEgR5T4yCelII49Mbj0v1rZdKqj7zCiYdbB0CuCgdrvHcNogAKTFPBocFA==",
+       "dev": true,
+@@ -14711,9 +14575,10 @@
+       "dependencies": {
+-        "@types/normalize-package-data": "^2.4.1",
++        "@types/normalize-package-data": "^2.4.3",
+         "normalize-package-data": "^6.0.0",
+-        "parse-json": "^7.0.0",
+-        "type-fest": "^4.2.0"
++        "parse-json": "^8.0.0",
++        "type-fest": "^4.6.0",
++        "unicorn-magic": "^0.1.0"
+       },
+       "engines": {
+-        "node": ">=16"
++        "node": ">=18"
+       },
+@@ -14723,10 +14588,10 @@
+     },
+-    "node_modules/secretlint/node_modules/type-fest": {
+-      "version": "4.41.0",
+-      "resolved": "https://registry.npmjs.org/type-fest/-/type-fest-4.41.0.tgz",
+-      "integrity": "sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==",
++    "node_modules/secretlint/node_modules/unicorn-magic": {
++      "version": "0.1.0",
++      "resolved": "https://registry.npmjs.org/unicorn-magic/-/unicorn-magic-0.1.0.tgz",
++      "integrity": "sha512-lRfVq8fE8gz6QMBuDM6a+LO3IAzTi05H6gCVaUpir2E1Rwpo4ZUog45KpNXKC/Mn3Yb9UDuHumeFTo9iV/D9FQ==",
+       "dev": true,
+-      "license": "(MIT OR CC0-1.0)",
++      "license": "MIT",
+       "engines": {
+-        "node": ">=16"
++        "node": ">=18"
+       },
+@@ -15994,2 +15859,15 @@
+     },
++    "node_modules/type-fest": {
++      "version": "4.41.0",
++      "resolved": "https://registry.npmjs.org/type-fest/-/type-fest-4.41.0.tgz",
++      "integrity": "sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==",
++      "dev": true,
++      "license": "(MIT OR CC0-1.0)",
++      "engines": {
++        "node": ">=16"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
+     "node_modules/type-is": {
+@@ -16210,2 +16088,12 @@
+     },
++    "node_modules/universalify": {
++      "version": "2.0.1",
++      "resolved": "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz",
++      "integrity": "sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">= 10.0.0"
++      }
++    },
+     "node_modules/unpipe": {
+@@ -16307,5 +16195,5 @@
+     "node_modules/version-range": {
+-      "version": "4.14.0",
+-      "resolved": "https://registry.npmjs.org/version-range/-/version-range-4.14.0.tgz",
+-      "integrity": "sha512-gjb0ARm9qlcBAonU4zPwkl9ecKkas+tC2CGwFfptTCWWIVTWY1YUbT2zZKsOAF1jR/tNxxyLwwG0cb42XlYcTg==",
++      "version": "4.15.0",
++      "resolved": "https://registry.npmjs.org/version-range/-/version-range-4.15.0.tgz",
++      "integrity": "sha512-Ck0EJbAGxHwprkzFO966t4/5QkRuzh+/I1RxhLgUKKwEn+Cd8NwM60mE3AqBZg5gYODoXW0EFsQvbZjRlvdqbg==",
+       "dev": true,
+diff --git a/extensions/copilot/package.json b/extensions/copilot/package.json
+index 080ee010..06a0942d 100644
+--- a/extensions/copilot/package.json
++++ b/extensions/copilot/package.json
+@@ -7052,3 +7052,3 @@
+     "@vscode/test-web": "^0.0.81",
+-    "@vscode/vsce": "3.6.0",
++    "@vscodium/vsce": "3.6.1-258428",
+     "copyfiles": "^2.4.1",
+diff --git a/extensions/copilot/test/testExecutionInExtension.ts b/extensions/copilot/test/testExecutionInExtension.ts
+index 7a53e8b1..f2d7c3cf 100644
+--- a/extensions/copilot/test/testExecutionInExtension.ts
++++ b/extensions/copilot/test/testExecutionInExtension.ts
+@@ -5,3 +5,3 @@
+ import { downloadAndUnzipVSCode } from '@vscode/test-electron';
+-import { createVSIX } from '@vscode/vsce';
++import { createVSIX } from '@vscodium/vsce';
+ import { ChildProcess, spawn } from 'child_process';

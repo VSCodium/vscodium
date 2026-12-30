@@ -19,16 +19,16 @@ cd vscode || { echo "'vscode' dir not found"; exit 1; }
 cp product.json{,.bak}
 
 setpath() {
-  local jsonTmp
   { set +x; } 2>/dev/null
+  local jsonTmp
   jsonTmp=$( jq --arg 'value' "${3}" "setpath(path(.${2}); \$value)" "${1}.json" )
   echo "${jsonTmp}" > "${1}.json"
   set -x
 }
 
 setpath_json() {
-  local jsonTmp
   { set +x; } 2>/dev/null
+  local jsonTmp
   jsonTmp=$( jq --argjson 'value' "${3}" "setpath(path(.${2}); \$value)" "${1}.json" )
   echo "${jsonTmp}" > "${1}.json"
   set -x
@@ -123,21 +123,27 @@ fi
 
 setpath_json "product" "tunnelApplicationConfig" '{}'
 
+{ set +x; } 2>/dev/null
 jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.json )
 echo "${jsonTmp}" > product.json && unset jsonTmp
+set -x
 
-cat product.json
+# cat product.json
 # }}}
+
+{ set +x; } 2>/dev/null
 
 # include common functions
 . ../utils.sh
 
 # {{{ apply patches
-
 echo "APP_NAME=\"${APP_NAME}\""
-echo "APP_NAME_LC=\"${APP_NAME_LC}\""
+echo "PACKAGE_NAME_EMPTY_UPPER=\"${PACKAGE_NAME_EMPTY_UPPER}\""
+echo "PACKAGE_NAME_HYPHEN_UPPER=\"${PACKAGE_NAME_HYPHEN_UPPER}\""
+echo "PACKAGE_NAME_HYPHEN_LOWER=\"${PACKAGE_NAME_HYPHEN_LOWER}\""
 echo "ASSETS_REPOSITORY=\"${ASSETS_REPOSITORY}\""
 echo "BINARY_NAME=\"${BINARY_NAME}\""
+echo "FOSS_BUILD=\"${FOSS_BUILD}\""
 echo "GH_REPO_PATH=\"${GH_REPO_PATH}\""
 echo "GLOBAL_DIRNAME=\"${GLOBAL_DIRNAME}\""
 echo "ORG_NAME=\"${ORG_NAME}\""
@@ -147,39 +153,21 @@ if [[ "${DISABLE_UPDATE}" == "yes" ]]; then
   apply_patch ../patches/00-update-disable.patch.yet
 fi
 
-for file in ../patches/*.json; do
-  if [[ -f "${file}" ]]; then
-    apply_actions "${file}"
-  fi
-done
+apply_patch_dir "../patches"
 
-for file in ../patches/*.patch; do
-  if [[ -f "${file}" ]]; then
-    apply_patch "${file}"
-  fi
-done
+apply_patch_dir "../patches/foss-${FOSS_BUILD}"
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-  for file in ../patches/insider/*.patch; do
-    if [[ -f "${file}" ]]; then
-      apply_patch "${file}"
-    fi
-  done
+  apply_patch_dir "../patches/insider"
 fi
 
 if [[ -d "../patches/${OS_NAME}/" ]]; then
-  for file in "../patches/${OS_NAME}/"*.patch; do
-    if [[ -f "${file}" ]]; then
-      apply_patch "${file}"
-    fi
-  done
+  apply_patch_dir "../patches/${OS_NAME}"
+
+  apply_patch_dir "../patches/${OS_NAME}/foss-${FOSS_BUILD}"
 fi
 
-for file in ../patches/user/*.patch; do
-  if [[ -f "${file}" ]]; then
-    apply_patch "${file}"
-  fi
-done
+apply_patch_dir "../patches/user"
 # }}}
 
 set -x

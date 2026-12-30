@@ -4,7 +4,7 @@
 set -e
 
 # DEBUG
-# set -o xtrace
+set -o xtrace
 
 while getopts ":i" opt; do
   case "$opt" in
@@ -179,7 +179,7 @@ build_windows_types() { # {{{
     if [[ -f "${file}" ]]; then
       name=$(basename "${file}" '.ico')
 
-      if [[ "${name}" != 'code' ]] && [[ ! -f "${SRC_PREFIX}src/${QUALITY}/resources/win32/${name}.ico" ]]; then
+      if [[ "${name}" != 'code' ]] && [[ "${name}" != 'sessions' ]] && [[ ! -f "${SRC_PREFIX}src/${QUALITY}/resources/win32/${name}.ico" ]]; then
         icotool -x -w 256 "${file}"
 
         composite -geometry +150+185 "code_logo.png" "${name}_1_256x256x32.png" "${name}.png"

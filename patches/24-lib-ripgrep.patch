@@ -1,0 +1,382 @@
+diff --git a/build/darwin/create-universal-app.ts b/build/darwin/create-universal-app.ts
+index 84bc3a57..a9a9994e 100644
+--- a/build/darwin/create-universal-app.ts
++++ b/build/darwin/create-universal-app.ts
+@@ -72,4 +72,4 @@ async function main(buildDir?: string) {
+ 			crossCopyPlatformDir(x64AppPath, arm64AppPath, path.join(base, '@github', 'copilot', 'sdk', 'tgrep', 'bin', plat));
+-			// @vscode/ripgrep-universal/bin/{platform} (rg binary)
+-			crossCopyPlatformDir(x64AppPath, arm64AppPath, path.join(base, '@vscode', 'ripgrep-universal', 'bin', plat));
++			// @vscodium/ripgrep-universal/bin/{platform} (rg binary)
++			crossCopyPlatformDir(x64AppPath, arm64AppPath, path.join(base, '@vscodium', 'ripgrep-universal', 'bin', plat));
+ 		}
+@@ -119,6 +119,6 @@ async function main(buildDir?: string) {
+ 		'**/node_modules/@github/copilot/sdk/ripgrep/bin/darwin-arm64/**',
+-		'**/node_modules/@vscode/ripgrep-universal/bin/darwin-x64/**',
+-		'**/node_modules/@vscode/ripgrep-universal/bin/darwin-arm64/**',
+-		'**/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/darwin-x64/**',
+-		'**/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/darwin-arm64/**',
++		'**/node_modules/@vscodium/ripgrep-universal/bin/darwin-x64/**',
++		'**/node_modules/@vscodium/ripgrep-universal/bin/darwin-arm64/**',
++		'**/node_modules.asar.unpacked/@vscodium/ripgrep-universal/bin/darwin-x64/**',
++		'**/node_modules.asar.unpacked/@vscodium/ripgrep-universal/bin/darwin-arm64/**',
+ 	];
+@@ -138,4 +138,4 @@ async function main(buildDir?: string) {
+ 		// that are actually unique to one arch.
+-		singleArchFiles: '{**/@github/copilot-darwin-*,**/@github/copilot-darwin-*/**,**/@github/copilot-sdk-darwin-*,**/@github/copilot-sdk-darwin-*/**,**/@github/copilot/prebuilds/darwin-*,**/@github/copilot/prebuilds/darwin-*/**,**/@github/copilot/tgrep/bin/darwin-*,**/@github/copilot/tgrep/bin/darwin-*/**,**/@github/copilot/sdk/tgrep/bin/darwin-*,**/@github/copilot/sdk/tgrep/bin/darwin-*/**,**/@github/copilot/sdk/prebuilds/darwin-*,**/@github/copilot/sdk/prebuilds/darwin-*/**,**/@github/copilot/sdk/ripgrep/bin/darwin-*,**/@github/copilot/sdk/ripgrep/bin/darwin-*/**,**/@vscode/ripgrep-universal/bin/darwin-*,**/@vscode/ripgrep-universal/bin/darwin-*/**,**/@vscodium/os-proxy-resolver-darwin-*,**/@vscodium/os-proxy-resolver-darwin-*/**,**/foundry-local-sdk/prebuilds,**/foundry-local-sdk/prebuilds/darwin-arm64,**/foundry-local-sdk/prebuilds/darwin-arm64/**}',
+-		x64ArchFiles: '{*/kerberos.node,**/extensions/microsoft-authentication/dist/libmsalruntime.dylib,**/extensions/microsoft-authentication/dist/msal-node-runtime.node,**/node_modules/@github/copilot-darwin-*/**,**/node_modules/@github/copilot-sdk-darwin-*/**,**/node_modules/@github/copilot/prebuilds/darwin-*/*,**/node_modules/@github/copilot/tgrep/bin/darwin-*/*,**/node_modules/@github/copilot/sdk/tgrep/bin/darwin-*/*,**/node_modules.asar.unpacked/@github/copilot-darwin-*/**,**/node_modules.asar.unpacked/@github/copilot-sdk-darwin-*/**,**/node_modules.asar.unpacked/@github/copilot/prebuilds/darwin-*/*,**/node_modules.asar.unpacked/@github/copilot/tgrep/bin/darwin-*/*,**/node_modules.asar.unpacked/@github/copilot/sdk/tgrep/bin/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/sdk/prebuilds/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/tgrep/bin/darwin-*/*,**/node_modules/@vscode/ripgrep-universal/bin/darwin-*/*,**/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/darwin-*/*,**/node_modules/@vscodium/os-proxy-resolver-darwin-*/**,**/node_modules.asar.unpacked/@vscodium/os-proxy-resolver-darwin-*/**}',
++		singleArchFiles: '{**/@github/copilot-darwin-*,**/@github/copilot-darwin-*/**,**/@github/copilot-sdk-darwin-*,**/@github/copilot-sdk-darwin-*/**,**/@github/copilot/prebuilds/darwin-*,**/@github/copilot/prebuilds/darwin-*/**,**/@github/copilot/tgrep/bin/darwin-*,**/@github/copilot/tgrep/bin/darwin-*/**,**/@github/copilot/sdk/tgrep/bin/darwin-*,**/@github/copilot/sdk/tgrep/bin/darwin-*/**,**/@github/copilot/sdk/prebuilds/darwin-*,**/@github/copilot/sdk/prebuilds/darwin-*/**,**/@github/copilot/sdk/ripgrep/bin/darwin-*,**/@github/copilot/sdk/ripgrep/bin/darwin-*/**,**/@vscodium/ripgrep-universal/bin/darwin-*,**/@vscodium/ripgrep-universal/bin/darwin-*/**,**/@vscodium/os-proxy-resolver-darwin-*,**/@vscodium/os-proxy-resolver-darwin-*/**,**/foundry-local-sdk/prebuilds,**/foundry-local-sdk/prebuilds/darwin-arm64,**/foundry-local-sdk/prebuilds/darwin-arm64/**}',
++		x64ArchFiles: '{*/kerberos.node,**/extensions/microsoft-authentication/dist/libmsalruntime.dylib,**/extensions/microsoft-authentication/dist/msal-node-runtime.node,**/node_modules/@github/copilot-darwin-*/**,**/node_modules/@github/copilot-sdk-darwin-*/**,**/node_modules/@github/copilot/prebuilds/darwin-*/*,**/node_modules/@github/copilot/tgrep/bin/darwin-*/*,**/node_modules/@github/copilot/sdk/tgrep/bin/darwin-*/*,**/node_modules.asar.unpacked/@github/copilot-darwin-*/**,**/node_modules.asar.unpacked/@github/copilot-sdk-darwin-*/**,**/node_modules.asar.unpacked/@github/copilot/prebuilds/darwin-*/*,**/node_modules.asar.unpacked/@github/copilot/tgrep/bin/darwin-*/*,**/node_modules.asar.unpacked/@github/copilot/sdk/tgrep/bin/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/sdk/prebuilds/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/sdk/ripgrep/bin/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/sdk/tgrep/bin/darwin-*/*,**/extensions/copilot/node_modules/@github/copilot/tgrep/bin/darwin-*/*,**/node_modules/@vscodium/ripgrep-universal/bin/darwin-*/*,**/node_modules.asar.unpacked/@vscodium/ripgrep-universal/bin/darwin-*/*,**/node_modules/@vscodium/os-proxy-resolver-darwin-*/**,**/node_modules.asar.unpacked/@vscodium/os-proxy-resolver-darwin-*/**}',
+ 		filesToSkipComparison: (file: string) => {
+diff --git a/build/darwin/verify-macho.ts b/build/darwin/verify-macho.ts
+index b02ec3d1..a2e3be60 100644
+--- a/build/darwin/verify-macho.ts
++++ b/build/darwin/verify-macho.ts
+@@ -44,4 +44,4 @@ const FILES_TO_SKIP = [
+ 	// ripgrep-universal: single-arch binaries in per-platform directories
+-	'**/node_modules/@vscode/ripgrep-universal/bin/darwin-*/**',
+-	'**/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/darwin-*/**',
++	'**/node_modules/@vscodium/ripgrep-universal/bin/darwin-*/**',
++	'**/node_modules.asar.unpacked/@vscodium/ripgrep-universal/bin/darwin-*/**',
+ 	// OS proxy resolver: universal app has separate x64 and arm64 packages
+diff --git a/build/gulpfile.vscode.ts b/build/gulpfile.vscode.ts
+index bb7e140c..f12c2b45 100644
+--- a/build/gulpfile.vscode.ts
++++ b/build/gulpfile.vscode.ts
+@@ -261,3 +261,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 				'**/*.node',
+-				'**/@vscode/ripgrep-universal/bin/**',
++				'**/@vscodium/ripgrep-universal/bin/**',
+ 				// The SDK runtime wrapper and native module must remain adjacent on disk.
+diff --git a/build/lib/copilot.ts b/build/lib/copilot.ts
+index dc9941b7..a5a59a2e 100644
+--- a/build/lib/copilot.ts
++++ b/build/lib/copilot.ts
+@@ -91,3 +91,3 @@ function toNodePlatformArch(platform: string, arch: string): { nodePlatform: str
+ /**
+- * The platform-arch directories shipped by @vscode/ripgrep-universal.
++ * The platform-arch directories shipped by @vscodium/ripgrep-universal.
+  * These follow Node's `${process.platform}-${process.arch}` naming.
+@@ -163,3 +163,3 @@ const copilotOptionalNativePayloadFiles = [
+ /**
+- * Returns a glob filter that strips @vscode/ripgrep-universal bin directories
++ * Returns a glob filter that strips @vscodium/ripgrep-universal bin directories
+  * for architectures other than the build target.
+@@ -171,3 +171,3 @@ export function getRipgrepExcludeFilter(platform: string, arch: string): string[
+ 
+-	const excludes = nonTargetPlatforms.map(p => `!**/node_modules/@vscode/ripgrep-universal/bin/${p}/**`);
++	const excludes = nonTargetPlatforms.map(p => `!**/node_modules/@vscodium/ripgrep-universal/bin/${p}/**`);
+ 
+@@ -283,5 +283,5 @@ export function prepareBuiltInCopilotRipgrepShim(platform: string, arch: string,
+ 
+-	const ripgrepSource = path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', platformArch);
++	const ripgrepSource = path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', platformArch);
+ 	if (!fs.existsSync(ripgrepSource)) {
+-		const binDir = path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin');
++		const binDir = path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin');
+ 		let diagnostics: string;
+diff --git a/build/lib/test/copilot.test.ts b/build/lib/test/copilot.test.ts
+index 775b9263..91418894 100644
+--- a/build/lib/test/copilot.test.ts
++++ b/build/lib/test/copilot.test.ts
+@@ -276,4 +276,4 @@ suite('copilot', () => {
+ 			fs.writeFileSync(path.join(platformPackageDir, 'tgrep', 'bin', 'win32-x64', 'tgrep.exe'), '');
+-			fs.mkdirSync(path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', 'win32-x64'), { recursive: true });
+-			fs.writeFileSync(path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', 'win32-x64', 'rg.exe'), '');
++			fs.mkdirSync(path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', 'win32-x64'), { recursive: true });
++			fs.writeFileSync(path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', 'win32-x64', 'rg.exe'), '');
+ 
+@@ -316,4 +316,4 @@ suite('copilot', () => {
+ 
+-			fs.mkdirSync(path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', 'win32-x64'), { recursive: true });
+-			fs.writeFileSync(path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', 'win32-x64', 'rg.exe'), '');
++			fs.mkdirSync(path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', 'win32-x64'), { recursive: true });
++			fs.writeFileSync(path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', 'win32-x64', 'rg.exe'), '');
+ 
+@@ -359,4 +359,4 @@ suite('copilot', () => {
+ 			fs.writeFileSync(path.join(extensionCopilotDir, 'package.json'), JSON.stringify({ version: '1.0.73' }));
+-			fs.mkdirSync(path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', 'win32-x64'), { recursive: true });
+-			fs.writeFileSync(path.join(appNodeModulesDir, '@vscode', 'ripgrep-universal', 'bin', 'win32-x64', 'rg.exe'), '');
++			fs.mkdirSync(path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', 'win32-x64'), { recursive: true });
++			fs.writeFileSync(path.join(appNodeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', 'win32-x64', 'rg.exe'), '');
+ 
+diff --git a/build/package-lock.json b/build/package-lock.json
+index 4763d11d..461cdebe 100644
+--- a/build/package-lock.json
++++ b/build/package-lock.json
+@@ -49,3 +49,3 @@
+         "@vscode/iconv-lite-umd": "0.7.1",
+-        "@vscode/ripgrep-universal": "^1.18.0",
++        "@vscodium/ripgrep-universal": "1.18.0--268552",
+         "@vscodium/vsce": "3.6.1-258428",
+@@ -1912,9 +1912,2 @@
+     },
+-    "node_modules/@vscode/ripgrep-universal": {
+-      "version": "1.18.0",
+-      "resolved": "https://registry.npmjs.org/@vscode/ripgrep-universal/-/ripgrep-universal-1.18.0.tgz",
+-      "integrity": "sha512-kgrAVy1L/v/8erAjo+I720ifTf7o4rvYUwgsuEu97XAEBtPT9sk3HhcSgFpxMydvNmwdJtXo9/AVee7JjocTrg==",
+-      "dev": true,
+-      "license": "MIT"
+-    },
+     "node_modules/@vscode/vsce/node_modules/ansi-styles": {
+@@ -1991,2 +1984,9 @@
+     },
++    "node_modules/@vscodium/ripgrep-universal": {
++      "version": "1.18.0--268552",
++      "resolved": "https://registry.npmjs.org/@vscodium/ripgrep-universal/-/ripgrep-universal-1.18.0--268552.tgz",
++      "integrity": "sha512-v+qtt05TkD//PXgpbvN78C2INH1tiTgekn5ma1WMl2oqo4yxV1haRBb9ghXfCRK+CaRglyAoZcOaPizAtDMeKg==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/@vscodium/vsce": {
+diff --git a/build/package.json b/build/package.json
+index bf22fa6a..3cf4b1ee 100644
+--- a/build/package.json
++++ b/build/package.json
+@@ -43,3 +43,3 @@
+     "@vscode/iconv-lite-umd": "0.7.1",
+-    "@vscode/ripgrep-universal": "^1.18.0",
++    "@vscodium/ripgrep-universal": "1.18.0--268552",
+     "@vscodium/vsce": "3.6.1-258428",
+diff --git a/eslint.config.js b/eslint.config.js
+index 4fcda016..949a81e3 100644
+--- a/eslint.config.js
++++ b/eslint.config.js
+@@ -1643,3 +1643,3 @@ export default defineConfig(
+ 						'@vscode/vscode-languagedetection',
+-						'@vscode/ripgrep-universal',
++						'@vscodium/ripgrep-universal',
+ 						'@vscode/iconv-lite-umd',
+diff --git a/extensions/copilot/src/extension/chatSessions/copilotcli/node/ripgrepShim.ts b/extensions/copilot/src/extension/chatSessions/copilotcli/node/ripgrepShim.ts
+index 42dc2d06..5e9ea469 100644
+--- a/extensions/copilot/src/extension/chatSessions/copilotcli/node/ripgrepShim.ts
++++ b/extensions/copilot/src/extension/chatSessions/copilotcli/node/ripgrepShim.ts
+@@ -43,3 +43,3 @@ export async function ensureRipgrepShim(extensionPath: string, vscodeAppRoot: st
+ async function _ensureRipgrepShim(extensionPath: string, vscodeAppRoot: string, logService: ILogService): Promise<void> {
+-	const vscodeRipgrepPath = await resolveAppModulePath(vscodeAppRoot, '@vscode', 'ripgrep-universal', 'bin', process.platform + '-' + process.arch);
++	const vscodeRipgrepPath = await resolveAppModulePath(vscodeAppRoot, '@vscodium', 'ripgrep-universal', 'bin', process.platform + '-' + process.arch);
+ 
+diff --git a/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/appNodeModules.spec.ts b/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/appNodeModules.spec.ts
+index 5ba13959..f52bf3a9 100644
+--- a/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/appNodeModules.spec.ts
++++ b/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/appNodeModules.spec.ts
+@@ -23,4 +23,4 @@ describe('appNodeModules', () => {
+ 	it('prefers node_modules.asar.unpacked when both roots are present', async () => {
+-		const plain = join(appRoot, 'node_modules', '@vscode', 'ripgrep-universal', 'bin');
+-		const unpacked = join(appRoot, 'node_modules.asar.unpacked', '@vscode', 'ripgrep-universal', 'bin');
++		const plain = join(appRoot, 'node_modules', '@vscodium', 'ripgrep-universal', 'bin');
++		const unpacked = join(appRoot, 'node_modules.asar.unpacked', '@vscodium', 'ripgrep-universal', 'bin');
+ 		await mkdir(plain, { recursive: true });
+@@ -28,3 +28,3 @@ describe('appNodeModules', () => {
+ 
+-		await expect(resolveAppModulePath(appRoot, '@vscode', 'ripgrep-universal', 'bin')).resolves.toBe(unpacked);
++		await expect(resolveAppModulePath(appRoot, '@vscodium', 'ripgrep-universal', 'bin')).resolves.toBe(unpacked);
+ 	});
+@@ -32,6 +32,6 @@ describe('appNodeModules', () => {
+ 	it('uses plain node_modules when the unpacked root is absent', async () => {
+-		const plain = join(appRoot, 'node_modules', '@vscode', 'ripgrep-universal', 'bin');
++		const plain = join(appRoot, 'node_modules', '@vscodium', 'ripgrep-universal', 'bin');
+ 		await mkdir(plain, { recursive: true });
+ 
+-		await expect(resolveAppModulePath(appRoot, '@vscode', 'ripgrep-universal', 'bin')).resolves.toBe(plain);
++		await expect(resolveAppModulePath(appRoot, '@vscodium', 'ripgrep-universal', 'bin')).resolves.toBe(plain);
+ 	});
+@@ -46,4 +46,4 @@ describe('appNodeModules', () => {
+ 	it('returns the plain node_modules path when neither root exists', async () => {
+-		await expect(resolveAppModulePath(appRoot, '@vscode', 'ripgrep-universal', 'bin')).resolves.toBe(
+-			join(appRoot, 'node_modules', '@vscode', 'ripgrep-universal', 'bin')
++		await expect(resolveAppModulePath(appRoot, '@vscodium', 'ripgrep-universal', 'bin')).resolves.toBe(
++			join(appRoot, 'node_modules', '@vscodium', 'ripgrep-universal', 'bin')
+ 		);
+diff --git a/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/copilotCliShims.spec.ts b/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/copilotCliShims.spec.ts
+index ea58cbb3..26f12567 100644
+--- a/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/copilotCliShims.spec.ts
++++ b/extensions/copilot/src/extension/chatSessions/copilotcli/node/test/copilotCliShims.spec.ts
+@@ -85,3 +85,3 @@ describe('Copilot CLI shims', () => {
+ 		// both native dependencies from VS Code's appRoot into the extension's SDK layout.
+-		const ripgrepSourceDir = join(vscodeAppRoot, 'node_modules', '@vscode', 'ripgrep-universal', 'bin', process.platform + '-' + process.arch);
++		const ripgrepSourceDir = join(vscodeAppRoot, 'node_modules', '@vscodium', 'ripgrep-universal', 'bin', process.platform + '-' + process.arch);
+ 		const nodePtySourceDir = join(vscodeAppRoot, 'node_modules', 'node-pty', 'prebuilds', process.platform + '-' + process.arch);
+diff --git a/package-lock.json b/package-lock.json
+index d09337f6..7b9d3a05 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -33,3 +33,2 @@
+         "@vscode/proxy-agent": "^0.45.0",
+-        "@vscode/ripgrep-universal": "^1.18.0",
+         "@vscode/sandbox-runtime": "0.0.1",
+@@ -46,2 +45,3 @@
+         "@vscodium/policy-watcher": "1.6.0-267136",
++        "@vscodium/ripgrep-universal": "1.18.0--268552",
+         "@xterm/addon-clipboard": "^0.3.0-beta.303",
+@@ -4866,8 +4866,2 @@
+     },
+-    "node_modules/@vscode/ripgrep-universal": {
+-      "version": "1.18.0",
+-      "resolved": "https://registry.npmjs.org/@vscode/ripgrep-universal/-/ripgrep-universal-1.18.0.tgz",
+-      "integrity": "sha512-kgrAVy1L/v/8erAjo+I720ifTf7o4rvYUwgsuEu97XAEBtPT9sk3HhcSgFpxMydvNmwdJtXo9/AVee7JjocTrg==",
+-      "license": "MIT"
+-    },
+     "node_modules/@vscode/sandbox-runtime": {
+@@ -5467,2 +5461,8 @@
+     },
++    "node_modules/@vscodium/ripgrep-universal": {
++      "version": "1.18.0--268552",
++      "resolved": "https://registry.npmjs.org/@vscodium/ripgrep-universal/-/ripgrep-universal-1.18.0--268552.tgz",
++      "integrity": "sha512-v+qtt05TkD//PXgpbvN78C2INH1tiTgekn5ma1WMl2oqo4yxV1haRBb9ghXfCRK+CaRglyAoZcOaPizAtDMeKg==",
++      "license": "MIT"
++    },
+     "node_modules/@webgpu/types": {
+diff --git a/package.json b/package.json
+index e38653eb..923f26f5 100644
+--- a/package.json
++++ b/package.json
+@@ -125,3 +125,3 @@
+     "@vscode/proxy-agent": "^0.45.0",
+-    "@vscode/ripgrep-universal": "^1.18.0",
++    "@vscodium/ripgrep-universal": "1.18.0--268552",
+     "@vscode/sandbox-runtime": "0.0.1",
+@@ -313,3 +313,3 @@
+     "@vscode/native-watchdog@1.4.6": true,
+-    "@vscode/ripgrep@1.17.1": true,
++    "@vscodium/ripgrep@1.17.1": true,
+     "@vscode/deviceid@0.1.5": true,
+diff --git a/remote/package-lock.json b/remote/package-lock.json
+index e0ee079f..e318a160 100644
+--- a/remote/package-lock.json
++++ b/remote/package-lock.json
+@@ -22,3 +22,2 @@
+         "@vscode/proxy-agent": "^0.45.0",
+-        "@vscode/ripgrep-universal": "^1.18.0",
+         "@vscode/sandbox-runtime": "0.0.1",
+@@ -30,2 +29,3 @@
+         "@vscode/windows-registry": "^1.3.0",
++        "@vscodium/ripgrep-universal": "1.18.0--268552",
+         "@xterm/addon-clipboard": "^0.3.0-beta.303",
+@@ -973,8 +973,2 @@
+     },
+-    "node_modules/@vscode/ripgrep-universal": {
+-      "version": "1.18.0",
+-      "resolved": "https://registry.npmjs.org/@vscode/ripgrep-universal/-/ripgrep-universal-1.18.0.tgz",
+-      "integrity": "sha512-kgrAVy1L/v/8erAjo+I720ifTf7o4rvYUwgsuEu97XAEBtPT9sk3HhcSgFpxMydvNmwdJtXo9/AVee7JjocTrg==",
+-      "license": "MIT"
+-    },
+     "node_modules/@vscode/sandbox-runtime": {
+@@ -1121,2 +1115,8 @@
+     },
++    "node_modules/@vscodium/ripgrep-universal": {
++      "version": "1.18.0--268552",
++      "resolved": "https://registry.npmjs.org/@vscodium/ripgrep-universal/-/ripgrep-universal-1.18.0--268552.tgz",
++      "integrity": "sha512-v+qtt05TkD//PXgpbvN78C2INH1tiTgekn5ma1WMl2oqo4yxV1haRBb9ghXfCRK+CaRglyAoZcOaPizAtDMeKg==",
++      "license": "MIT"
++    },
+     "node_modules/@xterm/addon-clipboard": {
+diff --git a/remote/package.json b/remote/package.json
+index 860ed40b..25cd79b0 100644
+--- a/remote/package.json
++++ b/remote/package.json
+@@ -17,3 +17,3 @@
+     "@vscode/proxy-agent": "^0.45.0",
+-    "@vscode/ripgrep-universal": "^1.18.0",
++    "@vscodium/ripgrep-universal": "1.18.0--268552",
+     "@vscode/sandbox-runtime": "0.0.1",
+diff --git a/src/vs/base/node/ripgrep.ts b/src/vs/base/node/ripgrep.ts
+index bb77f411..311ce758 100644
+--- a/src/vs/base/node/ripgrep.ts
++++ b/src/vs/base/node/ripgrep.ts
+@@ -8,3 +8,3 @@ import { Lazy } from '../common/lazy.js';
+ const _rgDiskPath = new Lazy(async () => {
+-	const m = await import('@vscode/ripgrep-universal');
++	const m = await import('@vscodium/ripgrep-universal');
+ 	return m.rgPath.replace(/\bnode_modules\.asar\b/, 'node_modules.asar.unpacked');
+diff --git a/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts b/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts
+index b2cc56ba..cc2202c6 100644
+--- a/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts
++++ b/src/vs/platform/environment/test/node/nativeModules.integrationTest.ts
+@@ -88,5 +88,5 @@ flakySuite('Native Modules (all platforms)', () => {
+ 
+-	test('@vscode/ripgrep-universal', async () => {
+-		const ripgrep = await import('@vscode/ripgrep-universal');
+-		assert.ok(typeof ripgrep.rgPath === 'string', testErrorMessage('@vscode/ripgrep-universal'));
++	test('@vscodium/ripgrep-universal', async () => {
++		const ripgrep = await import('@vscodium/ripgrep-universal');
++		assert.ok(typeof ripgrep.rgPath === 'string', testErrorMessage('@vscodium/ripgrep-universal'));
+ 	});
+diff --git a/src/vs/platform/sandbox/common/terminalSandboxEngine.ts b/src/vs/platform/sandbox/common/terminalSandboxEngine.ts
+index 79b863a6..d1710287 100644
+--- a/src/vs/platform/sandbox/common/terminalSandboxEngine.ts
++++ b/src/vs/platform/sandbox/common/terminalSandboxEngine.ts
+@@ -41,3 +41,3 @@ interface ITerminalSandboxFileSystemAccessPaths {
+ export interface ITerminalSandboxRuntimeInfo {
+-	/** Directory that contains `node_modules/@vscode/sandbox-runtime` and `node_modules/@vscode/ripgrep`. */
++	/** Directory that contains `node_modules/@vscode/sandbox-runtime` and `node_modules/@vscodium/ripgrep`. */
+ 	appRoot: string;
+@@ -619,3 +619,3 @@ export class TerminalSandboxEngine extends Disposable {
+ 		const rgBinary = this._os === OperatingSystem.Windows ? 'rg.exe' : 'rg';
+-		this._rgPath = this._pathJoin(this._appRoot, nativeModulesDir, '@vscode', 'ripgrep-universal', 'bin', `${rgPlatform}-${arch}`, rgBinary);
++		this._rgPath = this._pathJoin(this._appRoot, nativeModulesDir, '@vscodium', 'ripgrep-universal', 'bin', `${rgPlatform}-${arch}`, rgBinary);
+ 	}
+diff --git a/src/vs/platform/sandbox/test/common/terminalSandboxEngine.test.ts b/src/vs/platform/sandbox/test/common/terminalSandboxEngine.test.ts
+index ebf45c92..f3c8823f 100644
+--- a/src/vs/platform/sandbox/test/common/terminalSandboxEngine.test.ts
++++ b/src/vs/platform/sandbox/test/common/terminalSandboxEngine.test.ts
+@@ -179,3 +179,3 @@ suite('TerminalSandboxEngine', () => {
+ 
+-		ok(wrapped.command.includes(`/app/node_modules/@vscode/ripgrep-universal/bin/linux-${arch}`), `Expected ripgrep-universal platform-arch path in command. Actual: ${wrapped.command}`);
++		ok(wrapped.command.includes(`/app/node_modules/@vscodium/ripgrep-universal/bin/linux-${arch}`), `Expected ripgrep-universal platform-arch path in command. Actual: ${wrapped.command}`);
+ 	});
+diff --git a/src/vs/workbench/api/common/extHostRequireInterceptor.ts b/src/vs/workbench/api/common/extHostRequireInterceptor.ts
+index e118ff77..6c05d264 100644
+--- a/src/vs/workbench/api/common/extHostRequireInterceptor.ts
++++ b/src/vs/workbench/api/common/extHostRequireInterceptor.ts
+@@ -97,4 +97,4 @@ class NodeModuleAliasingModuleFactory implements IAlternativeModuleProvider {
+ 	private static readonly aliased: ReadonlyMap<string, string> = new Map([
+-		['vscode-ripgrep', '@vscode/ripgrep-universal'],
+-		['@vscode/ripgrep', '@vscode/ripgrep-universal'],
++		['vscode-ripgrep', '@vscodium/ripgrep-universal'],
++		['@vscodium/ripgrep', '@vscodium/ripgrep-universal'],
+ 		['vscode-windows-registry', '@vscode/windows-registry'],
+diff --git a/src/vs/workbench/contrib/mcp/common/mcpSandboxService.ts b/src/vs/workbench/contrib/mcp/common/mcpSandboxService.ts
+index b48953da..e78818ee 100644
+--- a/src/vs/workbench/contrib/mcp/common/mcpSandboxService.ts
++++ b/src/vs/workbench/contrib/mcp/common/mcpSandboxService.ts
+@@ -303,6 +303,6 @@ export class McpSandboxService extends Disposable implements IMcpSandboxService
+ 		const srtPath = this._pathJoin(os, appRoot, 'node_modules', '@vscode', 'sandbox-runtime', 'dist', 'cli.js');
+-		// @vscode/ripgrep-universal ships per-platform-arch binaries under bin/{platform}-{arch}/{rg|rg.exe}
++		// @vscodium/ripgrep-universal ships per-platform-arch binaries under bin/{platform}-{arch}/{rg|rg.exe}
+ 		// Windows is handled by the early return above, so os is narrowed to Mac/Linux here.
+ 		const rgPlatform = os === OperatingSystem.Macintosh ? 'darwin' : 'linux';
+-		const rgPath = this._pathJoin(os, appRoot, 'node_modules', '@vscode', 'ripgrep-universal', 'bin', `${rgPlatform}-${arch}`, 'rg');
++		const rgPath = this._pathJoin(os, appRoot, 'node_modules', '@vscodium', 'ripgrep-universal', 'bin', `${rgPlatform}-${arch}`, 'rg');
+ 		const sandboxConfigDirectory = await this._getSandboxConfigDirectory(remoteAuthority);
+diff --git a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/noneExecuteStrategy.test.ts b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/noneExecuteStrategy.test.ts
+index 9e6c3b6f..7f5b4e4f 100644
+--- a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/noneExecuteStrategy.test.ts
++++ b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/noneExecuteStrategy.test.ts
+@@ -95,3 +95,3 @@ suite('NoneExecuteStrategy', () => {
+ 		const promptLine = '[ user@host:~/src (main) ] $ ';
+-		const sandboxCommandEcho = 'ELECTRON_RUN_AS_NODE=1 PATH="$PATH:/app/node_modules/@vscode/ripgrep/bin" '
++		const sandboxCommandEcho = 'ELECTRON_RUN_AS_NODE=1 PATH="$PATH:/app/node_modules/@vscodium/ripgrep/bin" '
+ 			+ 'TMPDIR="/var/folders/bb/_8jjjyy971x2frm3nr3g7m4r0000gn/T" '
+diff --git a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/strategyHelpers.test.ts b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/strategyHelpers.test.ts
+index eede7ad7..e7e88dee 100644
+--- a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/strategyHelpers.test.ts
++++ b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/strategyHelpers.test.ts
+@@ -436,3 +436,3 @@ suite('stripCommandEchoAndPrompt', () => {
+ 	test('strips sandbox-wrapped command echo with error output and trailing prompt', () => {
+-		const commandLine = 'ELECTRON_RUN_AS_NODE=1 PATH="$PATH:/Users/alex/src/vscode4/node_modules/@vscode/ripgrep/bin" TMPDIR="/Users/alex/.vscode-oss-dev/tmp" CLAUDE_TMPDIR="/Users/alex/.vscode-oss-dev/tmp" "/Users/alex/src/vscode4/node_modules/@vscode/sandbox-runtime/dist/cli.js" --settings "/Users/alex/.vscode-oss-dev/tmp/vscode-sandbox-settings-cf5b6232-825b-4f4c-8902-32a8591007fd.json" -c \' echo "SANDBOX_TMP_1774127409076" > /tmp/SANDBOX_TMP_1774127409076.txt\'';
++		const commandLine = 'ELECTRON_RUN_AS_NODE=1 PATH="$PATH:/Users/alex/src/vscode4/node_modules/@vscodium/ripgrep/bin" TMPDIR="/Users/alex/.vscode-oss-dev/tmp" CLAUDE_TMPDIR="/Users/alex/.vscode-oss-dev/tmp" "/Users/alex/src/vscode4/node_modules/@vscode/sandbox-runtime/dist/cli.js" --settings "/Users/alex/.vscode-oss-dev/tmp/vscode-sandbox-settings-cf5b6232-825b-4f4c-8902-32a8591007fd.json" -c \' echo "SANDBOX_TMP_1774127409076" > /tmp/SANDBOX_TMP_1774127409076.txt\'';
+ 		const output = [
+@@ -446,3 +446,3 @@ suite('stripCommandEchoAndPrompt', () => {
+ 			's/testWorkspace (alexdima/fix-303531-sandbox-no-output-leak**) ] $ ELECTRON_RUN_',
+-			'AS_NODE=1 PATH="$PATH:/Users/alex/src/vscode4/node_modules/@vscode/ripgrep/bin" ',
++			'AS_NODE=1 PATH="$PATH:/Users/alex/src/vscode4/node_modules/@vscodium/ripgrep/bin" ',
+ 			'TMPDIR="/Users/alex/.vscode-oss-dev/tmp" CLAUDE_TMPDIR="/Users/alex/.vscode-oss-',
+diff --git a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/terminalSandboxService.test.ts b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/terminalSandboxService.test.ts
+index f4846342..ec192b75 100644
+--- a/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/terminalSandboxService.test.ts
++++ b/src/vs/workbench/contrib/terminalContrib/chatAgentTools/test/browser/terminalSandboxService.test.ts
+@@ -733,3 +733,3 @@ suite('TerminalSandboxService - network domains', () => {
+ 		ok(!config.filesystem.allowRead.includes('/app/node_modules'), 'Sandbox config should not redundantly include app root child paths');
+-		ok(!config.filesystem.allowRead.includes('/app/node_modules/@vscode/ripgrep'), 'Sandbox config should not redundantly include app root child paths');
++		ok(!config.filesystem.allowRead.includes('/app/node_modules/@vscodium/ripgrep'), 'Sandbox config should not redundantly include app root child paths');
+ 	});
