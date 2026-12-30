@@ -155,11 +155,6 @@ index 84dc0cce..cefa21ac 100644
 -				.pipe(rename(f => { f.dirname = 'bin/copilot-shim'; f.basename = 'copilot'; f.extname = ''; })));
 -
  			result = es.merge(result, gulp.src('.build/policies/win32/**', { base: '.build/policies/win32' })
-@@ -453,3 +397,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
- 					.pipe(replace('@@FileExplorerContextMenuID@@', quality === 'stable' ? 'OpenWithCode' : 'OpenWithCodeInsiders'))
--					.pipe(replace('@@FileExplorerContextMenuCLSID@@', (product as { win32ContextMenu?: Record<string, { clsid: string }> }).win32ContextMenu![arch].clsid))
-+					.pipe(replace('@@FileExplorerContextMenuCLSID@@', (product as { win32ContextMenu?: Record<string, { clsid: string; }>; }).win32ContextMenu![arch].clsid))
- 					.pipe(replace('@@FileExplorerContextMenuDLL@@', `${quality === 'stable' ? 'code' : 'code_insider'}_explorer_command_${arch}.dll`))
 @@ -518,4 +462,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  			glob('**/*explorer_command*.dll', { cwd }),
 -			// TODO@anthonykim1 Remove once @github/copilot ships OneAuthInterop.dll with complete version information.
