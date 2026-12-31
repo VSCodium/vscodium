@@ -1,0 +1,9 @@
+diff --git a/src/vs/workbench/contrib/webview/browser/webviewElement.ts b/src/vs/workbench/contrib/webview/browser/webviewElement.ts
+index 39d7d17b..c41ebcc9 100644
+--- a/src/vs/workbench/contrib/webview/browser/webviewElement.ts
++++ b/src/vs/workbench/contrib/webview/browser/webviewElement.ts
+@@ -476,3 +476,3 @@ export class WebviewElement extends Disposable implements IWebviewElement, Webvi
+ 		const fileName = 'index.html';
+-		this.element!.setAttribute('src', `${this.webviewContentEndpoint(encodedWebviewOrigin)}/${fileName}?${queryString}`);
++		this.element!.setAttribute('src', `${this.webviewContentEndpoint(encodedWebviewOrigin)}/${fileName.replaceAll('/', '-')}?${queryString}`);
+ 	}
