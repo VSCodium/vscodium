@@ -49,6 +49,8 @@ Before opening a Pull Request, make sure your changes are focused. Open the PR a
 
 In the description, briefly explain what changed and why, and link any related issue. Disclose any AI assistance, and review the PR yourself to ensure the changes are accurate and ready for review.
 
+Please ensure all commits are signed. Every commit in a Pull Request must have a verified signature to be mergeable.
+
 ### Updating patches
 
 If you want to update the existing patches, please follow the section [`Patch Update Process - Semi-Automated`](./docs/howto-build.md#patch-update-process-semiauto).
