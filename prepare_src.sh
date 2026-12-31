@@ -3,6 +3,10 @@
 
 set -e
 
+PACKAGE_NAME_EMPTY_UPPER=$( echo "${APP_NAME}" | sed 's/ //g' )
+PACKAGE_NAME_HYPHEN_UPPER=$( echo "${APP_NAME}" | sed 's/ /-/g' )
+PACKAGE_NAME_HYPHEN_LOWER=$( echo "${PACKAGE_NAME_HYPHEN_UPPER}" | sed 's/./\L&/g' )
+
 npm install -g checksum
 
 sum_file() {
@@ -15,8 +19,8 @@ sum_file() {
 
 mkdir -p assets
 
-git archive --format tar.gz --output="./assets/${APP_NAME}-${RELEASE_VERSION}-src.tar.gz" HEAD
-git archive --format zip --output="./assets/${APP_NAME}-${RELEASE_VERSION}-src.zip" HEAD
+git archive --format tar.gz --output="./assets/${PACKAGE_NAME_HYPHEN_UPPER}-${RELEASE_VERSION}-src.tar.gz" HEAD
+git archive --format zip --output="./assets/${PACKAGE_NAME_HYPHEN_UPPER}-${RELEASE_VERSION}-src.zip" HEAD
 
 if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   COMMIT_ID=$( git rev-parse HEAD )

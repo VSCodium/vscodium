@@ -64,7 +64,9 @@ if [[ "${SHOULD_BUILD_TAR}" != "no" ]]; then
     echo "Unsubstituted placeholder in the desktop entries" >&2
     exit 1
   fi
-  tar czf "../assets/${APP_NAME}-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .
+
+  tar czf "../assets/${PACKAGE_NAME_HYPHEN_UPPER}-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .
+
   cd ..
 fi
 

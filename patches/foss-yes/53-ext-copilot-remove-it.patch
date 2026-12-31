@@ -1,5 +1,5 @@
 diff --git a/build/gulpfile.reh.ts b/build/gulpfile.reh.ts
-index 35bcefde..20352a89 100644
+index 1e5aa544..6d2ddb93 100644
 --- a/build/gulpfile.reh.ts
 +++ b/build/gulpfile.reh.ts
 @@ -25,3 +25,3 @@ import rceditCallback from 'rcedit';
@@ -12,7 +12,7 @@ index 35bcefde..20352a89 100644
 -import { ensureCopilotPlatformPackage, getCopilotExcludeFilter, getCopilotRuntimePrebuildFiles, getCopilotTgrepExcludeFilter, getRipgrepExcludeFilter, prepareBuiltInCopilotRipgrepShim } from './lib/copilot.ts';
 +import { getRipgrepExcludeFilter } from './lib/copilot.ts';
  import { readAgentSdkResults } from './agent-sdk/common.ts';
-@@ -361,7 +361,3 @@ function packageTask(type: string, platform: string, arch: string, sourceFolderN
+@@ -362,7 +362,3 @@ function packageTask(type: string, platform: string, arch: string, sourceFolderN
  			.pipe(util.cleanNodeModules(path.join(import.meta.dirname, `.moduleignore.${process.platform}`)));
 -		ensureCopilotPlatformPackage(platform, arch, 'remote/node_modules');
 -		const copilotRuntimePrebuilds = gulp.src(getCopilotRuntimePrebuildFiles(platform, arch, 'remote/node_modules'), { base: 'remote', dot: true, allowEmpty: true });
@@ -21,12 +21,12 @@ index 35bcefde..20352a89 100644
 -			.pipe(filter(getCopilotTgrepExcludeFilter(platform, arch)))
 +		const deps = es.merge(cleanedDeps)
  			.pipe(filter(getRipgrepExcludeFilter(platform, arch)))
-@@ -491,4 +487,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -492,4 +488,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  			promisify(glob)('**/tgrep.exe', { cwd }),
 -			// TODO@anthonykim1 Remove once @github/copilot ships OneAuthInterop.dll with complete version information.
 -			promisify(glob)('**/OneAuthInterop.dll', { cwd }),
  		])).flatMap(o => o);
-@@ -522,12 +516,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -523,12 +517,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  
 -function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destinationFolderName: string) {
 -	return async () => {
@@ -39,16 +39,16 @@ index 35bcefde..20352a89 100644
 -}
 -
  ['reh', 'reh-web'].forEach(type => {
-@@ -551,3 +535,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+@@ -552,3 +536,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
  				packageTask(type, platform, arch, sourceFolderName, destinationFolderName),
 -				prepareCopilotRipgrepShimTaskREH(platform, arch, destinationFolderName)
  			];
-@@ -566,3 +549,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
+@@ -567,3 +550,2 @@ function prepareCopilotRipgrepShimTaskREH(platform: string, arch: string, destin
  				compileNonNativeExtensionsBuildTask,
 -				compileCopilotExtensionBuildTask,
  				compileExtensionMediaBuildTask,
 diff --git a/build/gulpfile.vscode.ts b/build/gulpfile.vscode.ts
-index f778021f..f3a49ba9 100644
+index a7dfc1a2..e6c452ed 100644
 --- a/build/gulpfile.vscode.ts
 +++ b/build/gulpfile.vscode.ts
 @@ -26,8 +26,6 @@ import { createAsar } from './lib/asar.ts';
@@ -81,7 +81,27 @@ index f778021f..f3a49ba9 100644
 -	return version;
 -}
  
-@@ -200,20 +182,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+@@ -128,3 +110,3 @@ function getFoundryLocalExcludeFilter(): string[] {
+ 
+-function packageTask(platform: string, arch: string, sourceFolderName: string, destinationFolderName: string, _opts?: { stats?: boolean }) {
++function packageTask(platform: string, arch: string, sourceFolderName: string, destinationFolderName: string, _opts?: { stats?: boolean; }) {
+ 	const destination = path.join(path.dirname(root), destinationFolderName);
+@@ -154,3 +136,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 		const platformSpecificBuiltInExtensionsExclusions = product.builtInExtensions.filter(ext => {
+-			if (!(ext as { platforms?: string[] }).platforms) {
++			if (!(ext as { platforms?: string[]; }).platforms) {
+ 				return false;
+@@ -158,3 +140,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 
+-			const set = new Set((ext as { platforms?: string[] }).platforms);
++			const set = new Set((ext as { platforms?: string[]; }).platforms);
+ 			return !set.has(platform);
+@@ -171,3 +153,3 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 		let version = packageJson.version;
+-		const quality = (product as { quality?: string }).quality;
++		const quality = (product as { quality?: string; }).quality;
+ 
+@@ -201,20 +183,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
  				json.version = version;
 -				json.copilotVersions = {
 -					runtime: copilotRuntimeVersion,
@@ -102,7 +122,7 @@ index f778021f..f3a49ba9 100644
 -					json.dictationRuntime = dictationRuntime;
 -				}
  				return json;
-@@ -246,9 +210,5 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+@@ -247,9 +211,5 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
  			.pipe(util.cleanNodeModules(path.join(import.meta.dirname, `.moduleignore.${process.platform}`)));
 -		ensureCopilotPlatformPackage(platform, arch);
 -		const copilotRuntimePrebuilds = gulp.src(getCopilotRuntimePrebuildFiles(platform, arch), { base: '.', dot: true, allowEmpty: true });
@@ -113,12 +133,12 @@ index f778021f..f3a49ba9 100644
 -			.pipe(filter(getCopilotTgrepExcludeFilter(platform, arch)))
 +		const deps = es.merge(cleanedDeps, osProxyResolverPlatformPackage)
  			.pipe(filter(getRipgrepExcludeFilter(platform, arch)))
-@@ -262,4 +222,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
- 				'**/@vscode/ripgrep-universal/bin/**',
+@@ -263,4 +223,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+ 				'**/@vscodium/ripgrep-universal/bin/**',
 -				// The SDK runtime wrapper and native module must remain adjacent on disk.
 -				'**/@github/copilot-sdk-{darwin,linux,linuxmusl,win32}-*/**',
  				// The Dev Container CLI is spawned as an external Node process,
-@@ -422,16 +380,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
+@@ -424,16 +382,2 @@ function packageTask(platform: string, arch: string, sourceFolderName: string, d
  
 -			// Setup publishes it next to the copilot.exe shim; see build/win32/copilot.iss.
 -			result = es.merge(result, gulp.src('resources/win32/bin/copilot.sh', { base: 'resources/win32' })
@@ -135,12 +155,12 @@ index f778021f..f3a49ba9 100644
 -				.pipe(rename(f => { f.dirname = 'bin/copilot-shim'; f.basename = 'copilot'; f.extname = ''; })));
 -
  			result = es.merge(result, gulp.src('.build/policies/win32/**', { base: '.build/policies/win32' })
-@@ -516,4 +460,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -518,4 +462,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  			glob('**/*explorer_command*.dll', { cwd }),
 -			// TODO@anthonykim1 Remove once @github/copilot ships OneAuthInterop.dll with complete version information.
 -			glob('**/OneAuthInterop.dll', { cwd }),
  		])).flatMap(o => o);
-@@ -547,19 +489,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
+@@ -549,19 +491,2 @@ function patchWin32DependenciesTask(destinationFolderName: string) {
  
 -function prepareCopilotRipgrepShimTask(platform: string, arch: string, destinationFolderName: string) {
 -	const outputDir = path.join(path.dirname(root), destinationFolderName);
@@ -160,7 +180,7 @@ index f778021f..f3a49ba9 100644
 -}
 -
  function generateNodeCompileCacheTask(platform: string, destinationFolderName: string) {
-@@ -599,3 +524,2 @@ BUILD_TARGETS.forEach(buildTarget => {
+@@ -601,3 +526,2 @@ BUILD_TARGETS.forEach(buildTarget => {
  			packageTask(platform, arch, sourceFolderName, destinationFolderName),
 -			prepareCopilotRipgrepShimTask(platform, arch, destinationFolderName)
  		];
@@ -196,7 +216,7 @@ index 6405a015..722d0e1e 100644
 -
  	// foundry-local-sdk's libraryPath redirects its shared libraries but not its
 diff --git a/package-lock.json b/package-lock.json
-index 3988197d..a34db59d 100644
+index 7b9d3a05..d6c95926 100644
 --- a/package-lock.json
 +++ b/package-lock.json
 @@ -12,5 +12,3 @@
@@ -1175,7 +1195,7 @@ index 3988197d..a34db59d 100644
 -      "license": "SEE LICENSE"
 -    },
      "node_modules/@vscode/deviceid": {
-@@ -13747,15 +12992,2 @@
+@@ -13820,15 +13065,2 @@
      },
 -    "node_modules/json-schema-to-ts": {
 -      "version": "3.1.1",
@@ -1191,7 +1211,7 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
      "node_modules/json-schema-to-typescript": {
-@@ -14131,32 +13363,2 @@
+@@ -14204,32 +13436,2 @@
      },
 -    "node_modules/koffi": {
 -      "version": "3.2.1",
@@ -1224,7 +1244,7 @@ index 3988197d..a34db59d 100644
 -      }
 -    },
      "node_modules/last-run": {
-@@ -19573,8 +18775,2 @@
+@@ -19641,8 +18843,2 @@
      },
 -    "node_modules/ts-algebra": {
 -      "version": "2.0.0",
@@ -1233,7 +1253,7 @@ index 3988197d..a34db59d 100644
 -      "license": "MIT"
 -    },
      "node_modules/ts-api-utils": {
-@@ -20674,11 +19870,2 @@
+@@ -20742,11 +19938,2 @@
      },
 -    "node_modules/vscode-jsonrpc": {
 -      "version": "8.2.1",
@@ -1246,7 +1266,7 @@ index 3988197d..a34db59d 100644
 -    },
      "node_modules/vscode-oniguruma": {
 diff --git a/package.json b/package.json
-index 8683caf9..ddca997c 100644
+index 923f26f5..01ef35c0 100644
 --- a/package.json
 +++ b/package.json
 @@ -25,5 +25,4 @@
@@ -1299,7 +1319,7 @@ index 8683caf9..ddca997c 100644
 +  }
  }
 diff --git a/remote/package-lock.json b/remote/package-lock.json
-index e0ee079f..752f57a5 100644
+index b822d88f..3d799714 100644
 --- a/remote/package-lock.json
 +++ b/remote/package-lock.json
 @@ -11,3 +11,2 @@
@@ -1310,7 +1330,7 @@ index e0ee079f..752f57a5 100644
          "@parcel/watcher": "^2.5.6",
 -        "@vscode/copilot-api": "^0.5.2",
          "@vscode/deviceid": "^0.1.1",
-@@ -75,151 +73,2 @@
+@@ -76,151 +74,2 @@
      },
 -    "node_modules/@github/copilot-sdk": {
 -      "version": "1.0.23-preview.5",
@@ -1462,7 +1482,7 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
      "node_modules/@hpke/common": {
-@@ -257,290 +106,2 @@
+@@ -258,290 +107,2 @@
      },
 -    "node_modules/@koromix/koffi-android-arm64": {
 -      "version": "3.2.1",
@@ -1753,7 +1773,7 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
      "node_modules/@microsoft/1ds-core-js": {
-@@ -903,8 +464,2 @@
+@@ -904,8 +465,2 @@
      },
 -    "node_modules/@vscode/copilot-api": {
 -      "version": "0.5.2",
@@ -1762,7 +1782,7 @@ index e0ee079f..752f57a5 100644
 -      "license": "SEE LICENSE"
 -    },
      "node_modules/@vscode/deviceid": {
-@@ -1597,32 +1152,2 @@
+@@ -1598,32 +1153,2 @@
      },
 -    "node_modules/koffi": {
 -      "version": "3.2.1",
@@ -1795,7 +1815,7 @@ index e0ee079f..752f57a5 100644
 -      }
 -    },
      "node_modules/libsodium": {
-@@ -2136,11 +1661,2 @@
+@@ -2143,11 +1668,2 @@
      },
 -    "node_modules/vscode-jsonrpc": {
 -      "version": "8.2.1",
@@ -1808,7 +1828,7 @@ index e0ee079f..752f57a5 100644
 -    },
      "node_modules/vscode-oniguruma": {
 diff --git a/remote/package.json b/remote/package.json
-index 860ed40b..9bd5a4bc 100644
+index c9e558d8..d3285d50 100644
 --- a/remote/package.json
 +++ b/remote/package.json
 @@ -6,3 +6,2 @@
@@ -1819,7 +1839,7 @@ index 860ed40b..9bd5a4bc 100644
      "@parcel/watcher": "^2.5.6",
 -    "@vscode/copilot-api": "^0.5.2",
      "@vscode/deviceid": "^0.1.1",
-@@ -80,4 +78,3 @@
+@@ -81,4 +79,3 @@
      "@vscode/windows-process-tree@0.8.0": true
 -  },
 -  "copilotRuntimeVersion": "1.0.100-1"
@@ -4361,7 +4381,7 @@ index 71d2a8a9..3ace541a 100644
 -			copilotSdkVersion,
  			`${osProps.type} ${osProps.arch} ${osProps.release}${isLinuxSnap ? ' snap' : ''}`
 diff --git a/src/vs/platform/product/common/product.ts b/src/vs/platform/product/common/product.ts
-index fbc7e51c..27c199ba 100644
+index 14edf118..7cef590e 100644
 --- a/src/vs/platform/product/common/product.ts
 +++ b/src/vs/platform/product/common/product.ts
 @@ -11,3 +11,2 @@ interface IPackageConfiguration {
@@ -4375,7 +4395,7 @@ index fbc7e51c..27c199ba 100644
 -}
 -
  /**
-@@ -60,9 +55,2 @@ else if (globalThis._VSCODE_PRODUCT_JSON && globalThis._VSCODE_PACKAGE_JSON) {
+@@ -96,9 +91,2 @@ else if (globalThis._VSCODE_PRODUCT_JSON && globalThis._VSCODE_PACKAGE_JSON) {
  	}
 -
 -	if (!product.copilotVersions) {

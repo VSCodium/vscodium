@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -e
+set -ex
 
 npm install -g checksum github-release-cli
 
@@ -39,8 +39,6 @@ REPOSITORY_NAME="${SOURCEMAPS_REPOSITORY/*\//}"
 RELEASE_TAG="${VSCODE_QUALITY}-${BUILD_SOURCEVERSION}"
 
 gh release create "${RELEASE_TAG}" --repo "${SOURCEMAPS_REPOSITORY}" --title "${RELEASE_VERSION}"
-
-set +e
 
 for FILE in *; do
   if [[ -f "${FILE}" ]]; then

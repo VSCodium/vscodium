@@ -1,0 +1,9 @@
+diff --git a/src/vs/platform/agentHost/test/node/providerIntegration/copilotAgentIntegrationTestHarness.ts b/src/vs/platform/agentHost/test/node/providerIntegration/copilotAgentIntegrationTestHarness.ts
+index 15c02a68..12de0353 100644
+--- a/src/vs/platform/agentHost/test/node/providerIntegration/copilotAgentIntegrationTestHarness.ts
++++ b/src/vs/platform/agentHost/test/node/providerIntegration/copilotAgentIntegrationTestHarness.ts
+@@ -99,3 +99,3 @@ export function createLocalEndpointCopilotAgent(store: DisposableStore, home: st
+ 	store.add(fileService.registerProvider(Schemas.file, store.add(new DiskFileSystemProvider(logService))));
+-	const environment = new TestEnvironmentService({ _: [], 'user-data-dir': home }, { homeDir: home, userDataDir: home, tmpDir: home }, productService);
++	const environment = new TestEnvironmentService({ _: [], 'user-data-dir': home }, { homeDir: home, userDataDir: home, userStateDir: home, tmpDir: home }, productService);
+ 	const sessionDataService = new SessionDataService(URI.file(home), fileService, logService);

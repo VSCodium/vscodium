@@ -8,10 +8,14 @@ index 77c1661c..a64a48ce 100644
 +- !!APP_NAME!! version: \`${this._productService.version}\`\n\n${message}`);
  
 diff --git a/src/vs/workbench/contrib/issue/browser/baseIssueReporterService.ts b/src/vs/workbench/contrib/issue/browser/baseIssueReporterService.ts
-index b7734ab7..840638f1 100644
+index b7734ab7..349917c7 100644
 --- a/src/vs/workbench/contrib/issue/browser/baseIssueReporterService.ts
 +++ b/src/vs/workbench/contrib/issue/browser/baseIssueReporterService.ts
-@@ -851,6 +851,6 @@ export class BaseIssueReporterService extends Disposable {
+@@ -85,3 +85,2 @@ export class BaseIssueReporterService extends Disposable {
+ 		public readonly isWeb: boolean,
+-		private readonly fetcher: typeof fetch = (input, init) => fetch(input, init),
+ 		@IIssueFormService public readonly issueFormService: IIssueFormService,
+@@ -851,6 +850,6 @@ export class BaseIssueReporterService extends Disposable {
  
 -	public searchVSCodeIssues(title: string, issueDescription?: string): void {
 +	public searchVSCodeIssues(title: string, _issueDescription?: string): void {
@@ -20,13 +24,13 @@ index b7734ab7..840638f1 100644
 -			this.searchDuplicates(title, issueDescription, this.similarIssueSearchGeneration);
 +			this.searchGitHub('!!GH_REPO_PATH!!', title, this.similarIssueSearchGeneration);
  		}
-@@ -871,4 +871,3 @@ export class BaseIssueReporterService extends Disposable {
+@@ -871,4 +870,3 @@ export class BaseIssueReporterService extends Disposable {
  
 -		const description = this.issueReporterModel.getData().issueDescription;
 -		this.searchDuplicates(title, description, this.similarIssueSearchGeneration);
 +		this.searchGitHub('!!GH_REPO_PATH!!', title, this.similarIssueSearchGeneration);
  	}
-@@ -939,38 +938,2 @@ export class BaseIssueReporterService extends Disposable {
+@@ -939,38 +937,2 @@ export class BaseIssueReporterService extends Disposable {
  
 -	@debounce(300)
 -	private searchDuplicates(title: string, body: string | undefined, generation: number): void {
@@ -65,14 +69,14 @@ index b7734ab7..840638f1 100644
 -	}
 -
  	private displaySearchResults(results: readonly ISimilarIssue[]) {
-@@ -1065,4 +1028,4 @@ export class BaseIssueReporterService extends Disposable {
+@@ -1065,4 +1027,4 @@ export class BaseIssueReporterService extends Disposable {
  		sourceSelect.append(this.makeOption('', localize('selectSource', "Select source"), true));
 -		sourceSelect.append(this.makeOption(IssueSource.VSCode, localize('vscode', "Visual Studio Code"), false));
 -		sourceSelect.append(this.makeOption(IssueSource.Extension, localize('extension', "A VS Code extension"), false));
 +		sourceSelect.append(this.makeOption(IssueSource.VSCode, localize('vscode', "!!APP_NAME!!"), false));
 +		sourceSelect.append(this.makeOption(IssueSource.Extension, localize('extension', "A !!APP_NAME!! extension"), false));
  		if (this.product.reportMarketplaceIssueUrl) {
-@@ -1169,3 +1132,3 @@ export class BaseIssueReporterService extends Disposable {
+@@ -1169,3 +1131,3 @@ export class BaseIssueReporterService extends Disposable {
  			hide(descriptionTextArea);
 -			reset(descriptionTitle, localize('handlesIssuesElsewhere', "This extension handles issues outside of VS Code"));
 +			reset(descriptionTitle, localize('handlesIssuesElsewhere', "This extension handles issues outside of !!APP_NAME!!"));
@@ -86,6 +90,48 @@ index cf3e5d42..accdc6c9 100644
 -VS Code version: ${this._data.versionInfo && this._data.versionInfo.vscodeVersion}
 +!!APP_NAME!! version: ${this._data.versionInfo && this._data.versionInfo.vscodeVersion}
  OS version: ${this._data.versionInfo && this._data.versionInfo.os}
+diff --git a/src/vs/workbench/contrib/issue/browser/issueReporterOverlay.ts b/src/vs/workbench/contrib/issue/browser/issueReporterOverlay.ts
+index 74e1e0c8..071493fa 100644
+--- a/src/vs/workbench/contrib/issue/browser/issueReporterOverlay.ts
++++ b/src/vs/workbench/contrib/issue/browser/issueReporterOverlay.ts
+@@ -258,3 +258,3 @@ export class IssueReporterOverlay {
+ 		const subtitle = append(page, $('p.wizard-subtitle'));
+-		subtitle.textContent = localize('screenshotsSubtitle', "You can add up to {0} screenshots or videos. Navigate VS Code and choose when to capture.", MAX_ATTACHMENTS);
++		subtitle.textContent = localize('screenshotsSubtitle', "You can add up to {0} screenshots or videos. Navigate !!APP_NAME!! and choose when to capture.", MAX_ATTACHMENTS);
+ 
+@@ -753,5 +753,5 @@ export class IssueReporterOverlay {
+ 		return [
+-			{ label: product.nameLong || localize('vscode', "Visual Studio Code"), value: IssueSource.VSCode },
++			{ label: product.nameLong || localize('vscode', "!!APP_NAME!!"), value: IssueSource.VSCode },
+ 			{ label: localize('agentsWindow', "Agents Window"), value: IssueSource.AgentsWindow },
+-			{ label: localize('extensionSource', "A VS Code extension"), value: IssueSource.Extension },
++			{ label: localize('extensionSource', "A !!APP_NAME!! extension"), value: IssueSource.Extension },
+ 			{ label: localize('marketplace', "Extensions Marketplace"), value: IssueSource.Marketplace },
+@@ -1061,3 +1061,3 @@ export class IssueReporterOverlay {
+ 			case IssueSource.VSCode:
+-				return product.nameLong || localize('vscode', "Visual Studio Code");
++				return product.nameLong || localize('vscode', "!!APP_NAME!!");
+ 			case IssueSource.AgentsWindow:
+@@ -1065,3 +1065,3 @@ export class IssueReporterOverlay {
+ 			case IssueSource.Extension:
+-				return this.selectedExtension?.displayName || this.selectedExtension?.name || localize('extensionSource', "A VS Code extension");
++				return this.selectedExtension?.displayName || this.selectedExtension?.name || localize('extensionSource', "A !!APP_NAME!! extension");
+ 			case IssueSource.Marketplace:
+@@ -1571,3 +1571,3 @@ export class IssueReporterOverlay {
+ 					if (modelData.versionInfo) {
+-						this.addDiagRow(sysTable, 'VS Code', modelData.versionInfo.vscodeVersion);
++						this.addDiagRow(sysTable, '!!APP_NAME!!', modelData.versionInfo.vscodeVersion);
+ 						this.addDiagRow(sysTable, 'OS', modelData.versionInfo.os);
+@@ -2230,3 +2230,3 @@ export class IssueReporterOverlay {
+ 			['Target', this.getIssueSourceLabel()],
+-			['VS Code Version', modelData.versionInfo?.vscodeVersion ?? product.version],
++			['!!APP_NAME!! Version', modelData.versionInfo?.vscodeVersion ?? product.version],
+ 			['OS Version', modelData.versionInfo?.os ?? modelData.systemInfo?.os],
+@@ -2251,3 +2251,3 @@ export class IssueReporterOverlay {
+ 			rows.push(
+-				['VS Code Version', modelData.versionInfo.vscodeVersion],
++				['!!APP_NAME!! Version', modelData.versionInfo.vscodeVersion],
+ 				['OS Version', modelData.versionInfo.os],
 diff --git a/src/vs/workbench/contrib/issue/browser/issueReporterPage.ts b/src/vs/workbench/contrib/issue/browser/issueReporterPage.ts
 index 10fde69b..77ca0b63 100644
 --- a/src/vs/workbench/contrib/issue/browser/issueReporterPage.ts
@@ -105,3 +151,35 @@ index 10fde69b..77ca0b63 100644
 -	'Before you report an issue here please <a href="https://github.com/microsoft/vscode/wiki/Submitting-Bugs-and-Suggestions" target="_blank">review the guidance we provide</a>. Please complete the form in English.'
 +	'Before you report an issue here please <a href="https://github.com/!!GH_REPO_PATH!!/wiki/Submitting-Bugs-and-Suggestions" target="_blank">review the guidance we provide</a>. Please complete the form in English.'
  );
+diff --git a/src/vs/workbench/contrib/issue/browser/issueReporterService.ts b/src/vs/workbench/contrib/issue/browser/issueReporterService.ts
+index 9f14e20b..8bbaa10b 100644
+--- a/src/vs/workbench/contrib/issue/browser/issueReporterService.ts
++++ b/src/vs/workbench/contrib/issue/browser/issueReporterService.ts
+@@ -39,3 +39,3 @@ export class IssueWebReporter extends BaseIssueReporterService {
+ 	) {
+-		super(disableExtensions, data, os, product, window, true, undefined, issueFormService, themeService, fileService, fileDialogService, contextMenuService, authenticationService, openerService, logService);
++		super(disableExtensions, data, os, product, window, true, issueFormService, themeService, fileService, fileDialogService, contextMenuService, authenticationService, openerService, logService);
+ 
+diff --git a/src/vs/workbench/contrib/issue/electron-browser/issueReporterService.ts b/src/vs/workbench/contrib/issue/electron-browser/issueReporterService.ts
+index 58fc1a8b..ce91fd9b 100644
+--- a/src/vs/workbench/contrib/issue/electron-browser/issueReporterService.ts
++++ b/src/vs/workbench/contrib/issue/electron-browser/issueReporterService.ts
+@@ -63,3 +63,3 @@ export class IssueReporter extends BaseIssueReporterService {
+ 	) {
+-		super(disableExtensions, data, os, product, window, false, undefined, issueFormService, themeService, fileService, fileDialogService, contextMenuService, authenticationService, openerService, logService);
++		super(disableExtensions, data, os, product, window, false, issueFormService, themeService, fileService, fileDialogService, contextMenuService, authenticationService, openerService, logService);
+ 		this.processService = processService;
+diff --git a/src/vs/workbench/contrib/issue/test/browser/baseIssueReporterService.test.ts b/src/vs/workbench/contrib/issue/test/browser/baseIssueReporterService.test.ts
+index 59ee295c..662928fd 100644
+--- a/src/vs/workbench/contrib/issue/test/browser/baseIssueReporterService.test.ts
++++ b/src/vs/workbench/contrib/issue/test/browser/baseIssueReporterService.test.ts
+@@ -38,3 +38,3 @@ suite('BaseIssueReporterService', () => {
+ 		searchGitHubIssues: IIssueFormService['searchGitHubIssues'] = async () => [currentIssue],
+-		fetcher: typeof fetch = async () => { throw new Error('Unexpected duplicate search'); },
++		_fetcher: typeof fetch = async () => { throw new Error('Unexpected duplicate search'); },
+ 	) {
+@@ -80,3 +80,3 @@ suite('BaseIssueReporterService', () => {
+ 			override readonly reportMarketplaceIssueUrl = 'https://github.com/owner/marketplace/issues';
+-		}(), targetWindow, true, fetcher));
++		}(), targetWindow, true));
+ 		reporter.issueReporterModel.update({

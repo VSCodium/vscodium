@@ -2,6 +2,12 @@
 
 set -ex
 
+if type -t "gh" &> /dev/null; then
+  echo "GH is already installed"
+  gh --version
+  exit 0
+fi
+
 UNAME_ARCH=$( uname -m )
 
 if [[ "${UNAME_ARCH}" == "x86_64" ]]; then
