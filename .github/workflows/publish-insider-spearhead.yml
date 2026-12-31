@@ -25,6 +25,7 @@ env:
   OS_NAME: linux
   SOURCEMAPS_REPOSITORY: ${{ github.repository_owner }}/sourcemaps
   VERSIONS_REPOSITORY: ${{ github.repository_owner }}/versions
+  WEBVIEWS_REPOSITORY: ${{ github.repository_owner }}/webviews
   VSCODE_ARCH: x64
   VSCODE_LATEST: ${{ github.event.inputs.dont_update == 'true' && 'no' || 'yes' }}
   VSCODE_QUALITY: insider
@@ -120,6 +121,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.STRONGER_GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: ./upload_sourcemaps.sh
+
+      - name: Upload webviews
+        env:
+          GITHUB_TOKEN: ${{ secrets.STRONGER_GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: ./upload_webviews.sh
 
       - name: Release source
         env:

@@ -92,6 +92,7 @@ if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   setpath "product" "win32TunnelMutex" "vscodiuminsiders-tunnel"
   setpath "product" "win32ContextMenu.x64.clsid" "90AAD229-85FD-43A3-B82D-8598A88829CF"
   setpath "product" "win32ContextMenu.arm64.clsid" "7544C31C-BDBF-4DDF-B15E-F73A46D6723D"
+  setpath "product" "webviewContentExternalBaseUrlTemplate" "${WEBVIEWS_REPOSITORY}/releases/download/${VSCODE_QUALITY}-${BUILD_SOURCEVERSION}"
 else
   setpath "product" "nameShort" "VSCodium"
   setpath "product" "nameLong" "VSCodium"
@@ -119,6 +120,7 @@ else
   setpath "product" "win32TunnelMutex" "vscodium-tunnel"
   setpath "product" "win32ContextMenu.x64.clsid" "D910D5E6-B277-4F4A-BDC5-759A34EEE25D"
   setpath "product" "win32ContextMenu.arm64.clsid" "4852FC55-4A84-4EA1-9C86-D53BE3DF83C0"
+  setpath "product" "webviewContentExternalBaseUrlTemplate" "${WEBVIEWS_REPOSITORY}/releases/download/${VSCODE_QUALITY}-${BUILD_SOURCEVERSION}"
 fi
 
 setpath_json "product" "tunnelApplicationConfig" '{}'
